@@ -10,7 +10,9 @@ import datetime
 import json
 import math
 import os
+import shutil
 import sqlite3
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -1052,6 +1054,39 @@ def run():
         f"Quakes: {len(quakes)} (max M{payload['earthquakes']['max_mag']}) | "
         f"Alerts: {len(alerts)} | News: {len(happening_now)} | Saved -> {OUT_JSON}"
     )
+
+    if "--publish" in sys.argv:
+        publish_live_data(now_iso)
+
+
+def publish_live_data(now_iso: str):
+    """Safely mirror latest data JSON + bow-cam frames into docs/ and push to GitHub Pages."""
+    docs_data = ROOT / "docs" / "data"
+    docs_cam = ROOT / "docs" / "cam"
+    docs_frames = docs_cam / "frames"
+    docs_data.mkdir(parents=True, exist_ok=True)
+    docs_frames.mkdir(parents=True, exist_ok=True)
+
+    shutil.copy2(OUT_JSON, docs_data / "voyage-data.json")
+    if WEB_CAM_LATEST.exists():
+        shutil.copy2(WEB_CAM_LATEST, docs_cam / "latest.jpg")
+    for f in WEB_CAM_FRAMES.glob("encore_*.jpg"):
+        dst = docs_frames / f.name
+        if not dst.exists():
+            shutil.copy2(f, dst)
+
+    try:
+        subprocess.run(["git", "-C", str(ROOT), "add", "docs/data/voyage-data.json", "docs/cam"], check=True)
+        diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet"])
+        if diff.returncode != 0:
+            subprocess.run(
+                ["git", "-C", str(ROOT), "commit", "-m", f"data(auto): telemetry snapshot {now_iso}"],
+                check=True,
+            )
+            subprocess.run(["git", "-C", str(ROOT), "push", "origin", "main"], check=True)
+            print(f"[PUBLISH OK] Synced live telemetry to GitHub Pages ({now_iso})")
+    except Exception as e:
+        print(f"[PUBLISH WARN] {e}")
 
 
 if __name__ == "__main__":

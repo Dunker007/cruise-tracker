@@ -83,8 +83,8 @@ export default function App() {
   const [now, setNow] = useState(new Date());
   const [wxTarget, setWxTarget] = useState('family'); // 'family' | 'ship'
   const [quakeSort, setQuakeSort] = useState('strongest'); // 'strongest' | 'nearest'
-  const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true, swell: true, radar: true });
-  const [basemap, setBasemap] = useState('street'); // 'street' | 'satellite' | 'ocean'
+  const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true, swell: true, radar: true, nautical: true });
+  const [basemap, setBasemap] = useState('hybrid'); // 'hybrid' | 'street' | 'dark' | 'ocean'
   const [focusTarget, setFocusTarget] = useState(null);
   const [activeCamId, setActiveCamId] = useState('encore-bow');
   const [selectedPortId, setSelectedPortId] = useState('hermosa');
@@ -301,6 +301,9 @@ export default function App() {
             <RefreshCw size={14} className={refreshing ? 'spin' : ''} />
             {refreshing ? 'SYNCING...' : 'LIVE SYNC'}
           </button>
+          <button className="btn" onClick={() => window.print()} title="Print or Save 10-Day Keepsake Voyage Report PDF">
+            EXPORT DOSSIER
+          </button>
         </div>
       </header>
 
@@ -343,22 +346,34 @@ export default function App() {
                 Live Radar
               </button>
               <button
+                className={`mini-btn ${layers.nautical ? 'on' : ''}`}
+                onClick={() => setLayers((l) => ({ ...l, nautical: !l.nautical }))}
+              >
+                Nautical
+              </button>
+              <button
+                className={`mini-btn ${basemap === 'hybrid' ? 'on' : ''}`}
+                onClick={() => setBasemap('hybrid')}
+              >
+                Hybrid
+              </button>
+              <button
                 className={`mini-btn ${basemap === 'street' ? 'on' : ''}`}
                 onClick={() => setBasemap('street')}
               >
-                Street Map
+                Street
               </button>
               <button
-                className={`mini-btn ${basemap === 'satellite' ? 'on' : ''}`}
-                onClick={() => setBasemap('satellite')}
+                className={`mini-btn ${basemap === 'dark' ? 'on' : ''}`}
+                onClick={() => setBasemap('dark')}
               >
-                Satellite
+                Dark
               </button>
               <button
                 className={`mini-btn ${basemap === 'ocean' ? 'on' : ''}`}
                 onClick={() => setBasemap('ocean')}
               >
-                Ocean Floor
+                Ocean
               </button>
               <button className="mini-btn" onClick={() => setFocusTarget({ type: 'swarm', t: Date.now() })}>
                 Focus Quake Swarm

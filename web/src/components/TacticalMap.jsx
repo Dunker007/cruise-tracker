@@ -1,10 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 
-export default function TacticalMap({ data, layers, focusTarget, basemap = 'street' }) {
+export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybrid' }) {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
   const baseLayerRef = useRef(null);
+  const refLabelLayerRef = useRef(null);
+  const seamarkLayerRef = useRef(null);
   const layerGroupRef = useRef(null);
   const radarLayerRef = useRef(null);
 
@@ -28,7 +30,7 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'stre
     };
   }, []);
 
-  // Keyless Basemap Switcher (Street Map default / Esri Satellite / Esri Ocean Floor)
+  // Keyless Basemap Switcher (Hybrid Satellite+Labels / Street / Dark Canvas / Ocean Floor)
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -37,29 +39,42 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'stre
       map.removeLayer(baseLayerRef.current);
       baseLayerRef.current = null;
     }
+    if (refLabelLayerRef.current) {
+      map.removeLayer(refLabelLayerRef.current);
+      refLabelLayerRef.current = null;
+    }
 
     const tileConfigs = {
+      hybrid: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        labelsUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
+        attr: 'Tiles &copy; Esri &mdash; World Imagery &amp; Streets',
+        className: 'tile-sat',
+        maxNativeZoom: 17,
+      },
       street: {
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
         attr: 'Tiles &copy; Esri &mdash; World Street Map',
         className: 'tile-street',
         maxNativeZoom: 17,
       },
-      satellite: {
-        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        attr: 'Tiles &copy; Esri &mdash; World Imagery',
-        className: 'tile-sat',
-        maxNativeZoom: 17,
+      dark: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+        labelsUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+        attr: 'Tiles &copy; Esri &mdash; Dark Gray Canvas',
+        className: '',
+        maxNativeZoom: 16,
       },
       ocean: {
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
+        labelsUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}',
         attr: 'Tiles &copy; Esri &mdash; GEBCO / NOAA Ocean Bathymetry',
         className: 'tile-ocean',
         maxNativeZoom: 10,
       },
     };
 
-    const cfg = tileConfigs[basemap] || tileConfigs.street;
+    const cfg = tileConfigs[basemap] || tileConfigs.hybrid;
     baseLayerRef.current = L.tileLayer(cfg.url, {
       attribution: cfg.attr,
       maxZoom: 17,
@@ -67,7 +82,35 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'stre
       className: cfg.className,
     }).addTo(map);
     baseLayerRef.current.bringToBack();
+
+    if (cfg.labelsUrl) {
+      refLabelLayerRef.current = L.tileLayer(cfg.labelsUrl, {
+        maxZoom: 17,
+        maxNativeZoom: cfg.maxNativeZoom,
+        opacity: 0.9,
+        zIndex: 250,
+      }).addTo(map);
+    }
   }, [basemap]);
+
+  // OpenSeaMap Keyless Nautical Chart Overlay (harbor channels, buoys, lighthouses)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (seamarkLayerRef.current) {
+      map.removeLayer(seamarkLayerRef.current);
+      seamarkLayerRef.current = null;
+    }
+
+    if (layers.nautical) {
+      seamarkLayerRef.current = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
+        opacity: 0.9,
+        zIndex: 350,
+        attribution: 'Nautical &copy; OpenSeaMap',
+      }).addTo(map);
+    }
+  }, [layers.nautical]);
 
   // RainViewer Live Precipitation Radar Layer
   useEffect(() => {

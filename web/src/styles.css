@@ -621,3 +621,9 @@ a:hover {
 .tile-ocean {
   filter: brightness(0.75) contrast(1.18) saturate(1.15);
 }
+
+@media print {
+  body { background: #050a14 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .btn, .map-controls { display: none !important; }
+  .app-shell { max-width: 100%; padding: 8px; }
+}
