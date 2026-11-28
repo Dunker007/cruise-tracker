@@ -369,6 +369,92 @@ export default function App() {
           <TacticalMap data={data} layers={layers} focusTarget={focusTarget} basemap={basemap} />
         </div>
 
+        {/* Vertical Map Icon Legend Rail */}
+        <aside className="legend-rail" aria-label="Map Legend">
+          <div className="card-title" style={{ fontSize: 11 }}>
+            <MapPin size={13} /> Map Legend
+          </div>
+          <div className="legend-list">
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="#10b981" stroke="#042f2e" strokeWidth="1.5">
+                  <path d="M12 2L19 20L12 16L5 20L12 2Z" />
+                </svg>
+              </span>
+              <div>Norwegian Encore<small>Live AIS Ship</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 16, height: 3, background: '#10b981', borderRadius: 2 }} />
+              </span>
+              <div>AIS Track<small>Recorded Path</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 16, borderTop: '2px dashed #38bdf8' }} />
+              </span>
+              <div>Cruise Route<small>Scheduled Loop</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#f59e0b', border: '2px solid #fde68a' }} />
+              </span>
+              <div>Family Hotel<small>Hermosa Beach</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#0ea5e9', border: '2px solid #38bdf8' }} />
+              </span>
+              <div>Port of Call<small>LA / MX Stops</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#14b8a6', border: '1.5px solid #2dd4bf' }} />
+              </span>
+              <div>NOAA Buoy<small>Wave &amp; SST</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#8b5cf6', border: '2px solid #c4b5fd' }} />
+              </span>
+              <div>DART Sensor<small>Undersea Tsunami</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 13, height: 13, borderRadius: '50%', background: 'rgba(239,68,68,0.35)', border: '2px solid #ef4444' }} />
+              </span>
+              <div>Quake M4.0+<small>Strong / Swarm</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: 'rgba(245,158,11,0.3)', border: '1.5px solid #f59e0b' }} />
+              </span>
+              <div>Quake M3.0–3.9<small>Moderate</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'rgba(56,189,248,0.28)', border: '1.5px solid #38bdf8' }} />
+              </span>
+              <div>Quake M1.8–2.9<small>Minor</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 13, height: 13, borderRadius: '50%', background: 'rgba(239,68,68,0.18)', border: '2px dashed #ef4444' }} />
+              </span>
+              <div>Swell Node<small>Calm / Mod / Rough</small></div>
+            </div>
+            <div className="legend-item">
+              <span className="leg-swatch">
+                <span style={{ width: 14, height: 10, borderRadius: 3, background: 'linear-gradient(90deg,#38bdf8,#facc15,#ef4444)' }} />
+              </span>
+              <div>Live Radar<small>RainViewer Precip</small></div>
+            </div>
+          </div>
+          <div className="card-meta" style={{ fontSize: 10, textAlign: 'center', borderTop: '1px solid var(--border)', paddingTop: 6 }}>
+            Click any icon for live telemetry
+          </div>
+        </aside>
+
         <div className="card">
           <div className="card-head">
             <div className="card-title">

@@ -189,9 +189,47 @@ a:hover {
 /* Layout Grids */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.75fr) 176px minmax(320px, 1fr);
+  gap: 14px;
   margin-bottom: 16px;
+  align-items: stretch;
+}
+.legend-rail {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11.5px;
+  color: var(--text);
+  line-height: 1.25;
+}
+.legend-item small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.leg-swatch {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .split-grid {
   display: grid;
@@ -219,6 +257,7 @@ a:hover {
 
 @media (max-width: 1180px) {
   .hero-grid { grid-template-columns: 1fr; }
+  .legend-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .port-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
