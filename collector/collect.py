@@ -437,7 +437,7 @@ def fetch_earthquakes(family_lat: float, family_lon: float, ship_lat: float, shi
         "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson"
         "&starttime=2026-11-27T00:00:00"
         "&minlatitude=18.0&maxlatitude=36.0&minlongitude=-121.0&maxlongitude=-103.0"
-        "&minmagnitude=1.5&orderby=time&limit=200"
+        "&minmagnitude=1.5&orderby=time&limit=500"
     )
     hotel_lat, hotel_lon = 33.8553, -118.3907
     port_lat, port_lon = 33.7490, -118.2775
@@ -800,13 +800,20 @@ def run():
     concerns = build_concerns(quakes, alerts, predictive_path, storms)
     happening_now = fetch_happening_now(active_day["news_query"])
 
-    # Upsert earthquakes into SQLite
+    # Upsert earthquakes into SQLite (updating revised magnitudes/depths while preserving full history)
     for q in quakes:
         cur.execute(
-            """INSERT OR IGNORE INTO earthquakes (usgs_id, mag, place, event_time_ms, lat, lon, depth_km, url, tsunami, first_seen)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            """INSERT INTO earthquakes (usgs_id, mag, place, event_time_ms, lat, lon, depth_km, url, tsunami, first_seen)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+               ON CONFLICT(usgs_id) DO UPDATE SET
+                 mag=excluded.mag, place=excluded.place, depth_km=excluded.depth_km, tsunami=excluded.tsunami""",
             (q["id"], q["mag"], q["place"], q["time_ms"], q["lat"], q["lon"], q["depth_km"], q["url"], q["tsunami"], now_iso)
         )
+    # Also persist full enriched quake archive JSON on disk so nothing is ever lost
+    (DATA_DIR / "quakes_archive.json").write_text(
+        json.dumps({"updated_at": now_iso, "count": len(quakes), "quakes": quakes}, indent=2),
+        encoding="utf-8",
+    )
 
     # Snapshot summary into SQLite
     fw = family_wx.get("weather") or {}

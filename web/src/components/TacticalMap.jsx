@@ -107,12 +107,14 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       seamarkLayerRef.current = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
         opacity: 0.9,
         zIndex: 350,
+        maxZoom: 17,
+        maxNativeZoom: 16,
         attribution: 'Nautical &copy; OpenSeaMap',
       }).addTo(map);
     }
   }, [layers.nautical]);
 
-  // RainViewer Live Precipitation Radar Layer
+  // RainViewer Live Precipitation Radar Layer (free tier caps native tiles at z=7; upscale cleanly past z=7)
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -127,6 +129,8 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       radarLayerRef.current = L.tileLayer(tileUrl, {
         opacity: 0.55,
         zIndex: 400,
+        maxZoom: 17,
+        maxNativeZoom: 7,
         attribution: 'Radar &copy; RainViewer',
       }).addTo(map);
     }
