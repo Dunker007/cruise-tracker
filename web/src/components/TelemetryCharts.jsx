@@ -112,7 +112,7 @@ export default function TelemetryCharts({ data }) {
       {dailyQuakes.length > 0 && (
         <div style={{ marginTop: 6 }}>
           <div className="kpi-label" style={{ marginBottom: 8 }}>
-            <Activity size={12} /> Daily Corridor Seismic Swarm Histogram (Count &amp; Peak Magnitude)
+            <Activity size={12} /> Quakes by day (count and peak magnitude)
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
             {dailyQuakes.map((d) => {

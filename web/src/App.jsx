@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -21,6 +21,9 @@ import {
 } from 'lucide-react';
 import TacticalMap from './components/TacticalMap.jsx';
 import TelemetryCharts from './components/TelemetryCharts.jsx';
+import SwarmBoard from './components/SwarmBoard.jsx';
+import BubbleBoard from './components/BubbleBoard.jsx';
+import { applyUsgsFeatures, swarmPulse, ageLabel, USGS_CORRIDOR_URL, USGS_LOCAL_URL } from './quake.js';
 
 const WMO_MAP = {
   0: 'Clear Sky',
@@ -76,25 +79,60 @@ function fmtCountdown(now) {
   };
 }
 
+// Keep these cuts in step with the stage media queries in styles.css.
+// Fold8 cover is ~10:16, open landscape ~4:3, open portrait ~3:4. Flex mode is not on this phone.
+const STAGE_QUERY = {
+  hdtv: '(min-width: 1280px) and (min-aspect-ratio: 14/9) and (max-aspect-ratio: 12/5)',
+  main: '(min-width: 780px) and (max-width: 1180px) and (min-aspect-ratio: 5/4) and (max-aspect-ratio: 8/5)',
+  read: '(min-width: 620px) and (max-width: 860px) and (min-aspect-ratio: 5/8) and (max-aspect-ratio: 6/7)',
+  cover: '(max-width: 540px) and (max-aspect-ratio: 4/5)',
+};
+
+function readStage() {
+  for (const [stage, query] of Object.entries(STAGE_QUERY)) {
+    if (window.matchMedia(query).matches) return stage;
+  }
+  return '';
+}
+
+const STAGE_LABEL = {
+  hdtv: '16:9',
+  main: 'FOLD 4:3',
+  read: 'FOLD 3:4',
+  cover: 'FOLD 10:16',
+};
+
 export default function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
   const [now, setNow] = useState(new Date());
   const [wxTarget, setWxTarget] = useState('family'); // 'family' | 'ship'
-  const [quakeSort, setQuakeSort] = useState('strongest'); // 'strongest' | 'nearest'
+  const [quakeSort, setQuakeSort] = useState('latest');
+  const [selectedQuakeId, setSelectedQuakeId] = useState(null);
   const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true, swell: true, radar: true, nautical: true });
-  const [basemap, setBasemap] = useState('hybrid'); // 'hybrid' | 'street' | 'dark' | 'ocean'
+  const [basemap, setBasemap] = useState('street');
   const [focusTarget, setFocusTarget] = useState(null);
   const [activeCamId, setActiveCamId] = useState('encore-bow');
   const [selectedPortId, setSelectedPortId] = useState('hermosa');
   const [tlPlaying, setTlPlaying] = useState(false);
   const [tlIndex, setTlIndex] = useState(0);
   const [liveNote, setLiveNote] = useState('Collector snapshot loaded');
+  const [stage, setStage] = useState('');
+  const dataRef = useRef(null);
+  dataRef.current = data;
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const lists = Object.values(STAGE_QUERY).map((query) => window.matchMedia(query));
+    const apply = () => setStage(readStage());
+    apply();
+    lists.forEach((list) => list.addEventListener('change', apply));
+    return () => lists.forEach((list) => list.removeEventListener('change', apply));
   }, []);
 
   useEffect(() => {
@@ -111,9 +149,10 @@ export default function App() {
       const res = await fetch(`./data/voyage-data.json?t=${Date.now()}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
-      setData(json);
+      const normalized = applyUsgsFeatures(json, []);
+      setData(normalized);
       setError(null);
-      return json;
+      return normalized;
     } catch (err) {
       setError(err.message);
       return null;
@@ -123,6 +162,48 @@ export default function App() {
   useEffect(() => {
     loadSnapshot();
   }, [loadSnapshot]);
+
+  useEffect(() => {
+    let timer;
+    let boot;
+    let stop = false;
+
+    async function pull() {
+      if (!dataRef.current || document.hidden) return;
+      try {
+        const res = await fetch(USGS_LOCAL_URL);
+        if (!res.ok) throw new Error(`USGS ${res.status}`);
+        const json = await res.json();
+        if (stop || !json.features) return;
+        setData((current) => (current ? applyUsgsFeatures(current, json.features) : current));
+        setLiveNote(`USGS update ${fmtClock(new Date(), 'America/Chicago')} CST`);
+      } catch {
+        if (!stop) setLiveNote('USGS sync delayed — hotel snapshot still on screen');
+      }
+    }
+
+    boot = setInterval(() => {
+      if (!dataRef.current) return;
+      clearInterval(boot);
+      pull();
+      timer = setInterval(pull, 60000);
+    }, 400);
+
+    return () => {
+      stop = true;
+      clearInterval(boot);
+      clearInterval(timer);
+    };
+  }, []);
+
+  const didFocus = useRef(false);
+  useEffect(() => {
+    if (!data || didFocus.current) return;
+    didFocus.current = true;
+    if (data.trip?.active_day?.phase === 'pre-cruise') {
+      setFocusTarget({ type: 'swarm', t: Date.now() });
+    }
+  }, [data]);
 
   // Client-side live refresh of CORS-enabled public APIs (Open-Meteo, USGS, NWS)
   const refreshLiveFeeds = async () => {
@@ -140,9 +221,7 @@ export default function App() {
         fetch(
           `https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon - 0.08}&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature&length_unit=imperial&timezone=America/Los_Angeles`
         ).then((r) => r.json()),
-        fetch(
-          `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-27T00:00:00&minlatitude=18.0&maxlatitude=36.0&minlongitude=-121.0&maxlongitude=-103.0&minmagnitude=1.8&orderby=time&limit=150`
-        ).then((r) => r.json()),
+        fetch(USGS_CORRIDOR_URL).then((r) => r.json()),
         fetch(`https://api.weather.gov/alerts/active?point=33.8553,-118.3907`).then((r) => r.json()),
       ]);
 
@@ -159,35 +238,7 @@ export default function App() {
         next.family_conditions.marine = mc;
       }
       if (qRes.status === 'fulfilled' && qRes.value?.features) {
-        const parsed = qRes.value.features.map((f) => {
-          const p = f.properties || {};
-          const [qlon, qlat, depth] = f.geometry.coordinates;
-          const R = 6371;
-          const dLat = ((qlat - lat) * Math.PI) / 180;
-          const dLon = ((qlon - lon) * Math.PI) / 180;
-          const a =
-            Math.sin(dLat / 2) ** 2 +
-            Math.cos((lat * Math.PI) / 180) * Math.cos((qlat * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
-          const dist = Number((2 * R * Math.asin(Math.sqrt(a))).toFixed(1));
-          return {
-            id: f.id,
-            mag: Number((p.mag || 0).toFixed(2)),
-            place: p.place || 'Unknown',
-            time_ms: p.time,
-            time_iso: new Date(p.time).toISOString().replace('.000Z', 'Z'),
-            lat: Number(qlat.toFixed(4)),
-            lon: Number(qlon.toFixed(4)),
-            depth_km: Number((depth || 0).toFixed(1)),
-            tsunami: p.tsunami || 0,
-            url: p.url,
-            dist_family_km: dist,
-          };
-        });
-        next.earthquakes.all = parsed;
-        next.earthquakes.total_corridor = parsed.length;
-        next.earthquakes.strongest = [...parsed].sort((a, b) => b.mag - a.mag).slice(0, 15);
-        next.earthquakes.nearest = [...parsed].sort((a, b) => a.dist_family_km - b.dist_family_km).slice(0, 15);
-        next.earthquakes.max_mag = next.earthquakes.strongest[0]?.mag ?? 0;
+        next.earthquakes = applyUsgsFeatures(next, qRes.value.features).earthquakes;
       }
       if (alRes.status === 'fulfilled' && alRes.value?.features) {
         next.alerts = alRes.value.features.map((f) => ({
@@ -231,12 +282,32 @@ export default function App() {
   const ais = data.ship.ais || {};
   const wxObj = wxTarget === 'family' ? data.family_conditions?.weather : data.ship?.weather;
   const marObj = wxTarget === 'family' ? data.family_conditions?.marine : data.ship?.marine;
+  const pulse = swarmPulse(data.earthquakes?.all || [], now.getTime());
   const quakeList =
-    quakeSort === 'swarm'
-      ? data.earthquakes.geometry?.hotel_swarm_list || data.earthquakes.nearest
-      : quakeSort === 'strongest'
-      ? data.earthquakes.strongest
-      : data.earthquakes.nearest;
+    quakeSort === 'latest'
+      ? data.earthquakes.geometry?.hotel_swarm_list || []
+      : quakeSort === 'corridor'
+        ? [...(data.earthquakes.all || [])].sort((a, b) => (b.time_ms || 0) - (a.time_ms || 0)).slice(0, 40)
+        : quakeSort === 'strongest'
+          ? data.earthquakes.strongest
+          : data.earthquakes.nearest;
+
+  function showBubble(day) {
+    if (!day) return;
+    setBasemap('street');
+    setLayers((l) => ({ ...l, quakes: true }));
+    if (day.phase === 'pre-cruise') {
+      setFocusTarget({ type: 'swarm', t: Date.now() });
+      return;
+    }
+    setFocusTarget({ type: 'place', lat: day.lat, lon: day.lon, t: Date.now() });
+  }
+
+  function focusQuake(q) {
+    setSelectedQuakeId(q.id);
+    setLayers((l) => ({ ...l, quakes: true }));
+    setFocusTarget({ type: 'quake', id: q.id, lat: q.lat, lon: q.lon, t: Date.now() });
+  }
 
   return (
     <div className="app-shell">
@@ -258,13 +329,17 @@ export default function App() {
       {/* Command Header */}
       <header className="cmd-header">
         <div className="brand-block">
-          <div className="brand-kicker">CRUISE.DLXSTUDIOS.AI // 10-DAY VOYAGE TELEMETRY</div>
+          <div className="brand-kicker">
+            CRUISE.DLXSTUDIOS.AI // HEATHER &amp; DAN
+            {STAGE_LABEL[stage] ? <span className="stage-tag">{STAGE_LABEL[stage]}</span> : null}
+          </div>
           <h1>
-            <span className="status-dot" />
-            Norwegian Encore · Mexican Riviera Mission
+            <span className={`status-dot${pulse.active ? ' alert' : ''}`} />
+            Heather &amp; Dan
           </h1>
           <div className="brand-sub">
-            <strong>Now:</strong> {activeDay.title} — {activeDay.location} ({activeDay.port_time})
+            <strong>Now:</strong> {activeDay.location}
+            <span className="loc-est">Location estimated from the shared itinerary</span>
           </div>
         </div>
 
@@ -312,7 +387,7 @@ export default function App() {
         <div className="card">
           <div className="card-head">
             <div className="card-title">
-              <Compass size={15} /> Tactical Maritime &amp; Seismic Map
+              <Compass size={15} /> Around Heather &amp; Dan
             </div>
             <div className="map-controls">
               <button
@@ -376,7 +451,7 @@ export default function App() {
                 Ocean
               </button>
               <button className="mini-btn" onClick={() => setFocusTarget({ type: 'swarm', t: Date.now() })}>
-                Focus Quake Swarm
+                Offshore quakes
               </button>
               <button className="mini-btn" onClick={() => setFocusTarget({ type: 'family', t: Date.now() })}>
                 Focus Family
@@ -422,7 +497,7 @@ export default function App() {
               <span className="leg-swatch">
                 <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#f59e0b', border: '2px solid #fde68a' }} />
               </span>
-              <div>Family Hotel<small>Hermosa Beach</small></div>
+              <div>Family Hotel<small>Estimated from the itinerary</small></div>
             </div>
             <div className="legend-item">
               <span className="leg-swatch">
@@ -446,7 +521,7 @@ export default function App() {
               <span className="leg-swatch">
                 <span style={{ width: 13, height: 13, borderRadius: '50%', background: 'rgba(239,68,68,0.35)', border: '2px solid #ef4444' }} />
               </span>
-              <div>Quake M4.0+<small>Strong / Swarm</small></div>
+              <div>Quake M4.0+<small>Larger</small></div>
             </div>
             <div className="legend-item">
               <span className="leg-swatch">
@@ -572,6 +647,32 @@ export default function App() {
         </div>
       </section>
 
+      <BubbleBoard data={data} pulse={pulse} onShow={showBubble} />
+
+      {activeDay.phase === 'pre-cruise' && (
+        <SwarmBoard
+          pulse={pulse}
+          now={now}
+          liveNote={liveNote}
+          selectedId={selectedQuakeId}
+          onSelect={focusQuake}
+        />
+      )}
+
+
+      {activeDay.phase !== 'pre-cruise' && (
+        <div style={{ marginBottom: 16 }}>
+          <SwarmBoard
+            pulse={pulse}
+            now={now}
+            liveNote={liveNote}
+            compact
+            selectedId={selectedQuakeId}
+            onSelect={focusQuake}
+          />
+        </div>
+      )}
+
       {/* Telemetry Target Switch + 6-KPI Strip */}
       <div className="card-head" style={{ marginBottom: 10 }}>
         <div className="card-title">
@@ -634,7 +735,7 @@ export default function App() {
           <div className="kpi-val" style={{ color: data.earthquakes.max_mag >= 4 ? '#f87171' : '#38bdf8' }}>
             M {data.earthquakes.max_mag.toFixed(2)}
           </div>
-          <div className="kpi-sub">{data.earthquakes.total_corridor} corridor quakes since Nov 27</div>
+          <div className="kpi-sub">{pulse.h1.length} in the last hour near the hotel · {data.earthquakes.total_corridor} corridor</div>
         </div>
       </section>
 
@@ -643,14 +744,14 @@ export default function App() {
         <div className="card">
           <div className="card-head">
             <div className="card-title">
-              <Activity size={15} /> USGS Seismic Radar (Hotel vs. Epicenter vs. Port &amp; Route)
+              <Activity size={15} /> Recent quakes near the hotel
             </div>
             <div className="map-controls">
               <button
-                className={`mini-btn ${quakeSort === 'swarm' ? 'on' : ''}`}
-                onClick={() => setQuakeSort('swarm')}
+                className={`mini-btn ${quakeSort === 'latest' ? 'on' : ''}`}
+                onClick={() => setQuakeSort('latest')}
               >
-                Hotel Swarm ({data.earthquakes.geometry?.within_30km_hotel ?? 0})
+                Latest ({data.earthquakes.geometry?.within_30km_hotel ?? 0})
               </button>
               <button
                 className={`mini-btn ${quakeSort === 'strongest' ? 'on' : ''}`}
@@ -663,6 +764,12 @@ export default function App() {
                 onClick={() => setQuakeSort('nearest')}
               >
                 Closest to Hotel
+              </button>
+              <button
+                className={`mini-btn ${quakeSort === 'corridor' ? 'on' : ''}`}
+                onClick={() => setQuakeSort('corridor')}
+              >
+                Full Corridor
               </button>
             </div>
           </div>
@@ -699,8 +806,21 @@ export default function App() {
           <div className="scroll-list">
             {quakeList.map((q) => {
               const cls = q.mag >= 4.0 ? 'mag-high' : q.mag >= 3.0 ? 'mag-med' : 'mag-low';
+              const fresh = now.getTime() - (q.time_ms || 0) < 15 * 60 * 1000;
               return (
-                <div className="quake-row" key={q.id}>
+                <div
+                  className={`quake-row${selectedQuakeId === q.id ? ' selected' : ''}${fresh ? ' fresh' : ''}`}
+                  key={q.id}
+                  onClick={() => focusQuake(q)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      focusQuake(q);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                >
                   <div className={`mag-badge ${cls}`}>M{q.mag.toFixed(1)}</div>
                   <div>
                     <div className="quake-place">
@@ -710,14 +830,22 @@ export default function App() {
                       {q.shakealert ? <span className="alert-pill" style={{ marginLeft: 6 }}>SHAKEALERT</span> : null}
                     </div>
                     <div className="quake-meta">
+                      {ageLabel(q.time_ms, now.getTime())}
+                      {' · '}
                       Hotel: {q.dist_hotel_mi != null ? `${q.dist_hotel_mi} mi (${q.bearing_from_hotel})` : `${q.dist_family_km} km`}
                       {q.dist_port_mi != null ? ` · Port: ${q.dist_port_mi} mi` : ''}
                       {q.dist_route_mi != null ? ` · Route: ${q.dist_route_mi} mi` : ''}
-                      {` · Depth ${q.depth_km} km · ${q.time_iso.replace('T', ' ').replace('Z', ' UTC')}`}
+                      {` · Depth ${q.depth_km} km`}
                     </div>
                   </div>
                   {q.url && (
-                    <a className="ext-pill" href={q.url} target="_blank" rel="noreferrer">
+                    <a
+                      className="ext-pill"
+                      href={q.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       USGS ↗
                     </a>
                   )}
@@ -969,7 +1097,7 @@ export default function App() {
                       color: '#040811',
                     }}
                   >
-                    {c.level} · {c.category}
+                    {c.level} · {c.category === 'SEISMIC SWARM' ? 'OFFSHORE QUAKES' : c.category}
                   </span>
                 </div>
                 <div className="news-meta" style={{ marginTop: 6 }}>{c.detail}</div>
@@ -984,7 +1112,7 @@ export default function App() {
         <section className="card" style={{ marginBottom: 16 }}>
           <div className="card-head">
             <div className="card-title">
-              <Wind size={15} /> Predictive Cruise Path &amp; Storm Corridor (Day-by-Day At-Ship Forecast)
+              <Wind size={15} /> Voyage Path · Ship and Weather
             </div>
             <span className="card-meta">
               NHC East Pacific: {data.storms?.nhc_epac?.[0]?.title?.slice(0, 65) || 'Monitoring'}

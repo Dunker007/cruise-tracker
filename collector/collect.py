@@ -205,8 +205,11 @@ ROUTE_WAYPOINTS = [
 UA = "LuxRig-CruiseTracker/1.0 (DLX Studios; cruise.dlxstudios.ai)"
 
 
-def http_get(url: str, timeout: int = 15, binary: bool = False):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+def http_get(url: str, timeout: int = 15, binary: bool = False, headers: dict | None = None):
+    hdrs = {"User-Agent": UA}
+    if headers:
+        hdrs.update(headers)
+    req = urllib.request.Request(url, headers=hdrs)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read()
         return raw if binary else raw.decode("utf-8", errors="replace")
@@ -536,6 +539,133 @@ def fetch_undersea_and_tides():
     return {"coops_tides": tides, "dart_undersea": dart}
 
 
+def _aqi_category(aqi: float) -> str:
+    if aqi <= 50:
+        return "Good"
+    if aqi <= 100:
+        return "Moderate"
+    if aqi <= 150:
+        return "Unhealthy for sensitive groups"
+    if aqi <= 200:
+        return "Unhealthy"
+    return "Very unhealthy"
+
+
+def fetch_senses():
+    """Light-adjacent coastal facts for the bubble: air, tides, harbor current, NWS wording."""
+    # The voyage window is entirely PST (UTC-8). Stdlib zoneinfo has no tzdata on this host.
+    la = datetime.timezone(datetime.timedelta(hours=-8))
+    now = datetime.datetime.now(la)
+    today = now.date()
+    tomorrow = today + datetime.timedelta(days=1)
+    begin = today.strftime("%Y%m%d")
+    end = (tomorrow + datetime.timedelta(days=1)).strftime("%Y%m%d")
+    senses = {"air": None, "tide": {}, "current": None, "marine": []}
+
+    try:
+        aq_url = (
+            "https://air-quality-api.open-meteo.com/v1/air-quality"
+            "?latitude=33.8553&longitude=-118.3907&current=us_aqi,pm2_5"
+        )
+        cur = json.loads(http_get(aq_url, timeout=12)).get("current") or {}
+        if cur.get("us_aqi") is not None:
+            senses["air"] = {
+                "us_aqi": round(float(cur["us_aqi"])),
+                "pm2_5": round(float(cur["pm2_5"]), 1) if cur.get("pm2_5") is not None else None,
+                "category": _aqi_category(float(cur["us_aqi"])),
+            }
+    except Exception as e:
+        senses["air_error"] = str(e)
+
+    def hilo(station: str):
+        url = (
+            "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+            f"?begin_date={begin}&end_date={end}&station={station}&product=predictions"
+            "&datum=MLLW&time_zone=lst_ldt&interval=hilo&units=english&format=json"
+        )
+        return json.loads(http_get(url, timeout=12)).get("predictions") or []
+
+    def next_extreme(preds, kind: str):
+        best = None
+        for p in preds:
+            if p.get("type") != kind or not p.get("t"):
+                continue
+            stamp = datetime.datetime.strptime(p["t"], "%Y-%m-%d %H:%M").replace(tzinfo=la)
+            if stamp < now:
+                continue
+            if best is None or stamp < best[0]:
+                best = (stamp, {"time": p["t"], "ft": round(float(p["v"]), 1)})
+        return best[1] if best else None
+
+    try:
+        beach = hilo("9410840")
+        senses["tide"]["beach"] = {
+            "name": "Santa Monica Pier",
+            "next_high": next_extreme(beach, "H"),
+            "next_low": next_extreme(beach, "L"),
+        }
+    except Exception as e:
+        senses["tide_error"] = str(e)
+
+    try:
+        harbor_url = (
+            "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+            f"?begin_date={tomorrow.strftime('%Y%m%d')}&end_date={tomorrow.strftime('%Y%m%d')}"
+            "&station=9410660&product=predictions&datum=MLLW&time_zone=lst_ldt"
+            "&interval=h&units=english&format=json"
+        )
+        hourly = json.loads(http_get(harbor_url, timeout=12)).get("predictions") or []
+        want = {}
+        for hour in (7, 16):
+            key = f"{tomorrow.isoformat()} {hour:02d}:00"
+            hit = next((p for p in hourly if p.get("t") == key), None)
+            if hit:
+                want[f"at_{hour:02d}00"] = {"time": hit["t"], "ft": round(float(hit["v"]), 1)}
+        senses["tide"]["harbor"] = {"name": "Los Angeles Outer Harbor", **want}
+    except Exception as e:
+        senses["harbor_tide_error"] = str(e)
+
+    try:
+        cur_url = (
+            "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+            f"?begin_date={tomorrow.strftime('%Y%m%d')}&end_date={tomorrow.strftime('%Y%m%d')}"
+            "&station=lb0101&product=currents_predictions&time_zone=lst_ldt"
+            "&interval=30&units=english&format=json"
+        )
+        cp = (json.loads(http_get(cur_url, timeout=12)).get("current_predictions") or {}).get("cp") or []
+        key = f"{tomorrow.isoformat()} 16:00"
+        hit = next((p for p in cp if p.get("Time") == key), None)
+        if hit:
+            vel = float(hit["Velocity_Major"])
+            flow = "slack" if abs(vel) < 0.05 else ("flood" if vel > 0 else "ebb")
+            senses["current"] = {
+                "name": "Queens Gate, LA Harbor entrance",
+                "station": "lb0101",
+                "time": hit["Time"],
+                "velocity_kn": round(vel, 2),
+                "flow": flow,
+            }
+    except Exception as e:
+        senses["current_error"] = str(e)
+
+    try:
+        zone = json.loads(http_get(
+            "https://api.weather.gov/zones/forecast/PZZ655/forecast",
+            timeout=12,
+            headers={"Accept": "application/geo+json"},
+        ))
+        periods = (zone.get("properties") or {}).get("periods") or []
+        senses["marine"] = [
+            {"name": p.get("name"), "text": p.get("detailedForecast")}
+            for p in periods[:6]
+            if p.get("detailedForecast")
+        ]
+    except Exception as e:
+        senses["marine_error"] = str(e)
+
+    return senses
+
+
 def fetch_storms_and_tsunami():
     """Fetch NHC Eastern Pacific Tropical Outlook + Pacific Tsunami Warning Center Atom."""
     nhc_items = []
@@ -627,7 +757,7 @@ def build_concerns(quakes, alerts, predictive_path, storms):
         total_felt = sum(int(q.get("felt") or 0) for q in near_big)
         concerns.append({
             "level": "HIGH" if top["mag"] >= 4.5 else "ELEVATED",
-            "category": "SEISMIC SWARM",
+            "category": "OFFSHORE QUAKES",
             "title": f"{len(near_big)} quakes M3.0+ near Hermosa/Manhattan Beach (Peak M{top['mag']:.2f})",
             "detail": f"Closest cluster off South Bay coast; {total_felt} USGS DYFI crowdsourced felt reports logged. Zero tsunami threat.",
         })
@@ -791,6 +921,7 @@ def run():
 
     buoys = fetch_buoys()
     undersea = fetch_undersea_and_tides()
+    senses = fetch_senses()
     storms = fetch_storms_and_tsunami()
     predictive_path = fetch_predictive_path()
     space_weather = fetch_space_weather()
@@ -1030,6 +1161,7 @@ def run():
         "ports": port_conditions,
         "buoys": buoys,
         "undersea": undersea,
+        "senses": senses,
         "storms": storms,
         "space_weather": space_weather,
         "radar": radar,

@@ -24,7 +24,11 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
     layerGroupRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
 
+    const watch = new ResizeObserver(() => map.invalidateSize());
+    watch.observe(mapElRef.current);
+
     return () => {
+      watch.disconnect();
       map.remove();
       mapRef.current = null;
     };
@@ -198,8 +202,17 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       const temp = pt.weather?.temperature_2m != null ? `${Math.round(pt.weather.temperature_2m)}°F` : '—';
       const wave = pt.marine?.wave_height != null ? `${pt.marine.wave_height.toFixed(1)} ft` : '—';
       marker.bindPopup(
-        `<strong>${pt.name}</strong><br/>${pt.day}<br/>Temp: ${temp} · Waves: ${wave}`
+        `<strong>${pt.name}</strong><br/>${pt.day}<br/>Temp: ${temp} · Waves: ${wave}` +
+          (isHotel ? '<br/><em>Location estimated from the shared itinerary</em>' : '')
       );
+      if (isHotel) {
+        marker.bindTooltip('Estimated from the itinerary', {
+          permanent: true,
+          direction: 'right',
+          offset: [10, -4],
+          className: 'itin-tip',
+        });
+      }
       marker.addTo(grp);
     });
 
@@ -309,14 +322,23 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       (data.earthquakes?.all || []).forEach((q) => {
         const isHigh = q.mag >= 4.0;
         const isMed = q.mag >= 3.0 && q.mag < 4.0;
-        const color = isHigh ? '#ef4444' : isMed ? '#f59e0b' : '#38bdf8';
+        const selected = focusTarget?.type === 'quake' && focusTarget.id === q.id;
+        const color = selected ? '#f8fafc' : isHigh ? '#ef4444' : isMed ? '#f59e0b' : '#38bdf8';
         const radius = Math.max(4, q.mag * 3.2);
+        if (selected) {
+          L.circle([q.lat, q.lon], {
+            radius: 900,
+            color: '#f8fafc',
+            weight: 2,
+            fill: false,
+          }).addTo(grp);
+        }
         const qMarker = L.circleMarker([q.lat, q.lon], {
-          radius,
+          radius: selected ? radius + 2 : radius,
           color,
-          fillColor: color,
+          fillColor: isHigh ? '#ef4444' : isMed ? '#f59e0b' : '#38bdf8',
           fillOpacity: isHigh ? 0.45 : 0.28,
-          weight: isHigh ? 2.5 : 1.3,
+          weight: selected ? 3 : isHigh ? 2.5 : 1.3,
         });
         qMarker.bindPopup(
           `<strong>M ${q.mag.toFixed(2)} Earthquake</strong><br/>${q.place}<br/>` +
@@ -354,7 +376,7 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       );
       shipMarker.addTo(grp);
     }
-  }, [data, layers]);
+  }, [data, layers, focusTarget?.type, focusTarget?.id]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -363,6 +385,10 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       map.flyTo([data.trip.family_coords.lat, data.trip.family_coords.lon], 13, { duration: 0.9 });
     } else if (focusTarget.type === 'swarm') {
       map.flyTo([33.805, -118.38], 10, { duration: 0.9 });
+    } else if (focusTarget.type === 'quake' && focusTarget.lat != null) {
+      map.flyTo([focusTarget.lat, focusTarget.lon], 12, { duration: 0.8 });
+    } else if (focusTarget.type === 'place' && focusTarget.lat != null) {
+      map.flyTo([focusTarget.lat, focusTarget.lon], 13, { duration: 0.9 });
     } else if (focusTarget.type === 'ship' && data.ship?.ais?.lat) {
       map.flyTo([data.ship.ais.lat, data.ship.ais.lon], 7, { duration: 0.9 });
     } else if (focusTarget.type === 'route') {
