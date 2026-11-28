@@ -573,3 +573,12 @@ a:hover {
   font-size: 11.5px;
   line-height: 1.45;
 }
+.tile-sat {
+  filter: brightness(0.84) contrast(1.08) saturate(0.92);
+}
+.tile-ocean {
+  filter: brightness(0.75) contrast(1.18) saturate(1.15);
+}
+.tile-dark-osm {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+}

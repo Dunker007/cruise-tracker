@@ -1,9 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 
-export default function TacticalMap({ data, layers, focusTarget }) {
+export default function TacticalMap({ data, layers, focusTarget, basemap = 'satellite' }) {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
+  const baseLayerRef = useRef(null);
   const layerGroupRef = useRef(null);
   const radarLayerRef = useRef(null);
 
@@ -17,12 +18,6 @@ export default function TacticalMap({ data, layers, focusTarget }) {
       scrollWheelZoom: true,
     });
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 18,
-    }).addTo(map);
-
     layerGroupRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
 
@@ -31,6 +26,43 @@ export default function TacticalMap({ data, layers, focusTarget }) {
       mapRef.current = null;
     };
   }, []);
+
+  // Keyless Basemap Switcher (Esri Satellite / Esri Ocean Bathymetry / Dark OSM)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (baseLayerRef.current) {
+      map.removeLayer(baseLayerRef.current);
+      baseLayerRef.current = null;
+    }
+
+    const tileConfigs = {
+      satellite: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        attr: 'Tiles &copy; Esri &mdash; World Imagery',
+        className: 'tile-sat',
+      },
+      ocean: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
+        attr: 'Tiles &copy; Esri &mdash; GEBCO / NOAA Ocean Bathymetry',
+        className: 'tile-ocean',
+      },
+      dark: {
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        attr: '&copy; OpenStreetMap contributors',
+        className: 'tile-dark-osm',
+      },
+    };
+
+    const cfg = tileConfigs[basemap] || tileConfigs.satellite;
+    baseLayerRef.current = L.tileLayer(cfg.url, {
+      attribution: cfg.attr,
+      maxZoom: 18,
+      className: cfg.className,
+    }).addTo(map);
+    baseLayerRef.current.bringToBack();
+  }, [basemap]);
 
   // RainViewer Live Precipitation Radar Layer
   useEffect(() => {

@@ -84,6 +84,7 @@ export default function App() {
   const [wxTarget, setWxTarget] = useState('family'); // 'family' | 'ship'
   const [quakeSort, setQuakeSort] = useState('strongest'); // 'strongest' | 'nearest'
   const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true, swell: true, radar: true });
+  const [basemap, setBasemap] = useState('satellite'); // 'satellite' | 'ocean' | 'dark'
   const [focusTarget, setFocusTarget] = useState(null);
   const [activeCamId, setActiveCamId] = useState('encore-bow');
   const [selectedPortId, setSelectedPortId] = useState('hermosa');
@@ -336,6 +337,24 @@ export default function App() {
               >
                 Live Radar
               </button>
+              <button
+                className={`mini-btn ${basemap === 'satellite' ? 'on' : ''}`}
+                onClick={() => setBasemap('satellite')}
+              >
+                Satellite
+              </button>
+              <button
+                className={`mini-btn ${basemap === 'ocean' ? 'on' : ''}`}
+                onClick={() => setBasemap('ocean')}
+              >
+                Ocean Floor
+              </button>
+              <button
+                className={`mini-btn ${basemap === 'dark' ? 'on' : ''}`}
+                onClick={() => setBasemap('dark')}
+              >
+                Dark Map
+              </button>
               <button className="mini-btn" onClick={() => setFocusTarget({ type: 'family', t: Date.now() })}>
                 Focus Family
               </button>
@@ -347,7 +366,7 @@ export default function App() {
               </button>
             </div>
           </div>
-          <TacticalMap data={data} layers={layers} focusTarget={focusTarget} />
+          <TacticalMap data={data} layers={layers} focusTarget={focusTarget} basemap={basemap} />
         </div>
 
         <div className="card">
