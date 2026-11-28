@@ -686,6 +686,70 @@ export default function App() {
               </div>
             ))}
           </div>
+
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: 10 }}>
+            <div className="kpi-label" style={{ marginBottom: 7 }}>
+              <Sparkles size={12} /> Social Pulse &amp; Nov 29 Sailing Roll Calls (#NorwegianEncore)
+            </div>
+            <div className="link-row">
+              <a
+                className="ext-pill"
+                href="https://x.com/search?q=%23NorwegianEncore%20OR%20%22Norwegian%20Encore%22&src=typed_query&f=live"
+                target="_blank"
+                rel="noreferrer"
+              >
+                X / Live #NorwegianEncore ↗
+              </a>
+              <a
+                className="ext-pill"
+                href="https://www.tiktok.com/tag/norwegianencore"
+                target="_blank"
+                rel="noreferrer"
+              >
+                TikTok #NorwegianEncore ↗
+              </a>
+              <a
+                className="ext-pill"
+                href="https://www.instagram.com/explore/tags/norwegianencore/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Instagram #NorwegianEncore ↗
+              </a>
+              <a
+                className="ext-pill"
+                href="https://www.youtube.com/results?search_query=%22Norwegian+Encore%22+Mexican+Riviera&sp=CAI%253D"
+                target="_blank"
+                rel="noreferrer"
+              >
+                YouTube Latest Clips ↗
+              </a>
+              <a
+                className="ext-pill"
+                href="https://www.facebook.com/search/groups/?q=Norwegian%20Encore%20November%2029%202026"
+                target="_blank"
+                rel="noreferrer"
+              >
+                FB Nov 29 Roll Call ↗
+              </a>
+              <a
+                className="ext-pill"
+                href="https://boards.cruisecritic.com/forum/836-norwegian-encore-roll-calls"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Cruise Critic Roll Calls ↗
+              </a>
+              <a
+                className="ext-pill"
+                href="https://www.cruiseshiptracking.com/roll-calls/04b9355b-d1a7-46d5-912d-9fcccfc6e6b5"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Nov 29 Sailing Hub ↗
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
