@@ -1,0 +1,160 @@
+import React, { useEffect, useRef } from 'react';
+import L from 'leaflet';
+
+export default function TacticalMap({ data, layers, focusTarget }) {
+  const mapElRef = useRef(null);
+  const mapRef = useRef(null);
+  const layerGroupRef = useRef(null);
+
+  useEffect(() => {
+    if (!mapElRef.current || mapRef.current) return;
+
+    const map = L.map(mapElRef.current, {
+      center: [28.5, -113.5],
+      zoom: 5,
+      zoomControl: true,
+      scrollWheelZoom: true,
+    });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 18,
+    }).addTo(map);
+
+    layerGroupRef.current = L.layerGroup().addTo(map);
+    mapRef.current = map;
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    const grp = layerGroupRef.current;
+    if (!map || !grp || !data) return;
+
+    grp.clearLayers();
+
+    // 1. Route polyline
+    if (layers.route && data.trip?.route_waypoints?.length) {
+      L.polyline(data.trip.route_waypoints, {
+        color: '#38bdf8',
+        weight: 2.2,
+        opacity: 0.65,
+        dashArray: '6 7',
+      }).addTo(grp);
+    }
+
+    // 2. Recorded AIS breadcrumb trail
+    const aisTrail = data.history?.ais_track || [];
+    if (layers.route && aisTrail.length > 1) {
+      L.polyline(
+        aisTrail.map((p) => [p.lat, p.lon]),
+        { color: '#10b981', weight: 3, opacity: 0.9 }
+      ).addTo(grp);
+    }
+
+    // 3. Port markers
+    (data.ports || []).forEach((pt) => {
+      const isHotel = pt.id === 'hermosa';
+      const marker = L.circleMarker([pt.lat, pt.lon], {
+        radius: isHotel ? 8 : 6,
+        color: isHotel ? '#f59e0b' : '#38bdf8',
+        fillColor: isHotel ? '#f59e0b' : '#0ea5e9',
+        fillOpacity: 0.85,
+        weight: 2,
+      });
+      const temp = pt.weather?.temperature_2m != null ? `${Math.round(pt.weather.temperature_2m)}°F` : '—';
+      const wave = pt.marine?.wave_height != null ? `${pt.marine.wave_height.toFixed(1)} ft` : '—';
+      marker.bindPopup(
+        `<strong>${pt.name}</strong><br/>${pt.day}<br/>Temp: ${temp} · Waves: ${wave}`
+      );
+      marker.addTo(grp);
+    });
+
+    // 4. NOAA Buoys
+    if (layers.buoys) {
+      (data.buoys || []).forEach((b) => {
+        const buoyMarker = L.circleMarker([b.lat, b.lon], {
+          radius: 5,
+          color: '#2dd4bf',
+          fillColor: '#14b8a6',
+          fillOpacity: 0.8,
+          weight: 1.5,
+        });
+        buoyMarker.bindPopup(
+          `<strong>NOAA Buoy ${b.id}</strong><br/>${b.name}<br/>` +
+            `Waves: ${b.wave_ft ?? '—'} ft (${b.dominant_period_s ?? '—'}s)<br/>` +
+            `Water: ${b.water_temp_f ?? '—'}°F`
+        );
+        buoyMarker.addTo(grp);
+      });
+    }
+
+    // 5. USGS Earthquakes
+    if (layers.quakes) {
+      (data.earthquakes?.all || []).forEach((q) => {
+        const isHigh = q.mag >= 4.0;
+        const isMed = q.mag >= 3.0 && q.mag < 4.0;
+        const color = isHigh ? '#ef4444' : isMed ? '#f59e0b' : '#38bdf8';
+        const radius = Math.max(4, q.mag * 3.2);
+        const qMarker = L.circleMarker([q.lat, q.lon], {
+          radius,
+          color,
+          fillColor: color,
+          fillOpacity: isHigh ? 0.45 : 0.28,
+          weight: isHigh ? 2.5 : 1.3,
+        });
+        qMarker.bindPopup(
+          `<strong>M ${q.mag.toFixed(2)} Earthquake</strong><br/>${q.place}<br/>` +
+            `Depth: ${q.depth_km} km · Family dist: ${q.dist_family_km} km<br/>` +
+            `${q.time_iso}<br/>` +
+            (q.url ? `<a href="${q.url}" target="_blank" rel="noreferrer">USGS Details ↗</a>` : '')
+        );
+        qMarker.addTo(grp);
+      });
+    }
+
+    // 6. Live Norwegian Encore Ship Marker
+    const ais = data.ship?.ais;
+    if (ais?.lat && ais?.lon) {
+      const hdg = ais.heading ?? ais.cog ?? 0;
+      const shipIcon = L.divIcon({
+        className: 'ship-div-icon',
+        html: `<div style="transform:rotate(${hdg}deg);width:26px;height:26px;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="#10b981" stroke="#042f2e" stroke-width="1.5">
+            <path d="M12 2L19 20L12 16L5 20L12 2Z" />
+          </svg>
+        </div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+      });
+      const shipMarker = L.marker([ais.lat, ais.lon], { icon: shipIcon });
+      shipMarker.bindPopup(
+        `<strong>NORWEGIAN ENCORE (Live AIS)</strong><br/>` +
+          `Pos: ${ais.lat.toFixed(4)}°N, ${ais.lon.toFixed(4)}°W<br/>` +
+          `Speed: ${ais.sog ?? '—'} kn · Hdg: ${hdg}°<br/>` +
+          `Dest: ${ais.destination ?? '—'} · ETA: ${ais.eta ?? '—'}<br/>` +
+          `Seen: ${ais.seen ?? '—'}`
+      );
+      shipMarker.addTo(grp);
+    }
+  }, [data, layers]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !data || !focusTarget) return;
+    if (focusTarget.type === 'family') {
+      map.flyTo([data.trip.family_coords.lat, data.trip.family_coords.lon], 10, { duration: 1.0 });
+    } else if (focusTarget.type === 'ship' && data.ship?.ais?.lat) {
+      map.flyTo([data.ship.ais.lat, data.ship.ais.lon], 8, { duration: 1.0 });
+    } else if (focusTarget.type === 'route') {
+      map.flyTo([27.3, -112.2], 5, { duration: 1.0 });
+    }
+  }, [focusTarget, data]);
+
+  return <div ref={mapElRef} className="map-wrap" />;
+}

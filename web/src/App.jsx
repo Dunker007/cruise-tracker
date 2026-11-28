@@ -1,0 +1,589 @@
+import React, { useEffect, useState, useCallback } from 'react';
+import {
+  Activity,
+  AlertTriangle,
+  Anchor,
+  Camera,
+  Compass,
+  ExternalLink,
+  MapPin,
+  Newspaper,
+  Radio,
+  RefreshCw,
+  Ship,
+  Thermometer,
+  Waves,
+  Wind,
+} from 'lucide-react';
+import TacticalMap from './components/TacticalMap.jsx';
+
+const WMO_MAP = {
+  0: 'Clear Sky',
+  1: 'Mainly Clear',
+  2: 'Partly Cloudy',
+  3: 'Overcast',
+  45: 'Fog',
+  48: 'Rime Fog',
+  51: 'Light Drizzle',
+  53: 'Drizzle',
+  61: 'Light Rain',
+  63: 'Rain',
+  65: 'Heavy Rain',
+  80: 'Rain Showers',
+  95: 'Thunderstorm',
+};
+
+function degToCompass(deg) {
+  if (deg == null) return '—';
+  const dirs = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+  return dirs[Math.round(deg / 22.5) % 16];
+}
+
+function fmtClock(date, timeZone) {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(date);
+}
+
+export default function App() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [now, setNow] = useState(new Date());
+  const [wxTarget, setWxTarget] = useState('family'); // 'family' | 'ship'
+  const [quakeSort, setQuakeSort] = useState('strongest'); // 'strongest' | 'nearest'
+  const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true });
+  const [focusTarget, setFocusTarget] = useState(null);
+  const [liveNote, setLiveNote] = useState('Collector snapshot loaded');
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const loadSnapshot = useCallback(async () => {
+    try {
+      const res = await fetch(`/data/voyage-data.json?t=${Date.now()}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      setData(json);
+      setError(null);
+      return json;
+    } catch (err) {
+      setError(err.message);
+      return null;
+    }
+  }, []);
+
+  useEffect(() => {
+    loadSnapshot();
+  }, [loadSnapshot]);
+
+  // Client-side live refresh of CORS-enabled public APIs (Open-Meteo, USGS, NWS)
+  const refreshLiveFeeds = async () => {
+    if (!data) return;
+    setRefreshing(true);
+    try {
+      const base = (await loadSnapshot()) || data;
+      const lat = base.trip.family_coords.lat;
+      const lon = base.trip.family_coords.lon;
+
+      const [wxRes, marRes, qRes, alRes] = await Promise.allSettled([
+        fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America/Los_Angeles`
+        ).then((r) => r.json()),
+        fetch(
+          `https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon - 0.08}&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature&length_unit=imperial&timezone=America/Los_Angeles`
+        ).then((r) => r.json()),
+        fetch(
+          `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-27T00:00:00&minlatitude=18.0&maxlatitude=36.0&minlongitude=-121.0&maxlongitude=-103.0&minmagnitude=1.8&orderby=time&limit=150`
+        ).then((r) => r.json()),
+        fetch(`https://api.weather.gov/alerts/active?point=33.8553,-118.3907`).then((r) => r.json()),
+      ]);
+
+      const next = structuredClone(base);
+      if (wxRes.status === 'fulfilled' && wxRes.value?.current) {
+        next.family_conditions.weather = wxRes.value.current;
+      }
+      if (marRes.status === 'fulfilled' && marRes.value?.current) {
+        const mc = marRes.value.current;
+        if (mc.sea_surface_temperature != null) {
+          mc.sea_surface_temp_c = Number(mc.sea_surface_temperature.toFixed(1));
+          mc.sea_surface_temp_f = Number(((mc.sea_surface_temperature * 9) / 5 + 32).toFixed(1));
+        }
+        next.family_conditions.marine = mc;
+      }
+      if (qRes.status === 'fulfilled' && qRes.value?.features) {
+        const parsed = qRes.value.features.map((f) => {
+          const p = f.properties || {};
+          const [qlon, qlat, depth] = f.geometry.coordinates;
+          const R = 6371;
+          const dLat = ((qlat - lat) * Math.PI) / 180;
+          const dLon = ((qlon - lon) * Math.PI) / 180;
+          const a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos((lat * Math.PI) / 180) * Math.cos((qlat * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+          const dist = Number((2 * R * Math.asin(Math.sqrt(a))).toFixed(1));
+          return {
+            id: f.id,
+            mag: Number((p.mag || 0).toFixed(2)),
+            place: p.place || 'Unknown',
+            time_ms: p.time,
+            time_iso: new Date(p.time).toISOString().replace('.000Z', 'Z'),
+            lat: Number(qlat.toFixed(4)),
+            lon: Number(qlon.toFixed(4)),
+            depth_km: Number((depth || 0).toFixed(1)),
+            tsunami: p.tsunami || 0,
+            url: p.url,
+            dist_family_km: dist,
+          };
+        });
+        next.earthquakes.all = parsed;
+        next.earthquakes.total_corridor = parsed.length;
+        next.earthquakes.strongest = [...parsed].sort((a, b) => b.mag - a.mag).slice(0, 15);
+        next.earthquakes.nearest = [...parsed].sort((a, b) => a.dist_family_km - b.dist_family_km).slice(0, 15);
+        next.earthquakes.max_mag = next.earthquakes.strongest[0]?.mag ?? 0;
+      }
+      if (alRes.status === 'fulfilled' && alRes.value?.features) {
+        next.alerts = alRes.value.features.map((f) => ({
+          id: f.properties?.id,
+          event: f.properties?.event,
+          severity: f.properties?.severity,
+          headline: f.properties?.headline,
+          sender: f.properties?.senderName,
+        }));
+      }
+
+      setData(next);
+      setLiveNote(`Live browser sync at ${fmtClock(new Date(), 'America/Chicago')} CST`);
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  if (error) {
+    return (
+      <div className="app-shell">
+        <div className="card">
+          <div className="card-title">Telemetry Offline</div>
+          <p>Could not load voyage telemetry ({error}). Run collector/collect.py first.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return (
+      <div className="app-shell">
+        <div className="card">
+          <div className="card-title">Acquiring Satellite &amp; AIS Telemetry...</div>
+        </div>
+      </div>
+    );
+  }
+
+  const activeDay = data.trip.active_day;
+  const ais = data.ship.ais || {};
+  const wxObj = wxTarget === 'family' ? data.family_conditions?.weather : data.ship?.weather;
+  const marObj = wxTarget === 'family' ? data.family_conditions?.marine : data.ship?.marine;
+  const quakeList = quakeSort === 'strongest' ? data.earthquakes.strongest : data.earthquakes.nearest;
+
+  return (
+    <div className="app-shell">
+      {/* Active Weather / Marine Alerts */}
+      {data.alerts?.length > 0 && (
+        <div className="alert-banner">
+          <span className="alert-pill">
+            <AlertTriangle size={12} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+            ACTIVE NWS ALERT
+          </span>
+          {data.alerts.map((al, i) => (
+            <span key={al.id || i}>
+              <strong>{al.event}:</strong> {al.headline}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Command Header */}
+      <header className="cmd-header">
+        <div className="brand-block">
+          <div className="brand-kicker">CRUISE.DLXSTUDIOS.AI // 10-DAY VOYAGE TELEMETRY</div>
+          <h1>
+            <span className="status-dot" />
+            Norwegian Encore · Mexican Riviera Mission
+          </h1>
+          <div className="brand-sub">
+            <strong>Now:</strong> {activeDay.title} — {activeDay.location} ({activeDay.port_time})
+          </div>
+        </div>
+
+        <div className="header-right">
+          <div className="clock-box">
+            <span className="lbl">SHIP / PST</span>
+            <span className="val">{fmtClock(now, 'America/Los_Angeles')}</span>
+          </div>
+          <div className="clock-box">
+            <span className="lbl">HOME / WI (CST)</span>
+            <span className="val">{fmtClock(now, 'America/Chicago')}</span>
+          </div>
+          <div className="clock-box">
+            <span className="lbl">UTC ZULU</span>
+            <span className="val">{fmtClock(now, 'UTC')}</span>
+          </div>
+          <div className="day-badge">
+            DAY {activeDay.day} / {data.trip.total_days}
+          </div>
+          <button className="btn" onClick={refreshLiveFeeds} disabled={refreshing}>
+            <RefreshCw size={14} className={refreshing ? 'spin' : ''} />
+            {refreshing ? 'SYNCING...' : 'LIVE SYNC'}
+          </button>
+        </div>
+      </header>
+
+      {/* Hero Grid: Tactical Map + Bridge Cam / Ship Vitals */}
+      <section className="hero-grid">
+        <div className="card">
+          <div className="card-head">
+            <div className="card-title">
+              <Compass size={15} /> Tactical Maritime &amp; Seismic Map
+            </div>
+            <div className="map-controls">
+              <button
+                className={`mini-btn ${layers.route ? 'on' : ''}`}
+                onClick={() => setLayers((l) => ({ ...l, route: !l.route }))}
+              >
+                Route
+              </button>
+              <button
+                className={`mini-btn ${layers.quakes ? 'on' : ''}`}
+                onClick={() => setLayers((l) => ({ ...l, quakes: !l.quakes }))}
+              >
+                Quakes ({data.earthquakes.total_corridor})
+              </button>
+              <button
+                className={`mini-btn ${layers.buoys ? 'on' : ''}`}
+                onClick={() => setLayers((l) => ({ ...l, buoys: !l.buoys }))}
+              >
+                NOAA Buoys
+              </button>
+              <button className="mini-btn" onClick={() => setFocusTarget({ type: 'family', t: Date.now() })}>
+                Focus Family
+              </button>
+              <button className="mini-btn" onClick={() => setFocusTarget({ type: 'ship', t: Date.now() })}>
+                Focus Ship
+              </button>
+              <button className="mini-btn" onClick={() => setFocusTarget({ type: 'route', t: Date.now() })}>
+                Full Route
+              </button>
+            </div>
+          </div>
+          <TacticalMap data={data} layers={layers} focusTarget={focusTarget} />
+        </div>
+
+        <div className="card">
+          <div className="card-head">
+            <div className="card-title">
+              <Camera size={15} /> Live Bridge Bow Cam &amp; AIS
+            </div>
+            <span className="card-meta">IMO {data.ship.imo} · MMSI {data.ship.mmsi}</span>
+          </div>
+
+          <div className="cam-frame">
+            <img
+              src={`/cam/latest.jpg?t=${data.generated_at}`}
+              alt="Norwegian Encore Forward Bridge Webcam"
+            />
+            <div className="cam-overlay">
+              <span className="live-tag">
+                <Radio size={12} /> BOW CAM SNAPSHOT
+              </span>
+              <span>{data.ship.cam_frame_count} frames archived</span>
+            </div>
+          </div>
+
+          <div className="vitals-grid">
+            <div className="vital-cell">
+              <div className="k">Live AIS Position</div>
+              <div className="v">
+                {ais.lat != null ? `${ais.lat.toFixed(3)}°N, ${Math.abs(ais.lon).toFixed(3)}°W` : '—'}
+              </div>
+            </div>
+            <div className="vital-cell">
+              <div className="k">Speed / Heading</div>
+              <div className="v">
+                {ais.sog ?? '—'} kn · {ais.heading ?? ais.cog ?? '—'}° ({degToCompass(ais.heading ?? ais.cog)})
+              </div>
+            </div>
+            <div className="vital-cell">
+              <div className="k">Destination / ETA</div>
+              <div className="v">
+                {ais.destination || 'US LAX'} · {ais.eta || 'Nov 29 AM'}
+              </div>
+            </div>
+            <div className="vital-cell">
+              <div className="k">Ship ↔ Family Dist</div>
+              <div className="v">
+                {data.trip.ship_to_family_km} km ({Math.round(data.trip.ship_to_family_km * 0.53996)} nm)
+              </div>
+            </div>
+          </div>
+
+          <div className="link-row">
+            <a className="ext-pill" href={data.ship.trackers.vesselfinder} target="_blank" rel="noreferrer">
+              VesselFinder <ExternalLink size={10} />
+            </a>
+            <a className="ext-pill" href={data.ship.trackers.cruisemapper} target="_blank" rel="noreferrer">
+              CruiseMapper <ExternalLink size={10} />
+            </a>
+            <a className="ext-pill" href={data.ship.trackers.cruisingearth_cam} target="_blank" rel="noreferrer">
+              Cruising Earth Cam <ExternalLink size={10} />
+            </a>
+            <a className="ext-pill" href={data.ship.webcam_url} target="_blank" rel="noreferrer">
+              Direct NCL Feed <ExternalLink size={10} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Telemetry Target Switch + 6-KPI Strip */}
+      <div className="card-head" style={{ marginBottom: 10 }}>
+        <div className="card-title">
+          <Waves size={15} /> Live Atmospheric &amp; Sea State Telemetry
+        </div>
+        <div className="map-controls">
+          <button
+            className={`mini-btn ${wxTarget === 'family' ? 'on' : ''}`}
+            onClick={() => setWxTarget('family')}
+          >
+            <MapPin size={11} style={{ verticalAlign: '-1px', marginRight: 4 }} />
+            Family Location ({activeDay.day <= 2 ? 'Hermosa Beach' : 'Onboard'})
+          </button>
+          <button
+            className={`mini-btn ${wxTarget === 'ship' ? 'on' : ''}`}
+            onClick={() => setWxTarget('ship')}
+          >
+            <Ship size={11} style={{ verticalAlign: '-1px', marginRight: 4 }} />
+            Ship Live Position (Off Baja)
+          </button>
+        </div>
+      </div>
+
+      <section className="kpi-strip">
+        <div className="kpi-card">
+          <div className="kpi-label"><Thermometer size={12} /> Air Temp</div>
+          <div className="kpi-val">{wxObj?.temperature_2m != null ? `${wxObj.temperature_2m.toFixed(1)}°F` : '—'}</div>
+          <div className="kpi-sub">
+            Feels {wxObj?.apparent_temperature?.toFixed(1) ?? '—'}°F · {WMO_MAP[wxObj?.weather_code] || 'Coastal'}
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label"><Waves size={12} /> Wave Height</div>
+          <div className="kpi-val">{marObj?.wave_height != null ? `${marObj.wave_height.toFixed(1)} ft` : '—'}</div>
+          <div className="kpi-sub">
+            Swell {marObj?.swell_wave_height?.toFixed(1) ?? '—'} ft @ {marObj?.swell_wave_period?.toFixed(1) ?? '—'}s
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label"><Compass size={12} /> Swell Dir / SST</div>
+          <div className="kpi-val">{marObj?.sea_surface_temp_f != null ? `${marObj.sea_surface_temp_f}°F` : '—'}</div>
+          <div className="kpi-sub">
+            Water {marObj?.sea_surface_temp_c ?? '—'}°C · From {degToCompass(marObj?.wave_direction)} ({marObj?.wave_direction ?? '—'}°)
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label"><Wind size={12} /> Wind &amp; Gusts</div>
+          <div className="kpi-val">{wxObj?.wind_speed_10m != null ? `${wxObj.wind_speed_10m.toFixed(1)} mph` : '—'}</div>
+          <div className="kpi-sub">
+            Gusts {wxObj?.wind_gusts_10m?.toFixed(1) ?? '—'} mph · {degToCompass(wxObj?.wind_direction_10m)}
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label"><Activity size={12} /> Barometer / RH</div>
+          <div className="kpi-val">{wxObj?.surface_pressure != null ? `${wxObj.surface_pressure.toFixed(1)}` : '—'}</div>
+          <div className="kpi-sub">hPa · Humidity {wxObj?.relative_humidity_2m ?? '—'}%</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label"><AlertTriangle size={12} /> Seismic Max</div>
+          <div className="kpi-val" style={{ color: data.earthquakes.max_mag >= 4 ? '#f87171' : '#38bdf8' }}>
+            M {data.earthquakes.max_mag.toFixed(2)}
+          </div>
+          <div className="kpi-sub">{data.earthquakes.total_corridor} corridor quakes since Nov 27</div>
+        </div>
+      </section>
+
+      {/* Split Deck: USGS Seismic Watch & Happening Now */}
+      <section className="split-grid">
+        <div className="card">
+          <div className="card-head">
+            <div className="card-title">
+              <Activity size={15} /> USGS Seismic Radar (Pacific Corridor)
+            </div>
+            <div className="map-controls">
+              <button
+                className={`mini-btn ${quakeSort === 'strongest' ? 'on' : ''}`}
+                onClick={() => setQuakeSort('strongest')}
+              >
+                Strongest
+              </button>
+              <button
+                className={`mini-btn ${quakeSort === 'nearest' ? 'on' : ''}`}
+                onClick={() => setQuakeSort('nearest')}
+              >
+                Closest to Family
+              </button>
+            </div>
+          </div>
+
+          <div className="scroll-list">
+            {quakeList.map((q) => {
+              const cls = q.mag >= 4.0 ? 'mag-high' : q.mag >= 3.0 ? 'mag-med' : 'mag-low';
+              return (
+                <div className="quake-row" key={q.id}>
+                  <div className={`mag-badge ${cls}`}>M{q.mag.toFixed(1)}</div>
+                  <div>
+                    <div className="quake-place">{q.place}</div>
+                    <div className="quake-meta">
+                      {q.dist_family_km} km from family · Depth {q.depth_km} km · {q.time_iso.replace('T', ' ').replace('Z', ' UTC')}
+                    </div>
+                  </div>
+                  {q.url && (
+                    <a className="ext-pill" href={q.url} target="_blank" rel="noreferrer">
+                      USGS ↗
+                    </a>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card-head">
+            <div className="card-title">
+              <Newspaper size={15} /> Happening Now — Local Intel
+            </div>
+            <span className="card-meta">{activeDay.location}</span>
+          </div>
+
+          <div className="scroll-list">
+            {(data.happening_now || []).map((item, idx) => (
+              <div className="news-row" key={idx}>
+                <a className="news-title" href={item.link || '#'} target="_blank" rel="noreferrer">
+                  {item.title}
+                </a>
+                <div className="news-meta">
+                  {item.source || 'Local Wire'} {item.published ? `· ${item.published}` : ''}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NOAA Coastal Buoys Array */}
+      <section className="card" style={{ marginBottom: 16 }}>
+        <div className="card-head">
+          <div className="card-title">
+            <Anchor size={15} /> NOAA NDBC Live Ocean Buoy Array (SoCal Coast)
+          </div>
+          <span className="card-meta">Direct Hardware Telemetry</span>
+        </div>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="buoy-table">
+            <thead>
+              <tr>
+                <th>Station</th>
+                <th>Location</th>
+                <th>Wave Height</th>
+                <th>Dominant Period</th>
+                <th>Wave Dir</th>
+                <th>Water Temp</th>
+                <th>Observed (UTC)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(data.buoys || []).map((b) => (
+                <tr key={b.id}>
+                  <td><strong>#{b.id}</strong></td>
+                  <td>{b.name}</td>
+                  <td>{b.wave_ft != null ? `${b.wave_ft} ft (${b.wave_m}m)` : '—'}</td>
+                  <td>{b.dominant_period_s != null ? `${b.dominant_period_s} s` : '—'}</td>
+                  <td>{b.mean_wave_dir != null ? `${b.mean_wave_dir}° (${degToCompass(b.mean_wave_dir)})` : '—'}</td>
+                  <td>{b.water_temp_f != null ? `${b.water_temp_f}°F (${b.water_temp_c}°C)` : '—'}</td>
+                  <td>{b.observed_utc || b.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* All 5 Key Stops Weather & Sea Strip */}
+      <section className="card" style={{ marginBottom: 16 }}>
+        <div className="card-head">
+          <div className="card-title">
+            <MapPin size={15} /> Route Port Conditions (Live Snapshot)
+          </div>
+          <span className="card-meta">Hermosa Beach → LA → Cabo → Mazatlán → Puerto Vallarta</span>
+        </div>
+        <div className="port-grid">
+          {(data.ports || []).map((pt) => (
+            <div className="port-card" key={pt.id}>
+              <div className="port-name">{pt.name}</div>
+              <div className="port-day">{pt.day}</div>
+              <div className="port-stats">
+                <span className="port-temp">
+                  {pt.weather?.temperature_2m != null ? `${Math.round(pt.weather.temperature_2m)}°F` : '—'}
+                </span>
+                <span className="card-meta">
+                  Waves {pt.marine?.wave_height != null ? `${pt.marine.wave_height.toFixed(1)} ft` : '—'}
+                </span>
+              </div>
+              <div className="kpi-sub">
+                SST {pt.marine?.sea_surface_temp_f ?? '—'}°F · Wind {pt.weather?.wind_speed_10m?.toFixed(0) ?? '—'} mph
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 10-Day Voyage Mission Timeline */}
+      <section className="card">
+        <div className="card-head">
+          <div className="card-title">
+            <Ship size={15} /> 10-Day Voyage Mission Log (Nov 27 – Dec 6, 2026)
+          </div>
+          <span className="card-meta">
+            {data.history?.snapshots?.length || 1} telemetry snapshots · {data.history?.ais_track?.length || 1} AIS fixes archived
+          </span>
+        </div>
+        <div className="timeline-grid">
+          {(data.trip.itinerary || []).map((d) => {
+            const isActive = d.day === activeDay.day;
+            const isPast = d.day < activeDay.day;
+            return (
+              <div key={d.day} className={`day-card ${isActive ? 'active' : isPast ? 'past' : ''}`}>
+                <div className="day-num">
+                  <span>DAY {d.day} · {d.date.slice(5)}</span>
+                  <span>{isActive ? '● LIVE' : isPast ? 'DONE' : d.phase.toUpperCase()}</span>
+                </div>
+                <div className="day-title">{d.title}</div>
+                <div className="day-sub">{d.port_time}</div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <footer className="footer-note">
+        DLX Studios (Dunker + Lux) · Target Host: <strong>cruise.dlxstudios.ai</strong> · Last Collector Run:{' '}
+        {data.generated_at} · {liveNote}
+      </footer>
+    </div>
+  );
+}

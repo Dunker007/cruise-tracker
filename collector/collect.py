@@ -1,0 +1,626 @@
+#!/usr/bin/env python3
+"""
+Norwegian Encore 10-Day Voyage Telemetry Collector
+Captures live AIS, Bridge Cam, Weather, Marine/Sea State, NOAA Buoys,
+USGS Earthquakes, NWS Alerts, and "Happening Now" local feeds into SQLite
+and exports web/public/data/voyage-data.json for the dashboard.
+"""
+
+import datetime
+import json
+import math
+import os
+import sqlite3
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+DB_PATH = DATA_DIR / "voyage.db"
+WEB_PUBLIC = ROOT / "web" / "public"
+OUT_JSON = WEB_PUBLIC / "data" / "voyage-data.json"
+CAM_DIR = DATA_DIR / "cam_archive"
+WEB_CAM_LATEST = WEB_PUBLIC / "cam" / "latest.jpg"
+
+SHIP = {
+    "name": "Norwegian Encore",
+    "line": "Norwegian Cruise Line",
+    "class": "Breakaway Plus",
+    "imo": 9751511,
+    "mmsi": 311000879,
+    "callsign": "C6EF4",
+    "flag": "Bahamas",
+    "built": 2019,
+    "gross_tons": 169145,
+    "length_ft": 1094,
+    "beam_ft": 136,
+    "decks": 20,
+    "passengers": 3998,
+    "crew": 1735,
+    "webcam_url": "https://www.ncl.com/shipcams/encorecam/fullsize.jpg",
+    "trackers": {
+        "vesselfinder": "https://www.vesselfinder.com/vessels/details/9751511",
+        "cruisemapper": "https://www.cruisemapper.com/ships/Norwegian-Encore-1518",
+        "cruisingearth_cam": "https://www.cruisingearth.com/ship-webcams/norwegian-cruise-line/norwegian-encore/",
+        "pavlus": "https://pavlus.com/ship-tracker/norwegian-cruise-line/",
+    },
+}
+
+ITINERARY = [
+    {
+        "day": 1,
+        "date": "2026-11-27",
+        "phase": "pre-cruise",
+        "title": "Travel Day — Arrival in SoCal",
+        "location": "Los Angeles / South Bay, CA",
+        "lat": 33.8553,
+        "lon": -118.3907,
+        "port_time": "Travel & Check-in",
+        "news_query": "Hermosa Beach OR Los Angeles weather surf",
+    },
+    {
+        "day": 2,
+        "date": "2026-11-28",
+        "phase": "pre-cruise",
+        "title": "Hermosa Beach Pre-Cruise Night",
+        "location": "Holiday Inn Express, 125 PCH, Hermosa Beach, CA",
+        "lat": 33.8553,
+        "lon": -118.3907,
+        "port_time": "Hotel Stay — Ship arrives LA tomorrow AM",
+        "news_query": "Hermosa Beach OR Manhattan Beach OR San Pedro California",
+    },
+    {
+        "day": 3,
+        "date": "2026-11-29",
+        "phase": "embarkation",
+        "title": "Embarkation — Port of Los Angeles",
+        "location": "World Cruise Center, San Pedro, CA",
+        "lat": 33.7490,
+        "lon": -118.2775,
+        "port_time": "Ship arrives 07:00 · Departs 16:00 PST",
+        "news_query": "Port of Los Angeles OR San Pedro cruise",
+    },
+    {
+        "day": 4,
+        "date": "2026-11-30",
+        "phase": "at-sea",
+        "title": "At Sea — Southbound Baja Coast",
+        "location": "Pacific Ocean (Off Baja California)",
+        "lat": 28.2000,
+        "lon": -115.8000,
+        "port_time": "Full Sea Day — Cruising South",
+        "news_query": "Baja California Pacific weather marine",
+    },
+    {
+        "day": 5,
+        "date": "2026-12-01",
+        "phase": "port",
+        "title": "Cabo San Lucas, Mexico",
+        "location": "Cabo San Lucas, Baja California Sur",
+        "lat": 22.8800,
+        "lon": -109.9080,
+        "port_time": "11:00 – 19:00 MST (Tender Port)",
+        "news_query": "Cabo San Lucas news OR weather",
+    },
+    {
+        "day": 6,
+        "date": "2026-12-02",
+        "phase": "port",
+        "title": "Mazatlán, Mexico",
+        "location": "Mazatlán, Sinaloa (Mexican Riviera)",
+        "lat": 23.1970,
+        "lon": -106.4230,
+        "port_time": "08:00 – 18:00 MST",
+        "news_query": "Mazatlan Sinaloa news OR weather",
+    },
+    {
+        "day": 7,
+        "date": "2026-12-03",
+        "phase": "port",
+        "title": "Puerto Vallarta, Mexico",
+        "location": "Puerto Vallarta, Jalisco (Bahía de Banderas)",
+        "lat": 20.6534,
+        "lon": -105.2390,
+        "port_time": "08:00 – 18:00 CST",
+        "news_query": "Puerto Vallarta news OR weather",
+    },
+    {
+        "day": 8,
+        "date": "2026-12-04",
+        "phase": "at-sea",
+        "title": "At Sea — Northbound Pacific",
+        "location": "Pacific Ocean (Off Baja Sur)",
+        "lat": 24.5000,
+        "lon": -112.5000,
+        "port_time": "Full Sea Day — Cruising North",
+        "news_query": "Baja California Sur Pacific weather",
+    },
+    {
+        "day": 9,
+        "date": "2026-12-05",
+        "phase": "at-sea",
+        "title": "At Sea — Approaching California",
+        "location": "Pacific Ocean (Off Northern Baja)",
+        "lat": 29.5000,
+        "lon": -116.5000,
+        "port_time": "Full Sea Day — Final Night Aboard",
+        "news_query": "Southern California Pacific marine forecast",
+    },
+    {
+        "day": 10,
+        "date": "2026-12-06",
+        "phase": "disembarkation",
+        "title": "Disembarkation — Port of Los Angeles",
+        "location": "World Cruise Center, San Pedro, CA",
+        "lat": 33.7490,
+        "lon": -118.2775,
+        "port_time": "Arrives 07:00 PST · Travel Home",
+        "news_query": "Los Angeles weather OR LAX airport",
+    },
+]
+
+PORTS = [
+    {"id": "hermosa", "name": "Hermosa Beach Hotel", "lat": 33.8553, "lon": -118.3907, "tz": "America/Los_Angeles", "day": "Day 2 (Nov 28)"},
+    {"id": "la", "name": "Port of Los Angeles", "lat": 33.7490, "lon": -118.2775, "tz": "America/Los_Angeles", "day": "Day 3 & 10 (Nov 29 / Dec 6)"},
+    {"id": "cabo", "name": "Cabo San Lucas", "lat": 22.8800, "lon": -109.9080, "tz": "America/Mazatlan", "day": "Day 5 (Dec 1)"},
+    {"id": "mazatlan", "name": "Mazatlán", "lat": 23.1970, "lon": -106.4230, "tz": "America/Mazatlan", "day": "Day 6 (Dec 2)"},
+    {"id": "pv", "name": "Puerto Vallarta", "lat": 20.6534, "lon": -105.2390, "tz": "America/Mexico_City", "day": "Day 7 (Dec 3)"},
+]
+
+BUOYS = [
+    {"id": "46221", "name": "Santa Monica Bay", "lat": 33.855, "lon": -118.633},
+    {"id": "46222", "name": "San Pedro Channel", "lat": 33.618, "lon": -118.317},
+    {"id": "46086", "name": "San Clemente Basin", "lat": 32.499, "lon": -118.052},
+    {"id": "46232", "name": "Point Loma South", "lat": 32.530, "lon": -117.431},
+]
+
+# Approximate nautical cruise track waypoints (LA -> Cabo -> Mazatlan -> PV -> LA)
+ROUTE_WAYPOINTS = [
+    [33.749, -118.277],
+    [33.30, -118.45],
+    [32.20, -117.65],
+    [30.50, -116.80],
+    [28.50, -116.00],
+    [26.50, -114.60],
+    [24.50, -112.50],
+    [22.88, -109.91],  # Cabo
+    [22.85, -108.20],
+    [23.20, -106.42],  # Mazatlan
+    [21.90, -105.90],
+    [20.65, -105.24],  # Puerto Vallarta
+    [21.60, -107.20],
+    [23.20, -110.60],
+    [26.00, -114.20],
+    [29.50, -116.50],
+    [32.40, -117.80],
+    [33.749, -118.277],
+]
+
+UA = "LuxRig-CruiseTracker/1.0 (DLX Studios; cruise.dlxstudios.ai)"
+
+
+def http_get(url: str, timeout: int = 15, binary: bool = False):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+        return raw if binary else raw.decode("utf-8", errors="replace")
+
+
+def haversine_km(lat1, lon1, lat2, lon2):
+    R = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return round(2 * R * math.asin(math.sqrt(a)), 1)
+
+
+def init_db():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    CAM_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    WEB_CAM_LATEST.parent.mkdir(parents=True, exist_ok=True)
+
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS ais_track (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            collected_at TEXT NOT NULL,
+            seen_at TEXT,
+            lat REAL NOT NULL,
+            lon REAL NOT NULL,
+            sog REAL,
+            cog REAL,
+            heading REAL,
+            destination TEXT,
+            eta TEXT,
+            source TEXT
+        )
+    """)
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS snapshots (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            collected_at TEXT NOT NULL,
+            trip_day INTEGER,
+            family_lat REAL,
+            family_lon REAL,
+            ship_lat REAL,
+            ship_lon REAL,
+            temp_f REAL,
+            wave_ft REAL,
+            swell_period_s REAL,
+            wind_mph REAL,
+            pressure_hpa REAL,
+            quake_count INTEGER,
+            alert_count INTEGER,
+            payload_json TEXT
+        )
+    """)
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS earthquakes (
+            usgs_id TEXT PRIMARY KEY,
+            mag REAL,
+            place TEXT,
+            event_time_ms INTEGER,
+            lat REAL,
+            lon REAL,
+            depth_km REAL,
+            url TEXT,
+            tsunami INTEGER,
+            first_seen TEXT
+        )
+    """)
+    conn.commit()
+    return conn
+
+
+def get_active_day(now_utc: datetime.datetime):
+    # Use PST (UTC-8) for trip day matching
+    pst = now_utc - datetime.timedelta(hours=8)
+    today_str = pst.strftime("%Y-%m-%d")
+    for item in ITINERARY:
+        if item["date"] == today_str:
+            return item
+    if today_str < ITINERARY[0]["date"]:
+        return ITINERARY[0]
+    return ITINERARY[-1]
+
+
+def fetch_ais():
+    try:
+        data = json.loads(http_get(f"https://ais.openwaters.io/v1/vessels/{SHIP['mmsi']}"))
+        coords = data.get("geometry", {}).get("coordinates", [None, None])
+        props = data.get("properties", {})
+        if coords[0] is not None and coords[1] is not None:
+            return {
+                "lat": round(float(coords[1]), 5),
+                "lon": round(float(coords[0]), 5),
+                "sog": props.get("sog"),
+                "cog": props.get("cog"),
+                "heading": props.get("heading"),
+                "destination": props.get("destination"),
+                "eta": props.get("eta"),
+                "seen": props.get("seen"),
+                "source": props.get("source", "openwaters-ais"),
+                "status": "live",
+            }
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
+    return {"status": "unavailable"}
+
+
+def fetch_bridge_cam(now_tag: str):
+    try:
+        img = http_get(SHIP["webcam_url"], timeout=20, binary=True)
+        if len(img) > 5000:
+            WEB_CAM_LATEST.write_bytes(img)
+            archive_file = CAM_DIR / f"encore_{now_tag}.jpg"
+            archive_file.write_bytes(img)
+            return {"status": "ok", "bytes": len(img), "path": "/cam/latest.jpg", "captured_at": now_tag}
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
+    return {"status": "empty"}
+
+
+def fetch_weather_and_marine(lat: float, lon: float, tz: str = "America/Los_Angeles"):
+    res = {"weather": None, "marine": None, "daily": None}
+    try:
+        w_url = (
+            f"https://api.open-meteo.com/v1/forecast?latitude={lat:.4f}&longitude={lon:.4f}"
+            f"&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,"
+            f"weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+            f"&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,weather_code"
+            f"&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone={urllib.parse.quote(tz)}&forecast_days=5"
+        )
+        w = json.loads(http_get(w_url))
+        res["weather"] = w.get("current")
+        res["daily"] = w.get("daily")
+    except Exception as e:
+        res["weather_error"] = str(e)
+
+    try:
+        # Slight offshore offset if onshore so marine grid cell hits ocean
+        m_lon = lon - 0.08 if lon < -115 else lon - 0.05
+        m_url = (
+            f"https://marine-api.open-meteo.com/v1/marine?latitude={lat:.4f}&longitude={m_lon:.4f}"
+            f"&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,"
+            f"swell_wave_period,sea_surface_temperature"
+            f"&length_unit=imperial&timezone={urllib.parse.quote(tz)}"
+        )
+        m = json.loads(http_get(m_url))
+        cur = m.get("current", {})
+        if cur and cur.get("sea_surface_temperature") is not None:
+            # Marine API returns SST in Celsius; add Fahrenheit convenience field
+            sst_c = cur["sea_surface_temperature"]
+            cur["sea_surface_temp_c"] = round(sst_c, 1)
+            cur["sea_surface_temp_f"] = round(sst_c * 9 / 5 + 32, 1)
+        res["marine"] = cur
+    except Exception as e:
+        res["marine_error"] = str(e)
+    return res
+
+
+def fetch_buoys():
+    results = []
+    for b in BUOYS:
+        entry = dict(b)
+        try:
+            lines = http_get(f"https://www.ndbc.noaa.gov/data/realtime2/{b['id']}.txt", timeout=10).splitlines()
+            if len(lines) >= 3:
+                headers = lines[0].lstrip("#").split()
+                vals = lines[2].split()
+                row = dict(zip(headers, vals))
+                wvht_m = None if row.get("WVHT") in (None, "MM") else float(row["WVHT"])
+                wtmp_c = None if row.get("WTMP") in (None, "MM") else float(row["WTMP"])
+                entry.update({
+                    "status": "live",
+                    "observed_utc": f"{row.get('YY')}-{row.get('MM')}-{row.get('DD')}T{row.get('hh')}:{row.get('mm')}Z",
+                    "wave_m": wvht_m,
+                    "wave_ft": round(wvht_m * 3.28084, 1) if wvht_m is not None else None,
+                    "dominant_period_s": None if row.get("DPD") in (None, "MM") else float(row["DPD"]),
+                    "mean_wave_dir": None if row.get("MWD") in (None, "MM") else int(float(row["MWD"])),
+                    "water_temp_c": wtmp_c,
+                    "water_temp_f": round(wtmp_c * 9 / 5 + 32, 1) if wtmp_c is not None else None,
+                })
+            else:
+                entry["status"] = "no-data"
+        except Exception as e:
+            entry["status"] = "error"
+            entry["error"] = str(e)
+        results.append(entry)
+    return results
+
+
+def fetch_earthquakes(family_lat: float, family_lon: float, ship_lat: float, ship_lon: float):
+    # Query entire trip window (since 2026-11-27T00:00:00Z) across the whole LA->PV Pacific corridor
+    # Bounding box: lat 18..36, lon -121..-103, minmag 1.5
+    url = (
+        "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson"
+        "&starttime=2026-11-27T00:00:00"
+        "&minlatitude=18.0&maxlatitude=36.0&minlongitude=-121.0&maxlongitude=-103.0"
+        "&minmagnitude=1.8&orderby=time&limit=150"
+    )
+    quakes = []
+    try:
+        data = json.loads(http_get(url, timeout=20))
+        for feat in data.get("features", []):
+            p = feat.get("properties", {})
+            g = feat.get("geometry", {}).get("coordinates", [0, 0, 0])
+            qlon, qlat, depth = float(g[0]), float(g[1]), round(float(g[2]), 1)
+            quakes.append({
+                "id": feat.get("id"),
+                "mag": round(float(p.get("mag") or 0), 2),
+                "place": p.get("place", "Unknown"),
+                "time_ms": p.get("time"),
+                "time_iso": datetime.datetime.fromtimestamp(
+                    (p.get("time") or 0) / 1000, tz=datetime.timezone.utc
+                ).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "lat": round(qlat, 4),
+                "lon": round(qlon, 4),
+                "depth_km": depth,
+                "tsunami": int(p.get("tsunami") or 0),
+                "url": p.get("url"),
+                "dist_family_km": haversine_km(family_lat, family_lon, qlat, qlon),
+                "dist_ship_km": haversine_km(ship_lat, ship_lon, qlat, qlon) if ship_lat else None,
+            })
+    except Exception as e:
+        return [], str(e)
+    return quakes, None
+
+
+def fetch_nws_alerts(lat: float, lon: float):
+    alerts = []
+    try:
+        data = json.loads(http_get(f"https://api.weather.gov/alerts/active?point={lat:.4f},{lon:.4f}", timeout=12))
+        for feat in data.get("features", []):
+            p = feat.get("properties", {})
+            alerts.append({
+                "id": p.get("id"),
+                "event": p.get("event"),
+                "severity": p.get("severity"),
+                "urgency": p.get("urgency"),
+                "headline": p.get("headline"),
+                "expires": p.get("expires"),
+                "area": p.get("areaDesc"),
+                "sender": p.get("senderName"),
+            })
+    except Exception:
+        pass
+    return alerts
+
+
+def fetch_happening_now(query: str):
+    items = []
+    try:
+        q = urllib.parse.quote(query)
+        xml_txt = http_get(f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en", timeout=12)
+        root = ET.fromstring(xml_txt)
+        for item in root.findall("./channel/item")[:10]:
+            title = item.findtext("title") or ""
+            link = item.findtext("link") or ""
+            pub = item.findtext("pubDate") or ""
+            source_el = item.find("source")
+            source = source_el.text if source_el is not None else ""
+            items.append({"title": title, "link": link, "published": pub, "source": source})
+    except Exception as e:
+        items.append({"title": f"News feed temporarily unavailable ({e})", "link": "", "published": "", "source": "System"})
+    return items
+
+
+def run():
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    now_tag = now_utc.strftime("%Y%m%d_%H%M%S")
+
+    conn = init_db()
+    cur = conn.cursor()
+
+    active_day = get_active_day(now_utc)
+    ais = fetch_ais()
+    cam = fetch_bridge_cam(now_tag)
+
+    # Determine family location: pre-cruise (Days 1-2) = hotel/SoCal; cruise (Days 3-9) = live ship AIS if valid else itinerary
+    if active_day["day"] <= 2:
+        family_lat, family_lon = active_day["lat"], active_day["lon"]
+        family_mode = "hotel"
+    elif ais.get("status") == "live":
+        family_lat, family_lon = ais["lat"], ais["lon"]
+        family_mode = "ship-ais"
+    else:
+        family_lat, family_lon = active_day["lat"], active_day["lon"]
+        family_mode = "itinerary-est"
+
+    ship_lat = ais.get("lat") or active_day["lat"]
+    ship_lon = ais.get("lon") or active_day["lon"]
+
+    # Record AIS track point
+    if ais.get("status") == "live":
+        cur.execute(
+            """INSERT INTO ais_track (collected_at, seen_at, lat, lon, sog, cog, heading, destination, eta, source)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (now_iso, ais.get("seen"), ais["lat"], ais["lon"], ais.get("sog"),
+             ais.get("cog"), ais.get("heading"), ais.get("destination"), ais.get("eta"), ais.get("source"))
+        )
+
+    # Weather + Marine for family location & ship location
+    family_wx = fetch_weather_and_marine(family_lat, family_lon, "America/Los_Angeles")
+    ship_wx = fetch_weather_and_marine(ship_lat, ship_lon, "America/Los_Angeles")
+
+    # Port weather snapshots
+    port_conditions = []
+    for pt in PORTS:
+        pw = fetch_weather_and_marine(pt["lat"], pt["lon"], pt["tz"])
+        port_conditions.append({
+            **pt,
+            "weather": pw.get("weather"),
+            "marine": pw.get("marine"),
+            "daily": pw.get("daily"),
+        })
+
+    buoys = fetch_buoys()
+    quakes, quake_err = fetch_earthquakes(family_lat, family_lon, ship_lat, ship_lon)
+    alerts = fetch_nws_alerts(33.8553, -118.3907)  # Always monitor SoCal coastal alerts
+    happening_now = fetch_happening_now(active_day["news_query"])
+
+    # Upsert earthquakes into SQLite
+    for q in quakes:
+        cur.execute(
+            """INSERT OR IGNORE INTO earthquakes (usgs_id, mag, place, event_time_ms, lat, lon, depth_km, url, tsunami, first_seen)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (q["id"], q["mag"], q["place"], q["time_ms"], q["lat"], q["lon"], q["depth_km"], q["url"], q["tsunami"], now_iso)
+        )
+
+    # Snapshot summary into SQLite
+    fw = family_wx.get("weather") or {}
+    fm = family_wx.get("marine") or {}
+    cur.execute(
+        """INSERT INTO snapshots (collected_at, trip_day, family_lat, family_lon, ship_lat, ship_lon,
+           temp_f, wave_ft, swell_period_s, wind_mph, pressure_hpa, quake_count, alert_count, payload_json)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (
+            now_iso, active_day["day"], family_lat, family_lon, ship_lat, ship_lon,
+            fw.get("temperature_2m"), fm.get("wave_height"), fm.get("swell_wave_period"),
+            fw.get("wind_speed_10m"), fw.get("surface_pressure"), len(quakes), len(alerts), None,
+        )
+    )
+    conn.commit()
+
+    # Read back history for dashboard charts & track breadcrumbs
+    ais_history = [
+        {"collected_at": r[0], "seen_at": r[1], "lat": r[2], "lon": r[3], "sog": r[4], "heading": r[5]}
+        for r in cur.execute("SELECT collected_at, seen_at, lat, lon, sog, heading FROM ais_track ORDER BY id ASC").fetchall()
+    ]
+    snapshot_history = [
+        {
+            "collected_at": r[0], "trip_day": r[1], "temp_f": r[2], "wave_ft": r[3],
+            "swell_period_s": r[4], "wind_mph": r[5], "pressure_hpa": r[6], "quake_count": r[7]
+        }
+        for r in cur.execute(
+            "SELECT collected_at, trip_day, temp_f, wave_ft, swell_period_s, wind_mph, pressure_hpa, quake_count FROM snapshots ORDER BY id ASC"
+        ).fetchall()
+    ]
+    cam_frames = sorted([f.name for f in CAM_DIR.glob("encore_*.jpg")])
+    conn.close()
+
+    # Sort quakes: highlight closest/largest
+    quakes_by_mag = sorted(quakes, key=lambda x: x["mag"], reverse=True)
+    nearest_quakes = sorted(quakes, key=lambda x: x["dist_family_km"])
+
+    payload = {
+        "generated_at": now_iso,
+        "site": "cruise.dlxstudios.ai",
+        "trip": {
+            "name": "Norwegian Encore · Mexican Riviera 10-Day Mission",
+            "start_date": "2026-11-27",
+            "end_date": "2026-12-06",
+            "total_days": 10,
+            "active_day": active_day,
+            "family_mode": family_mode,
+            "family_coords": {"lat": family_lat, "lon": family_lon},
+            "ship_to_family_km": haversine_km(family_lat, family_lon, ship_lat, ship_lon),
+            "itinerary": ITINERARY,
+            "route_waypoints": ROUTE_WAYPOINTS,
+        },
+        "ship": {
+            **SHIP,
+            "ais": ais,
+            "bridge_cam": cam,
+            "cam_frame_count": len(cam_frames),
+            "weather": ship_wx.get("weather"),
+            "marine": ship_wx.get("marine"),
+        },
+        "family_conditions": family_wx,
+        "ports": port_conditions,
+        "buoys": buoys,
+        "alerts": alerts,
+        "earthquakes": {
+            "total_corridor": len(quakes),
+            "max_mag": quakes_by_mag[0]["mag"] if quakes_by_mag else 0,
+            "strongest": quakes_by_mag[:15],
+            "nearest": nearest_quakes[:15],
+            "all": quakes,
+            "error": quake_err,
+        },
+        "happening_now": happening_now,
+        "history": {
+            "ais_track": ais_history,
+            "snapshots": snapshot_history,
+        },
+    }
+
+    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(
+        f"[OK] {now_iso} | Day {active_day['day']}/10 | "
+        f"AIS: {ais.get('lat')},{ais.get('lon')} ({ais.get('sog')} kn) | "
+        f"Cam: {cam.get('status')} ({cam.get('bytes', 0)}B) | "
+        f"Quakes: {len(quakes)} (max M{payload['earthquakes']['max_mag']}) | "
+        f"Alerts: {len(alerts)} | News: {len(happening_now)} | Saved -> {OUT_JSON}"
+    )
+
+
+if __name__ == "__main__":
+    run()
