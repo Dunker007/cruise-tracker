@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:52:35Z",
+  "generated_at": "2026-11-28T19:53:39Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Mission",
@@ -248,9 +248,9 @@
       "status": "ok",
       "bytes": 53105,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261128_195235"
+      "captured_at": "20261128_195339"
     },
-    "cam_frame_count": 13,
+    "cam_frame_count": 14,
     "cam_timelapse": [
       {
         "file": "./cam/frames/encore_20261128_181516.jpg",
@@ -303,6 +303,10 @@
       {
         "file": "./cam/frames/encore_20261128_195235.jpg",
         "label": "2026-11-28 19:52 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261128_195339.jpg",
+        "label": "2026-11-28 19:53 UTC"
       }
     ],
     "weather": {
@@ -1082,8 +1086,8 @@
         "name": "Santa Monica Pier (Near Hermosa)",
         "lat": 34.0083,
         "lon": -118.5,
-        "water_level_ft": 6.831,
-        "observed_utc": "2026-11-28 19:42",
+        "water_level_ft": 6.801,
+        "observed_utc": "2026-11-28 19:48",
         "status": "live"
       },
       {
@@ -1091,8 +1095,8 @@
         "name": "San Diego Bay",
         "lat": 32.7142,
         "lon": -117.1736,
-        "water_level_ft": 7.414,
-        "observed_utc": "2026-11-28 19:42",
+        "water_level_ft": 7.299,
+        "observed_utc": "2026-11-28 19:48",
         "status": "live"
       }
     ],
@@ -5918,6 +5922,14 @@
         "lon": -116.19239,
         "sog": 18.3,
         "heading": 342.0
+      },
+      {
+        "collected_at": "2026-11-28T19:53:39Z",
+        "seen_at": "2026-11-28T19:49:36Z",
+        "lat": 29.04615,
+        "lon": -116.19239,
+        "sog": 18.3,
+        "heading": 342.0
       }
     ],
     "snapshots": [
@@ -6043,6 +6055,16 @@
       },
       {
         "collected_at": "2026-11-28T19:52:35Z",
+        "trip_day": 2,
+        "temp_f": 70.2,
+        "wave_ft": 3.74,
+        "swell_period_s": 10.65,
+        "wind_mph": 0.5,
+        "pressure_hpa": 1011.5,
+        "quake_count": 58
+      },
+      {
+        "collected_at": "2026-11-28T19:53:39Z",
         "trip_day": 2,
         "temp_f": 70.2,
         "wave_ft": 3.74,
