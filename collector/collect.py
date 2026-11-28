@@ -219,6 +219,37 @@ def haversine_km(lat1, lon1, lat2, lon2):
     return round(2 * R * math.asin(math.sqrt(a)), 1)
 
 
+def bearing_deg(lat1, lon1, lat2, lon2):
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dl = math.radians(lon2 - lon1)
+    y = math.sin(dl) * math.cos(p2)
+    x = math.cos(p1) * math.sin(p2) - math.sin(p1) * math.cos(p2) * math.cos(dl)
+    return round((math.degrees(math.atan2(y, x)) + 360) % 360, 0)
+
+
+def deg_to_compass(deg):
+    dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+    return dirs[int(round(deg / 22.5)) % 16]
+
+
+def min_dist_to_route(lat, lon):
+    """Find closest point on the planned cruise route (sampled along segments) and return (km, closest_lat, closest_lon)."""
+    best_d = 999999.0
+    best_pt = (ROUTE_WAYPOINTS[0][0], ROUTE_WAYPOINTS[0][1])
+    for i in range(len(ROUTE_WAYPOINTS) - 1):
+        lat1, lon1 = ROUTE_WAYPOINTS[i]
+        lat2, lon2 = ROUTE_WAYPOINTS[i + 1]
+        for step in range(11):
+            t = step / 10.0
+            slat = lat1 + (lat2 - lat1) * t
+            slon = lon1 + (lon2 - lon1) * t
+            d = haversine_km(lat, lon, slat, slon)
+            if d < best_d:
+                best_d = d
+                best_pt = (round(slat, 4), round(slon, 4))
+    return round(best_d, 1), best_pt[0], best_pt[1]
+
+
 def init_db():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CAM_DIR.mkdir(parents=True, exist_ok=True)
@@ -399,13 +430,15 @@ def fetch_buoys():
 
 def fetch_earthquakes(family_lat: float, family_lon: float, ship_lat: float, ship_lon: float):
     # Query entire trip window (since 2026-11-27T00:00:00Z) across the whole LA->PV Pacific corridor
-    # Bounding box: lat 18..36, lon -121..-103, minmag 1.8
+    # Bounding box: lat 18..36, lon -121..-103, minmag 1.5 (catches micro-aftershocks near Hermosa too)
     url = (
         "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson"
         "&starttime=2026-11-27T00:00:00"
         "&minlatitude=18.0&maxlatitude=36.0&minlongitude=-121.0&maxlongitude=-103.0"
-        "&minmagnitude=1.8&orderby=time&limit=150"
+        "&minmagnitude=1.5&orderby=time&limit=200"
     )
+    hotel_lat, hotel_lon = 33.8553, -118.3907
+    port_lat, port_lon = 33.7490, -118.2775
     quakes = []
     try:
         data = json.loads(http_get(url, timeout=20))
@@ -414,6 +447,10 @@ def fetch_earthquakes(family_lat: float, family_lon: float, ship_lat: float, shi
             g = feat.get("geometry", {}).get("coordinates", [0, 0, 0])
             qlon, qlat, depth = float(g[0]), float(g[1]), round(float(g[2]), 1)
             types_str = str(p.get("types") or "")
+            d_hotel = haversine_km(hotel_lat, hotel_lon, qlat, qlon)
+            d_port = haversine_km(port_lat, port_lon, qlat, qlon)
+            d_route, rlat, rlon = min_dist_to_route(qlat, qlon)
+            brg = bearing_deg(hotel_lat, hotel_lon, qlat, qlon)
             quakes.append({
                 "id": feat.get("id"),
                 "mag": round(float(p.get("mag") or 0), 2),
@@ -433,6 +470,14 @@ def fetch_earthquakes(family_lat: float, family_lon: float, ship_lat: float, shi
                 "shakealert": "shake-alert" in types_str,
                 "url": p.get("url"),
                 "dist_family_km": haversine_km(family_lat, family_lon, qlat, qlon),
+                "dist_hotel_km": d_hotel,
+                "dist_hotel_mi": round(d_hotel * 0.621371, 1),
+                "bearing_from_hotel": f"{deg_to_compass(brg)} ({int(brg)}°)",
+                "dist_port_km": d_port,
+                "dist_port_mi": round(d_port * 0.621371, 1),
+                "dist_route_km": d_route,
+                "dist_route_mi": round(d_route * 0.621371, 1),
+                "closest_route_pt": [rlat, rlon],
                 "dist_ship_km": haversine_km(ship_lat, ship_lon, qlat, qlon) if ship_lat else None,
             })
     except Exception as e:
@@ -814,9 +859,25 @@ def run():
     seismic_daily = [quake_by_day[k] for k in sorted(quake_by_day.keys())]
     conn.close()
 
-    # Sort quakes: highlight closest/largest
+    # Sort quakes: highlight closest/largest + compute Hotel vs Epicenter vs Port vs Planned Route geometry
     quakes_by_mag = sorted(quakes, key=lambda x: x["mag"], reverse=True)
-    nearest_quakes = sorted(quakes, key=lambda x: x["dist_family_km"])
+    nearest_quakes = sorted(quakes, key=lambda x: x["dist_hotel_km"])
+    mainshock = quakes_by_mag[0] if quakes_by_mag else None
+    near_15 = [q for q in quakes if q["dist_hotel_km"] <= 15]
+    near_30 = [q for q in quakes if q["dist_hotel_km"] <= 30]
+    near_50 = [q for q in quakes if q["dist_hotel_km"] <= 50]
+    seismic_geometry = None
+    if mainshock:
+        seismic_geometry = {
+            "mainshock": mainshock,
+            "hotel": {"name": "Holiday Inn Express Hermosa Beach", "lat": 33.8553, "lon": -118.3907},
+            "port": {"name": "Port of LA World Cruise Center", "lat": 33.7490, "lon": -118.2775},
+            "closest_route_pt": mainshock.get("closest_route_pt"),
+            "within_15km_hotel": len(near_15),
+            "within_30km_hotel": len(near_30),
+            "within_50km_hotel": len(near_50),
+            "hotel_swarm_list": sorted(near_30, key=lambda x: x["time_ms"] or 0, reverse=True),
+        }
 
     payload = {
         "generated_at": now_iso,
@@ -969,8 +1030,9 @@ def run():
         "earthquakes": {
             "total_corridor": len(quakes),
             "max_mag": quakes_by_mag[0]["mag"] if quakes_by_mag else 0,
-            "strongest": quakes_by_mag[:15],
-            "nearest": nearest_quakes[:15],
+            "strongest": quakes_by_mag[:20],
+            "nearest": nearest_quakes[:20],
+            "geometry": seismic_geometry,
             "daily": seismic_daily,
             "all": quakes,
             "error": quake_err,

@@ -186,8 +186,74 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'sate
       });
     }
 
-    // 5. USGS Earthquakes
+    // 6. USGS Earthquakes + Hotel vs Epicenter vs Port vs Planned Route Geometry
     if (layers.quakes) {
+      const geom = data.earthquakes?.geometry;
+      if (geom?.mainshock && geom?.hotel && geom?.port) {
+        const ms = geom.mainshock;
+        const hPos = [geom.hotel.lat, geom.hotel.lon];
+        const pPos = [geom.port.lat, geom.port.lon];
+        const ePos = [ms.lat, ms.lon];
+
+        // 10 km & 25 km concentric range rings around Hermosa Beach Hotel
+        [
+          { r: 10000, lbl: '10 km (6.2 mi) from Hotel' },
+          { r: 25000, lbl: '25 km (15.5 mi) from Hotel' },
+        ].forEach((ring) => {
+          L.circle(hPos, {
+            radius: ring.r,
+            color: '#f59e0b',
+            weight: 1.2,
+            opacity: 0.45,
+            fill: false,
+            dashArray: '4 6',
+          })
+            .bindTooltip(ring.lbl, { sticky: true })
+            .addTo(grp);
+        });
+
+        // Sightline: Epicenter <-> Hotel
+        L.polyline([ePos, hPos], {
+          color: '#ef4444',
+          weight: 2.2,
+          opacity: 0.9,
+          dashArray: '5 4',
+        })
+          .bindPopup(
+            `<strong>Epicenter ↔ Hermosa Hotel</strong><br/>` +
+              `${ms.dist_hotel_mi} mi (${ms.dist_hotel_km} km) · ${ms.bearing_from_hotel}`
+          )
+          .addTo(grp);
+
+        // Sightline: Epicenter <-> Port of LA (San Pedro)
+        L.polyline([ePos, pPos], {
+          color: '#f59e0b',
+          weight: 2,
+          opacity: 0.85,
+          dashArray: '5 4',
+        })
+          .bindPopup(
+            `<strong>Epicenter ↔ Port of LA (San Pedro)</strong><br/>` +
+              `${ms.dist_port_mi} mi (${ms.dist_port_km} km)`
+          )
+          .addTo(grp);
+
+        // Sightline: Epicenter <-> Closest Planned Cruise Route Point
+        if (geom.closest_route_pt) {
+          L.polyline([ePos, geom.closest_route_pt], {
+            color: '#38bdf8',
+            weight: 2,
+            opacity: 0.85,
+            dashArray: '3 5',
+          })
+            .bindPopup(
+              `<strong>Epicenter ↔ Planned Cruise Route</strong><br/>` +
+                `${ms.dist_route_mi} mi (${ms.dist_route_km} km)`
+            )
+            .addTo(grp);
+        }
+      }
+
       (data.earthquakes?.all || []).forEach((q) => {
         const isHigh = q.mag >= 4.0;
         const isMed = q.mag >= 3.0 && q.mag < 4.0;
@@ -202,8 +268,10 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'sate
         });
         qMarker.bindPopup(
           `<strong>M ${q.mag.toFixed(2)} Earthquake</strong><br/>${q.place}<br/>` +
-            `Depth: ${q.depth_km} km · Family dist: ${q.dist_family_km} km<br/>` +
-            `${q.time_iso}<br/>` +
+            (q.felt ? `DYFI Felt Reports: <strong>${q.felt}</strong><br/>` : '') +
+            `Hotel: <strong>${q.dist_hotel_mi ?? '—'} mi</strong> (${q.bearing_from_hotel || ''})<br/>` +
+            `Port of LA: <strong>${q.dist_port_mi ?? '—'} mi</strong> · Route: <strong>${q.dist_route_mi ?? '—'} mi</strong><br/>` +
+            `Depth: ${q.depth_km} km · ${q.time_iso}<br/>` +
             (q.url ? `<a href="${q.url}" target="_blank" rel="noreferrer">USGS Details ↗</a>` : '')
         );
         qMarker.addTo(grp);
@@ -241,6 +309,8 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'sate
     if (!map || !data || !focusTarget) return;
     if (focusTarget.type === 'family') {
       map.flyTo([data.trip.family_coords.lat, data.trip.family_coords.lon], 10, { duration: 1.0 });
+    } else if (focusTarget.type === 'swarm') {
+      map.flyTo([33.805, -118.38], 11, { duration: 1.0 });
     } else if (focusTarget.type === 'ship' && data.ship?.ais?.lat) {
       map.flyTo([data.ship.ais.lat, data.ship.ais.lon], 8, { duration: 1.0 });
     } else if (focusTarget.type === 'route') {

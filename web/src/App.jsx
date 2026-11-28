@@ -231,7 +231,12 @@ export default function App() {
   const ais = data.ship.ais || {};
   const wxObj = wxTarget === 'family' ? data.family_conditions?.weather : data.ship?.weather;
   const marObj = wxTarget === 'family' ? data.family_conditions?.marine : data.ship?.marine;
-  const quakeList = quakeSort === 'strongest' ? data.earthquakes.strongest : data.earthquakes.nearest;
+  const quakeList =
+    quakeSort === 'swarm'
+      ? data.earthquakes.geometry?.hotel_swarm_list || data.earthquakes.nearest
+      : quakeSort === 'strongest'
+      ? data.earthquakes.strongest
+      : data.earthquakes.nearest;
 
   return (
     <div className="app-shell">
@@ -354,6 +359,9 @@ export default function App() {
                 onClick={() => setBasemap('dark')}
               >
                 Dark Map
+              </button>
+              <button className="mini-btn" onClick={() => setFocusTarget({ type: 'swarm', t: Date.now() })}>
+                Focus Quake Swarm
               </button>
               <button className="mini-btn" onClick={() => setFocusTarget({ type: 'family', t: Date.now() })}>
                 Focus Family
@@ -620,9 +628,15 @@ export default function App() {
         <div className="card">
           <div className="card-head">
             <div className="card-title">
-              <Activity size={15} /> USGS Seismic Radar (Pacific Corridor)
+              <Activity size={15} /> USGS Seismic Radar (Hotel vs. Epicenter vs. Port &amp; Route)
             </div>
             <div className="map-controls">
+              <button
+                className={`mini-btn ${quakeSort === 'swarm' ? 'on' : ''}`}
+                onClick={() => setQuakeSort('swarm')}
+              >
+                Hotel Swarm ({data.earthquakes.geometry?.within_30km_hotel ?? 0})
+              </button>
               <button
                 className={`mini-btn ${quakeSort === 'strongest' ? 'on' : ''}`}
                 onClick={() => setQuakeSort('strongest')}
@@ -633,10 +647,39 @@ export default function App() {
                 className={`mini-btn ${quakeSort === 'nearest' ? 'on' : ''}`}
                 onClick={() => setQuakeSort('nearest')}
               >
-                Closest to Family
+                Closest to Hotel
               </button>
             </div>
           </div>
+
+          {data.earthquakes.geometry?.mainshock && (() => {
+            const g = data.earthquakes.geometry;
+            const ms = g.mainshock;
+            return (
+              <div className="vitals-grid" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+                <div className="vital-cell" style={{ borderColor: 'rgba(239,68,68,0.45)' }}>
+                  <div className="k">M{ms.mag.toFixed(1)} ↔ Hotel</div>
+                  <div className="v" style={{ color: '#fca5a5' }}>{ms.dist_hotel_mi} mi</div>
+                  <div className="kpi-sub">{ms.dist_hotel_km} km · {ms.bearing_from_hotel}</div>
+                </div>
+                <div className="vital-cell" style={{ borderColor: 'rgba(245,158,11,0.45)' }}>
+                  <div className="k">M{ms.mag.toFixed(1)} ↔ Port LA</div>
+                  <div className="v" style={{ color: '#fcd34d' }}>{ms.dist_port_mi} mi</div>
+                  <div className="kpi-sub">{ms.dist_port_km} km to San Pedro</div>
+                </div>
+                <div className="vital-cell" style={{ borderColor: 'rgba(56,189,248,0.45)' }}>
+                  <div className="k">M{ms.mag.toFixed(1)} ↔ Route</div>
+                  <div className="v" style={{ color: '#38bdf8' }}>{ms.dist_route_mi} mi</div>
+                  <div className="kpi-sub">{ms.dist_route_km} km to sail path</div>
+                </div>
+                <div className="vital-cell">
+                  <div className="k">Near Hotel</div>
+                  <div className="v">{g.within_15km_hotel} / {g.within_30km_hotel}</div>
+                  <div className="kpi-sub">&lt;15km / &lt;30km quakes</div>
+                </div>
+              </div>
+            );
+          })()}
 
           <div className="scroll-list">
             {quakeList.map((q) => {
@@ -652,7 +695,10 @@ export default function App() {
                       {q.shakealert ? <span className="alert-pill" style={{ marginLeft: 6 }}>SHAKEALERT</span> : null}
                     </div>
                     <div className="quake-meta">
-                      {q.dist_family_km} km from family · Depth {q.depth_km} km · {q.time_iso.replace('T', ' ').replace('Z', ' UTC')}
+                      Hotel: {q.dist_hotel_mi != null ? `${q.dist_hotel_mi} mi (${q.bearing_from_hotel})` : `${q.dist_family_km} km`}
+                      {q.dist_port_mi != null ? ` · Port: ${q.dist_port_mi} mi` : ''}
+                      {q.dist_route_mi != null ? ` · Route: ${q.dist_route_mi} mi` : ''}
+                      {` · Depth ${q.depth_km} km · ${q.time_iso.replace('T', ' ').replace('Z', ' UTC')}`}
                     </div>
                   </div>
                   {q.url && (
