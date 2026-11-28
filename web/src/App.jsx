@@ -696,7 +696,7 @@ export default function App() {
           <section className="card" style={{ marginBottom: 16 }}>
             <div className="card-head">
               <div className="card-title">
-                <Camera size={15} /> Live Ship &amp; Port Camera Wall (6 Feeds)
+                <Camera size={15} /> Live Ship, Hotel Area &amp; Port Camera Wall ({data.cameras.length} Feeds)
               </div>
               <div className="map-controls">
                 {data.cameras.map((cam) => (
@@ -716,6 +716,12 @@ export default function App() {
                 {currentCam.type === 'image' && (
                   <img
                     src={`.${currentCam.src}?t=${data.generated_at}`}
+                    alt={currentCam.name}
+                  />
+                )}
+                {currentCam.type === 'live_image' && (
+                  <img
+                    src={`${currentCam.src}?t=${Math.floor(now.getTime() / 30000)}`}
                     alt={currentCam.name}
                   />
                 )}

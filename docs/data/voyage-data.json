@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:15:02Z",
+  "generated_at": "2026-11-28T19:22:36Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Mission",
@@ -22,7 +22,7 @@
       "lat": 33.8553,
       "lon": -118.3907
     },
-    "ship_to_family_km": 594.2,
+    "ship_to_family_km": 591.0,
     "itinerary": [
       {
         "day": 1,
@@ -233,24 +233,24 @@
       "pavlus": "https://pavlus.com/ship-tracker/norwegian-cruise-line/"
     },
     "ais": {
-      "lat": 28.8745,
-      "lon": -116.12094,
+      "lat": 28.90182,
+      "lon": -116.1324,
       "sog": 18.3,
-      "cog": 337.9,
-      "heading": 338,
+      "cog": 341.1,
+      "heading": 340,
       "destination": "US LAX",
       "eta": "11-29 13:30",
-      "seen": "2026-11-28T19:13:25Z",
+      "seen": "2026-11-28T19:19:06Z",
       "source": "aishub",
       "status": "live"
     },
     "bridge_cam": {
       "status": "ok",
-      "bytes": 57875,
+      "bytes": 55959,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261128_191502"
+      "captured_at": "20261128_192236"
     },
-    "cam_frame_count": 8,
+    "cam_frame_count": 9,
     "cam_timelapse": [
       {
         "file": "./cam/frames/encore_20261128_181516.jpg",
@@ -283,22 +283,26 @@
       {
         "file": "./cam/frames/encore_20261128_191502.jpg",
         "label": "2026-11-28 19:15 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261128_192236.jpg",
+        "label": "2026-11-28 19:22 UTC"
       }
     ],
     "weather": {
       "time": "2026-11-28T11:15",
       "interval": 900,
       "temperature_2m": 70.5,
-      "relative_humidity_2m": 81,
-      "apparent_temperature": 73.0,
+      "relative_humidity_2m": 82,
+      "apparent_temperature": 72.9,
       "is_day": 1,
       "precipitation": 0.0,
-      "weather_code": 3,
-      "cloud_cover": 84,
+      "weather_code": 2,
+      "cloud_cover": 73,
       "surface_pressure": 1014.4,
-      "wind_speed_10m": 8.7,
-      "wind_direction_10m": 300,
-      "wind_gusts_10m": 8.7
+      "wind_speed_10m": 9.0,
+      "wind_direction_10m": 304,
+      "wind_gusts_10m": 8.9
     },
     "marine": {
       "time": "2026-11-28T11:15",
@@ -318,7 +322,7 @@
     {
       "id": "encore-bow",
       "name": "Norwegian Encore \u00b7 Forward Bridge Bow Cam",
-      "location": "Onboard Ship (Live Satellite)",
+      "location": "Onboard Ship (Sole Public NCL Cam)",
       "day": "Days 2\u201310",
       "type": "image",
       "src": "/cam/latest.jpg",
@@ -327,14 +331,65 @@
       "notes": "Refreshes every ~5 min via NCL satellite uplink. Archiving every collector run."
     },
     {
+      "id": "caltrans-pch-aviation",
+      "name": "PCH (SR-1) @ Aviation Blvd \u00b7 0.8 km from Hotel",
+      "location": "Hermosa Beach, CA (Caltrans CCTV-225)",
+      "day": "Day 2 (Hotel Area)",
+      "type": "live_image",
+      "src": "https://cwwp2.dot.ca.gov/data/d7/cctv/image/sr1225aviationblvd/sr1225aviationblvd.jpg",
+      "page_url": "https://wzmedia.dot.ca.gov/D7/CCTV-225.stream/playlist.m3u8",
+      "notes": "Closest public intersection cam to 125 PCH Holiday Inn Express (0.5 mi away). Live Caltrans D7 feed."
+    },
+    {
       "id": "hermosa-beach",
       "name": "Hermosa Beach \u00b7 Live Surf & Pier Cam",
-      "location": "Hermosa Beach, CA (Hotel Waterfront)",
+      "location": "Hermosa Beach Waterfront (Near Hotel)",
       "day": "Day 2 (Tonight)",
       "type": "youtube",
       "youtube_id": "KhNU40TbdU0",
       "page_url": "https://www.youtube.com/watch?v=KhNU40TbdU0",
-      "notes": "24/7 live Hermosa Beach waterfront cam right near Holiday Inn Express."
+      "alt_url": "https://www.livebeaches.com/webcams/hermosa-beach-strandcam/",
+      "notes": "24/7 live Hermosa Beach waterfront cam + StrandCam backup near Holiday Inn Express."
+    },
+    {
+      "id": "caltrans-pch-mb",
+      "name": "PCH (SR-1) @ Manhattan Beach Blvd \u00b7 3.6 km",
+      "location": "Manhattan Beach, CA (Caltrans CCTV-226)",
+      "day": "Day 2 (South Bay)",
+      "type": "live_image",
+      "src": "https://cwwp2.dot.ca.gov/data/d7/cctv/image/sr1226manhattanbeachblvd/sr1226manhattanbeachblvd.jpg",
+      "page_url": "https://wzmedia.dot.ca.gov/D7/CCTV-226.stream/playlist.m3u8",
+      "notes": "Northbound/Southbound PCH corridor near today's M5.01 coastal quake epicenter."
+    },
+    {
+      "id": "caltrans-vtb-west",
+      "name": "Vincent Thomas Bridge West Tower \u00b7 0.35 km from Port",
+      "location": "San Pedro World Cruise Center (Caltrans CCTV-952)",
+      "day": "Day 3 Sail-Away (Nov 29)",
+      "type": "live_image",
+      "src": "https://cwwp2.dot.ca.gov/data/d7/cctv/image/sr47952westtower/sr47952westtower.jpg",
+      "page_url": "https://wzmedia.dot.ca.gov/D7/CCTV-952.stream/playlist.m3u8",
+      "notes": "350 meters from Berths 91-93! Overlooks the World Cruise Center & Harbor Blvd approach."
+    },
+    {
+      "id": "caltrans-sr47-110",
+      "name": "SR-47 @ I-110 Harbor Approach \u00b7 1.1 km from Port",
+      "location": "San Pedro Cruise Terminal Ramp (Caltrans CCTV-950)",
+      "day": "Day 3 Embarkation",
+      "type": "live_image",
+      "src": "https://cwwp2.dot.ca.gov/data/d7/cctv/image/sr47950i110/sr47950i110.jpg",
+      "page_url": "https://wzmedia.dot.ca.gov/D7/CCTV-950.stream/playlist.m3u8",
+      "notes": "Direct highway approach to San Pedro World Cruise Center & Harbor Blvd."
+    },
+    {
+      "id": "caltrans-110-gaffey",
+      "name": "I-110 @ Gaffey St \u00b7 San Pedro Exit \u00b7 1.4 km",
+      "location": "San Pedro, CA (Caltrans CCTV-791)",
+      "day": "Day 3 Embarkation",
+      "type": "live_image",
+      "src": "https://cwwp2.dot.ca.gov/data/d7/cctv/image/i110791gaffeyst/i110791gaffeyst.jpg",
+      "page_url": "https://wzmedia.dot.ca.gov/D7/CCTV-791.stream/playlist.m3u8",
+      "notes": "Main San Pedro exit serving the World Cruise Center & Waterfront."
     },
     {
       "id": "port-la-san-pedro",
@@ -381,17 +436,17 @@
     "weather": {
       "time": "2026-11-28T11:15",
       "interval": 900,
-      "temperature_2m": 70.0,
+      "temperature_2m": 68.9,
       "relative_humidity_2m": 73,
-      "apparent_temperature": 73.4,
+      "apparent_temperature": 71.6,
       "is_day": 1,
       "precipitation": 0.0,
       "weather_code": 3,
       "cloud_cover": 100,
       "surface_pressure": 1011.2,
-      "wind_speed_10m": 0.9,
-      "wind_direction_10m": 32,
-      "wind_gusts_10m": 4.0
+      "wind_speed_10m": 1.6,
+      "wind_direction_10m": 61,
+      "wind_gusts_10m": 3.4
     },
     "marine": {
       "time": "2026-11-28T11:15",
@@ -415,7 +470,7 @@
         "2026-12-02"
       ],
       "temperature_2m_max": [
-        73.0,
+        72.6,
         67.9,
         69.6,
         64.8,
@@ -476,17 +531,17 @@
       "weather": {
         "time": "2026-11-28T11:15",
         "interval": 900,
-        "temperature_2m": 70.0,
+        "temperature_2m": 68.9,
         "relative_humidity_2m": 73,
-        "apparent_temperature": 73.4,
+        "apparent_temperature": 71.6,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 3,
         "cloud_cover": 100,
         "surface_pressure": 1011.2,
-        "wind_speed_10m": 0.9,
-        "wind_direction_10m": 32,
-        "wind_gusts_10m": 4.0
+        "wind_speed_10m": 1.6,
+        "wind_direction_10m": 61,
+        "wind_gusts_10m": 3.4
       },
       "marine": {
         "time": "2026-11-28T11:15",
@@ -510,7 +565,7 @@
           "2026-12-02"
         ],
         "temperature_2m_max": [
-          73.0,
+          72.6,
           67.9,
           69.6,
           64.8,
@@ -570,17 +625,17 @@
       "weather": {
         "time": "2026-11-28T11:15",
         "interval": 900,
-        "temperature_2m": 73.0,
+        "temperature_2m": 72.0,
         "relative_humidity_2m": 57,
-        "apparent_temperature": 73.5,
+        "apparent_temperature": 72.4,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 3,
         "cloud_cover": 100,
         "surface_pressure": 1014.4,
-        "wind_speed_10m": 4.0,
-        "wind_direction_10m": 140,
-        "wind_gusts_10m": 4.3
+        "wind_speed_10m": 3.5,
+        "wind_direction_10m": 122,
+        "wind_gusts_10m": 4.0
       },
       "marine": {
         "time": "2026-11-28T11:15",
@@ -604,7 +659,7 @@
           "2026-12-02"
         ],
         "temperature_2m_max": [
-          74.3,
+          73.8,
           68.5,
           71.1,
           64.6,
@@ -612,7 +667,7 @@
         ],
         "temperature_2m_min": [
           55.9,
-          56.9,
+          56.8,
           60.7,
           59.0,
           60.0
@@ -944,11 +999,11 @@
       "lat": 33.855,
       "lon": -118.633,
       "status": "live",
-      "observed_utc": "2026-11-28T18:26Z",
+      "observed_utc": "2026-11-28T18:56Z",
       "wave_m": 1.4,
       "wave_ft": 4.6,
-      "dominant_period_s": 13.0,
-      "mean_wave_dir": 254,
+      "dominant_period_s": 14.0,
+      "mean_wave_dir": 250,
       "water_temp_c": 22.5,
       "water_temp_f": 72.5
     },
@@ -972,7 +1027,7 @@
       "lat": 32.499,
       "lon": -118.052,
       "status": "live",
-      "observed_utc": "2026-11-28T18:40Z",
+      "observed_utc": "2026-11-28T18:50Z",
       "wave_m": null,
       "wave_ft": null,
       "dominant_period_s": null,
@@ -1002,8 +1057,8 @@
         "name": "Los Angeles Outer Harbor (San Pedro)",
         "lat": 33.72,
         "lon": -118.272,
-        "water_level_ft": 7.023,
-        "observed_utc": "2026-11-28 19:06",
+        "water_level_ft": 7.075,
+        "observed_utc": "2026-11-28 19:12",
         "status": "live"
       },
       {
@@ -1011,8 +1066,8 @@
         "name": "Santa Monica Pier (Near Hermosa)",
         "lat": 34.0083,
         "lon": -118.5,
-        "water_level_ft": 6.955,
-        "observed_utc": "2026-11-28 19:06",
+        "water_level_ft": 7.005,
+        "observed_utc": "2026-11-28 19:12",
         "status": "live"
       },
       {
@@ -1020,8 +1075,8 @@
         "name": "San Diego Bay",
         "lat": 32.7142,
         "lon": -117.1736,
-        "water_level_ft": 7.493,
-        "observed_utc": "2026-11-28 19:00",
+        "water_level_ft": 7.483,
+        "observed_utc": "2026-11-28 19:12",
         "status": "live"
       }
     ],
@@ -1143,9 +1198,9 @@
   },
   "radar": {
     "host": "https://tilecache.rainviewer.com",
-    "path": "/v2/radar/b92cb7303d7a",
-    "time": 1795893000,
-    "tile_url": "https://tilecache.rainviewer.com/v2/radar/b92cb7303d7a/256/{z}/{x}/{y}/2/1_1.png"
+    "path": "/v2/radar/3e68a10bdbbd",
+    "time": 1795893600,
+    "tile_url": "https://tilecache.rainviewer.com/v2/radar/3e68a10bdbbd/256/{z}/{x}/{y}/2/1_1.png"
   },
   "predictive_path": [
     {
@@ -1317,31 +1372,31 @@
     }
   ],
   "earthquakes": {
-    "total_corridor": 37,
+    "total_corridor": 38,
     "max_mag": 5.01,
     "strongest": [
       {
         "id": "ci41581136",
         "mag": 5.01,
-        "place": "6 km WSW of Manhattan Beach, CA",
-        "time_ms": 1795887029840,
+        "place": "5 km SW of Manhattan Beach, CA",
+        "time_ms": 1795887029730,
         "time_iso": "2026-11-28T17:30:29Z",
-        "lat": 33.8587,
-        "lon": -118.4625,
-        "depth_km": 12.2,
+        "lat": 33.8572,
+        "lon": -118.4598,
+        "depth_km": 12.8,
         "tsunami": 1,
         "felt": 19747,
         "cdi": 5.6,
-        "mmi": 5.292,
+        "mmi": 5.277,
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
-        "dist_family_km": 6.6,
-        "dist_ship_km": 597.1
+        "dist_family_km": 6.4,
+        "dist_ship_km": 593.6
       },
       {
         "id": "ci41581448",
-        "mag": 3.81,
+        "mag": 3.77,
         "place": "6 km SW of Manhattan Beach, CA",
         "time_ms": 1795892609820,
         "time_iso": "2026-11-28T19:03:29Z",
@@ -1351,12 +1406,12 @@
         "tsunami": 0,
         "felt": null,
         "cdi": null,
-        "mmi": 3.688,
+        "mmi": 3.897,
         "pager_alert": null,
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581448",
         "dist_family_km": 6.9,
-        "dist_ship_km": 596.7
+        "dist_ship_km": 593.4
       },
       {
         "id": "ci41581376",
@@ -1375,7 +1430,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581376",
         "dist_family_km": 6.5,
-        "dist_ship_km": 596.0
+        "dist_ship_km": 592.8
       },
       {
         "id": "ci41581272",
@@ -1394,7 +1449,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581272",
         "dist_family_km": 6.4,
-        "dist_ship_km": 596.8
+        "dist_ship_km": 593.6
       },
       {
         "id": "us6000ue0m",
@@ -1413,7 +1468,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue0m",
         "dist_family_km": 912.2,
-        "dist_ship_km": 977.6
+        "dist_ship_km": 976.3
       },
       {
         "id": "ci41581160",
@@ -1432,7 +1487,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581160",
         "dist_family_km": 7.3,
-        "dist_ship_km": 595.2
+        "dist_ship_km": 591.9
       },
       {
         "id": "ci41581392",
@@ -1451,7 +1506,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581392",
         "dist_family_km": 8.4,
-        "dist_ship_km": 596.5
+        "dist_ship_km": 593.2
       },
       {
         "id": "ci41580744",
@@ -1470,7 +1525,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580744",
         "dist_family_km": 229.0,
-        "dist_ship_km": 786.6
+        "dist_ship_km": 783.5
       },
       {
         "id": "ci41581384",
@@ -1489,7 +1544,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581384",
         "dist_family_km": 9.0,
-        "dist_ship_km": 595.7
+        "dist_ship_km": 592.5
       },
       {
         "id": "ci41581144",
@@ -1508,7 +1563,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581144",
         "dist_family_km": 8.0,
-        "dist_ship_km": 595.6
+        "dist_ship_km": 592.4
       },
       {
         "id": "ci41581368",
@@ -1527,7 +1582,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581368",
         "dist_family_km": 9.2,
-        "dist_ship_km": 598.0
+        "dist_ship_km": 594.7
       },
       {
         "id": "us6000ue2m",
@@ -1546,7 +1601,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue2m",
         "dist_family_km": 1373.9,
-        "dist_ship_km": 1228.0
+        "dist_ship_km": 1228.1
       },
       {
         "id": "ci41581152",
@@ -1565,7 +1620,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581152",
         "dist_family_km": 10.0,
-        "dist_ship_km": 596.2
+        "dist_ship_km": 593.0
       },
       {
         "id": "ci41581168",
@@ -1584,7 +1639,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581168",
         "dist_family_km": 10.3,
-        "dist_ship_km": 596.8
+        "dist_ship_km": 593.6
       },
       {
         "id": "ci41581216",
@@ -1603,7 +1658,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581216",
         "dist_family_km": 6.9,
-        "dist_ship_km": 595.8
+        "dist_ship_km": 592.6
       }
     ],
     "nearest": [
@@ -1624,7 +1679,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581464",
         "dist_family_km": 5.0,
-        "dist_ship_km": 589.8
+        "dist_ship_km": 586.6
       },
       {
         "id": "ci41581272",
@@ -1643,7 +1698,26 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581272",
         "dist_family_km": 6.4,
-        "dist_ship_km": 596.8
+        "dist_ship_km": 593.6
+      },
+      {
+        "id": "ci41581136",
+        "mag": 5.01,
+        "place": "5 km SW of Manhattan Beach, CA",
+        "time_ms": 1795887029730,
+        "time_iso": "2026-11-28T17:30:29Z",
+        "lat": 33.8572,
+        "lon": -118.4598,
+        "depth_km": 12.8,
+        "tsunami": 1,
+        "felt": 19747,
+        "cdi": 5.6,
+        "mmi": 5.277,
+        "pager_alert": "green",
+        "shakealert": true,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
+        "dist_family_km": 6.4,
+        "dist_ship_km": 593.6
       },
       {
         "id": "ci41581376",
@@ -1662,30 +1736,11 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581376",
         "dist_family_km": 6.5,
-        "dist_ship_km": 596.0
-      },
-      {
-        "id": "ci41581136",
-        "mag": 5.01,
-        "place": "6 km WSW of Manhattan Beach, CA",
-        "time_ms": 1795887029840,
-        "time_iso": "2026-11-28T17:30:29Z",
-        "lat": 33.8587,
-        "lon": -118.4625,
-        "depth_km": 12.2,
-        "tsunami": 1,
-        "felt": 19747,
-        "cdi": 5.6,
-        "mmi": 5.292,
-        "pager_alert": "green",
-        "shakealert": true,
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
-        "dist_family_km": 6.6,
-        "dist_ship_km": 597.1
+        "dist_ship_km": 592.8
       },
       {
         "id": "ci41581448",
-        "mag": 3.81,
+        "mag": 3.77,
         "place": "6 km SW of Manhattan Beach, CA",
         "time_ms": 1795892609820,
         "time_iso": "2026-11-28T19:03:29Z",
@@ -1695,12 +1750,12 @@
         "tsunami": 0,
         "felt": null,
         "cdi": null,
-        "mmi": 3.688,
+        "mmi": 3.897,
         "pager_alert": null,
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581448",
         "dist_family_km": 6.9,
-        "dist_ship_km": 596.7
+        "dist_ship_km": 593.4
       },
       {
         "id": "ci41581216",
@@ -1719,7 +1774,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581216",
         "dist_family_km": 6.9,
-        "dist_ship_km": 595.8
+        "dist_ship_km": 592.6
       },
       {
         "id": "ci41581432",
@@ -1731,14 +1786,14 @@
         "lon": -118.4687,
         "depth_km": 13.8,
         "tsunami": 0,
-        "felt": null,
-        "cdi": null,
+        "felt": 104,
+        "cdi": 2,
         "mmi": null,
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581432",
         "dist_family_km": 7.2,
-        "dist_ship_km": 596.5
+        "dist_ship_km": 593.3
       },
       {
         "id": "ci41581320",
@@ -1757,7 +1812,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581320",
         "dist_family_km": 7.2,
-        "dist_ship_km": 596.7
+        "dist_ship_km": 593.5
       },
       {
         "id": "ci41581280",
@@ -1776,7 +1831,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581280",
         "dist_family_km": 7.3,
-        "dist_ship_km": 595.8
+        "dist_ship_km": 592.6
       },
       {
         "id": "ci41581160",
@@ -1795,7 +1850,26 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581160",
         "dist_family_km": 7.3,
-        "dist_ship_km": 595.2
+        "dist_ship_km": 591.9
+      },
+      {
+        "id": "ci41581472",
+        "mag": 1.83,
+        "place": "7 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795893343350,
+        "time_iso": "2026-11-28T19:15:43Z",
+        "lat": 33.8473,
+        "lon": -118.47,
+        "depth_km": 11.6,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581472",
+        "dist_family_km": 7.4,
+        "dist_ship_km": 593.0
       },
       {
         "id": "ci41581296",
@@ -1814,7 +1888,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581296",
         "dist_family_km": 7.6,
-        "dist_ship_km": 597.6
+        "dist_ship_km": 594.4
       },
       {
         "id": "ci41581416",
@@ -1833,7 +1907,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581416",
         "dist_family_km": 7.9,
-        "dist_ship_km": 596.8
+        "dist_ship_km": 593.5
       },
       {
         "id": "ci41581184",
@@ -1852,7 +1926,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581184",
         "dist_family_km": 7.9,
-        "dist_ship_km": 597.8
+        "dist_ship_km": 594.6
       },
       {
         "id": "ci41581144",
@@ -1871,26 +1945,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581144",
         "dist_family_km": 8.0,
-        "dist_ship_km": 595.6
-      },
-      {
-        "id": "ci41581304",
-        "mag": 2.17,
-        "place": "7 km WSW of Manhattan Beach, CA",
-        "time_ms": 1795889118110,
-        "time_iso": "2026-11-28T18:05:18Z",
-        "lat": 33.8558,
-        "lon": -118.4793,
-        "depth_km": 11.2,
-        "tsunami": 0,
-        "felt": 13,
-        "cdi": 2,
-        "mmi": null,
-        "pager_alert": null,
-        "shakealert": false,
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581304",
-        "dist_family_km": 8.2,
-        "dist_ship_km": 597.4
+        "dist_ship_km": 592.4
       }
     ],
     "daily": [
@@ -1901,11 +1956,30 @@
       },
       {
         "date": "2026-11-28",
-        "count": 31,
+        "count": 32,
         "max_mag": 5.01
       }
     ],
     "all": [
+      {
+        "id": "ci41581472",
+        "mag": 1.83,
+        "place": "7 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795893343350,
+        "time_iso": "2026-11-28T19:15:43Z",
+        "lat": 33.8473,
+        "lon": -118.47,
+        "depth_km": 11.6,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581472",
+        "dist_family_km": 7.4,
+        "dist_ship_km": 593.0
+      },
       {
         "id": "ci41581464",
         "mag": 1.82,
@@ -1923,11 +1997,11 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581464",
         "dist_family_km": 5.0,
-        "dist_ship_km": 589.8
+        "dist_ship_km": 586.6
       },
       {
         "id": "ci41581448",
-        "mag": 3.81,
+        "mag": 3.77,
         "place": "6 km SW of Manhattan Beach, CA",
         "time_ms": 1795892609820,
         "time_iso": "2026-11-28T19:03:29Z",
@@ -1937,12 +2011,12 @@
         "tsunami": 0,
         "felt": null,
         "cdi": null,
-        "mmi": 3.688,
+        "mmi": 3.897,
         "pager_alert": null,
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581448",
         "dist_family_km": 6.9,
-        "dist_ship_km": 596.7
+        "dist_ship_km": 593.4
       },
       {
         "id": "ci41581432",
@@ -1954,14 +2028,14 @@
         "lon": -118.4687,
         "depth_km": 13.8,
         "tsunami": 0,
-        "felt": null,
-        "cdi": null,
+        "felt": 104,
+        "cdi": 2,
         "mmi": null,
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581432",
         "dist_family_km": 7.2,
-        "dist_ship_km": 596.5
+        "dist_ship_km": 593.3
       },
       {
         "id": "ci41581416",
@@ -1980,7 +2054,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581416",
         "dist_family_km": 7.9,
-        "dist_ship_km": 596.8
+        "dist_ship_km": 593.5
       },
       {
         "id": "ci41581408",
@@ -1999,7 +2073,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581408",
         "dist_family_km": 9.0,
-        "dist_ship_km": 597.9
+        "dist_ship_km": 594.6
       },
       {
         "id": "ci41581400",
@@ -2018,7 +2092,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581400",
         "dist_family_km": 8.3,
-        "dist_ship_km": 596.6
+        "dist_ship_km": 593.4
       },
       {
         "id": "ci41581392",
@@ -2037,7 +2111,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581392",
         "dist_family_km": 8.4,
-        "dist_ship_km": 596.5
+        "dist_ship_km": 593.2
       },
       {
         "id": "ci41581384",
@@ -2056,7 +2130,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581384",
         "dist_family_km": 9.0,
-        "dist_ship_km": 595.7
+        "dist_ship_km": 592.5
       },
       {
         "id": "ci41581376",
@@ -2075,7 +2149,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581376",
         "dist_family_km": 6.5,
-        "dist_ship_km": 596.0
+        "dist_ship_km": 592.8
       },
       {
         "id": "ci41581368",
@@ -2094,7 +2168,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581368",
         "dist_family_km": 9.2,
-        "dist_ship_km": 598.0
+        "dist_ship_km": 594.7
       },
       {
         "id": "ci41581360",
@@ -2113,7 +2187,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581360",
         "dist_family_km": 10.1,
-        "dist_ship_km": 597.8
+        "dist_ship_km": 594.6
       },
       {
         "id": "ci41581320",
@@ -2132,7 +2206,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581320",
         "dist_family_km": 7.2,
-        "dist_ship_km": 596.7
+        "dist_ship_km": 593.5
       },
       {
         "id": "ci41581304",
@@ -2151,7 +2225,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581304",
         "dist_family_km": 8.2,
-        "dist_ship_km": 597.4
+        "dist_ship_km": 594.2
       },
       {
         "id": "ci41581296",
@@ -2170,7 +2244,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581296",
         "dist_family_km": 7.6,
-        "dist_ship_km": 597.6
+        "dist_ship_km": 594.4
       },
       {
         "id": "ci41581280",
@@ -2189,7 +2263,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581280",
         "dist_family_km": 7.3,
-        "dist_ship_km": 595.8
+        "dist_ship_km": 592.6
       },
       {
         "id": "ci41581272",
@@ -2208,7 +2282,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581272",
         "dist_family_km": 6.4,
-        "dist_ship_km": 596.8
+        "dist_ship_km": 593.6
       },
       {
         "id": "ci41581256",
@@ -2227,7 +2301,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581256",
         "dist_family_km": 60.7,
-        "dist_ship_km": 541.7
+        "dist_ship_km": 538.5
       },
       {
         "id": "ci41581232",
@@ -2246,7 +2320,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581232",
         "dist_family_km": 8.6,
-        "dist_ship_km": 597.8
+        "dist_ship_km": 594.5
       },
       {
         "id": "ci41581216",
@@ -2265,7 +2339,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581216",
         "dist_family_km": 6.9,
-        "dist_ship_km": 595.8
+        "dist_ship_km": 592.6
       },
       {
         "id": "ci41581208",
@@ -2284,7 +2358,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581208",
         "dist_family_km": 9.4,
-        "dist_ship_km": 597.3
+        "dist_ship_km": 594.0
       },
       {
         "id": "ci41581192",
@@ -2303,7 +2377,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581192",
         "dist_family_km": 8.3,
-        "dist_ship_km": 597.1
+        "dist_ship_km": 593.9
       },
       {
         "id": "ci41581184",
@@ -2322,7 +2396,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581184",
         "dist_family_km": 7.9,
-        "dist_ship_km": 597.8
+        "dist_ship_km": 594.6
       },
       {
         "id": "ci41581176",
@@ -2341,7 +2415,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581176",
         "dist_family_km": 9.7,
-        "dist_ship_km": 597.0
+        "dist_ship_km": 593.7
       },
       {
         "id": "ci41581168",
@@ -2360,7 +2434,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581168",
         "dist_family_km": 10.3,
-        "dist_ship_km": 596.8
+        "dist_ship_km": 593.6
       },
       {
         "id": "ci41581160",
@@ -2379,7 +2453,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581160",
         "dist_family_km": 7.3,
-        "dist_ship_km": 595.2
+        "dist_ship_km": 591.9
       },
       {
         "id": "ci41581152",
@@ -2398,7 +2472,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581152",
         "dist_family_km": 10.0,
-        "dist_ship_km": 596.2
+        "dist_ship_km": 593.0
       },
       {
         "id": "ci41581144",
@@ -2417,26 +2491,26 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581144",
         "dist_family_km": 8.0,
-        "dist_ship_km": 595.6
+        "dist_ship_km": 592.4
       },
       {
         "id": "ci41581136",
         "mag": 5.01,
-        "place": "6 km WSW of Manhattan Beach, CA",
-        "time_ms": 1795887029840,
+        "place": "5 km SW of Manhattan Beach, CA",
+        "time_ms": 1795887029730,
         "time_iso": "2026-11-28T17:30:29Z",
-        "lat": 33.8587,
-        "lon": -118.4625,
-        "depth_km": 12.2,
+        "lat": 33.8572,
+        "lon": -118.4598,
+        "depth_km": 12.8,
         "tsunami": 1,
         "felt": 19747,
         "cdi": 5.6,
-        "mmi": 5.292,
+        "mmi": 5.277,
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
-        "dist_family_km": 6.6,
-        "dist_ship_km": 597.1
+        "dist_family_km": 6.4,
+        "dist_ship_km": 593.6
       },
       {
         "id": "ci41581016",
@@ -2455,7 +2529,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581016",
         "dist_family_km": 158.8,
-        "dist_ship_km": 753.0
+        "dist_ship_km": 749.8
       },
       {
         "id": "ci41581008",
@@ -2474,7 +2548,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581008",
         "dist_family_km": 45.8,
-        "dist_ship_km": 637.9
+        "dist_ship_km": 634.7
       },
       {
         "id": "us6000ue2m",
@@ -2493,7 +2567,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue2m",
         "dist_family_km": 1373.9,
-        "dist_ship_km": 1228.0
+        "dist_ship_km": 1228.1
       },
       {
         "id": "ci41580904",
@@ -2512,7 +2586,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580904",
         "dist_family_km": 43.9,
-        "dist_ship_km": 634.3
+        "dist_ship_km": 631.0
       },
       {
         "id": "ci41580888",
@@ -2531,7 +2605,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580888",
         "dist_family_km": 132.3,
-        "dist_ship_km": 715.1
+        "dist_ship_km": 711.9
       },
       {
         "id": "us6000ue0m",
@@ -2550,7 +2624,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue0m",
         "dist_family_km": 912.2,
-        "dist_ship_km": 977.6
+        "dist_ship_km": 976.3
       },
       {
         "id": "ci41580768",
@@ -2569,7 +2643,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580768",
         "dist_family_km": 122.3,
-        "dist_ship_km": 706.2
+        "dist_ship_km": 703.0
       },
       {
         "id": "ci41580744",
@@ -2588,7 +2662,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580744",
         "dist_family_km": 229.0,
-        "dist_ship_km": 786.6
+        "dist_ship_km": 783.5
       },
       {
         "id": "tx2026xioxdl",
@@ -2607,7 +2681,7 @@
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xioxdl",
         "dist_family_km": 1423.2,
-        "dist_ship_km": 1278.5
+        "dist_ship_km": 1278.6
       }
     ],
     "error": null
@@ -2618,6 +2692,12 @@
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUUo2dm5ZbTJES0JKdkNtVXc5YW9MOE9PTmgwTm03LXdsdVN2b0pJN240SG1qRWphcmFybXdyci1tWk1tMXZDSm95TG9Cb1huNXRrOV9vQXktNlRsZlVaSDg4aWw5aElLZWNIdVN2dlVYZkhTUHhWa2FIbGNvVGx1TDd5c2dhUDBZZmpMTtIBlAFBVV95cUxONDVYNzVUSzhGSVBxMWxpLTA1ZVZFTlFrYl9ocG9vV0RwUmhQaHFhVUdoX3o5QmZjUzhTaGZuamJoMDRjZ0ZwRjU5THlzd3dNZEdrUktrbmtYNVhqdXlIdGk0MGpXTURobTVEX1JrSTN4aDlnQl9vbmdZRWNKRC13RXZWN0hCWVF5X3ZKaGlXWU4yS1Bs?oc=5",
       "published": "Sat, 28 Nov 2026 17:34:02 GMT",
       "source": "NBC Los Angeles"
+    },
+    {
+      "title": "A magnitude 5 earthquake rattles Southern California - Los Angeles Times",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE85Z3pOaFg3cENvUVEzQVRtdzNZemVBWnIwOEhnOWlidVJTQ3lweWN1UXBKMElZUUs0SDR0bjZtRUZ0djM5bEIxcEV3ZVhhZ3Eybm91VHRuYUJHR3h6Vjk2aHExVmRydlFpemFESGMwZC1zb1R0bGJTbkxB?oc=5",
+      "published": "Sat, 28 Nov 2026 19:12:00 GMT",
+      "source": "Los Angeles Times"
     },
     {
       "title": "Update: Earthquake of 3.2 magnitude reported close to Hermosa Beach, CA on Nov. 22 - Sacramento Bee",
@@ -2666,12 +2746,6 @@
       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd3dpUGRCSDFENkNZSjhZLThzUzJ5cWpLSmJJci1McFFlam91aUl0c1FPVGI4TWJDSE1FVGNQRjRKTHdwanYtT05hdVplYUxUQjcwOUVCZzZTX3NPbHNEdGRDM2hJcGlvcGRCNmdyMHRsc2FiR2pnWk1tUE9WemktZ2RscnFrOVNpdUNYTXdvYTFjRDlLbTJ0OVVrdEhtQ0dqemFyd055bDNFRnFQekdJaEszcFpyVk50?oc=5",
       "published": "Wed, 18 Mar 2026 07:00:00 GMT",
       "source": "USA Today"
-    },
-    {
-      "title": "Heat wave beach plans? Think again as bacteria warnings hit SoCal - The Desert Sun",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOOEhpNXc2T3lCN0FULURQcFZ0ZldzUEhXTFd2bXpxY21CLW94VG43dllMa2RWZnRfOE1QRkNSSnRvNGd1X182SHRZcDJvYWZmN0k5VXNLZGJHbE1YOV9TcVZHaUNoVzVXYktpQm1Kdms1ci13M0lJZmdVQjNoaHNmWlZtNzg3SkF1NEpkOGRybEQ4SXB0Yk9Fd2VzRXBLOFFjV3Y4blo1RDYzeHJCaE52U3hLRWwyejNsM3FJRDlMOENqUW8yU0lwREVSaGY4VmZ0VHBsejB2ay0?oc=5",
-      "published": "Sat, 14 Mar 2026 07:00:00 GMT",
-      "source": "The Desert Sun"
     }
   ],
   "history": {
@@ -2739,6 +2813,14 @@
         "lon": -116.12094,
         "sog": 18.3,
         "heading": 338.0
+      },
+      {
+        "collected_at": "2026-11-28T19:22:36Z",
+        "seen_at": "2026-11-28T19:19:06Z",
+        "lat": 28.90182,
+        "lon": -116.1324,
+        "sog": 18.3,
+        "heading": 340.0
       }
     ],
     "snapshots": [
@@ -2821,6 +2903,16 @@
         "wind_mph": 0.9,
         "pressure_hpa": 1011.2,
         "quake_count": 37
+      },
+      {
+        "collected_at": "2026-11-28T19:22:36Z",
+        "trip_day": 2,
+        "temp_f": 68.9,
+        "wave_ft": 3.806,
+        "swell_period_s": 10.7,
+        "wind_mph": 1.6,
+        "pressure_hpa": 1011.2,
+        "quake_count": 38
       }
     ]
   }
