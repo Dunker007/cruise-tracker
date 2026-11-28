@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:02:09Z",
+  "generated_at": "2026-11-28T19:03:42Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Mission",
@@ -248,9 +248,9 @@
       "status": "ok",
       "bytes": 61247,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261128_190209"
+      "captured_at": "20261128_190342"
     },
-    "cam_frame_count": 6,
+    "cam_frame_count": 7,
     "cam_timelapse": [
       {
         "file": "./cam/frames/encore_20261128_181516.jpg",
@@ -275,6 +275,10 @@
       {
         "file": "./cam/frames/encore_20261128_190209.jpg",
         "label": "2026-11-28 19:02 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261128_190342.jpg",
+        "label": "2026-11-28 19:03 UTC"
       }
     ],
     "weather": {
@@ -699,7 +703,21 @@
       "lon": -105.239,
       "tz": "America/Mexico_City",
       "day": "Day 7 (Dec 3)",
-      "weather": null,
+      "weather": {
+        "time": "2026-11-28T13:00",
+        "interval": 900,
+        "temperature_2m": 82.7,
+        "relative_humidity_2m": 54,
+        "apparent_temperature": 88.0,
+        "is_day": 1,
+        "precipitation": 0.0,
+        "weather_code": 0,
+        "cloud_cover": 5,
+        "surface_pressure": 1010.5,
+        "wind_speed_10m": 4.5,
+        "wind_direction_10m": 203,
+        "wind_gusts_10m": 12.5
+      },
       "marine": {
         "time": "2026-11-28T13:00",
         "interval": 900,
@@ -713,7 +731,64 @@
         "sea_surface_temp_c": 29.2,
         "sea_surface_temp_f": 84.6
       },
-      "daily": null
+      "daily": {
+        "time": [
+          "2026-11-28",
+          "2026-11-29",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02"
+        ],
+        "temperature_2m_max": [
+          83.6,
+          83.7,
+          83.2,
+          85.7,
+          87.4
+        ],
+        "temperature_2m_min": [
+          66.1,
+          65.6,
+          65.2,
+          65.1,
+          67.3
+        ],
+        "sunrise": [
+          "2026-11-28T07:19",
+          "2026-11-29T07:19",
+          "2026-11-30T07:20",
+          "2026-12-01T07:21",
+          "2026-12-02T07:21"
+        ],
+        "sunset": [
+          "2026-11-28T18:19",
+          "2026-11-29T18:19",
+          "2026-11-30T18:19",
+          "2026-12-01T18:19",
+          "2026-12-02T18:19"
+        ],
+        "uv_index_max": [
+          6.1,
+          6.0,
+          6.1,
+          6.15,
+          6.15
+        ],
+        "precipitation_probability_max": [
+          72,
+          0,
+          0,
+          0,
+          4
+        ],
+        "weather_code": [
+          45,
+          3,
+          45,
+          45,
+          45
+        ]
+      }
     }
   ],
   "buoys": [
@@ -865,8 +940,60 @@
     ]
   },
   "space_weather": {
-    "status": "error",
-    "error": "1"
+    "status": "live",
+    "observed_utc": "2026-11-28T15:00:00",
+    "kp": 3.67,
+    "scale": "QUIET",
+    "recent": [
+      {
+        "time": "2026-11-27T06:00:00",
+        "kp": 0.33
+      },
+      {
+        "time": "2026-11-27T09:00:00",
+        "kp": 0.33
+      },
+      {
+        "time": "2026-11-27T12:00:00",
+        "kp": 0.33
+      },
+      {
+        "time": "2026-11-27T15:00:00",
+        "kp": 0.33
+      },
+      {
+        "time": "2026-11-27T18:00:00",
+        "kp": 1.0
+      },
+      {
+        "time": "2026-11-27T21:00:00",
+        "kp": 2.33
+      },
+      {
+        "time": "2026-11-28T00:00:00",
+        "kp": 4.0
+      },
+      {
+        "time": "2026-11-28T03:00:00",
+        "kp": 2.67
+      },
+      {
+        "time": "2026-11-28T06:00:00",
+        "kp": 3.33
+      },
+      {
+        "time": "2026-11-28T09:00:00",
+        "kp": 3.33
+      },
+      {
+        "time": "2026-11-28T12:00:00",
+        "kp": 3.67
+      },
+      {
+        "time": "2026-11-28T15:00:00",
+        "kp": 3.67
+      }
+    ]
   },
   "radar": {
     "host": "https://tilecache.rainviewer.com",
@@ -881,6 +1008,11 @@
       "title": "Hermosa Beach Pre-Cruise Night",
       "lat": 33.8553,
       "lon": -118.3907,
+      "temp_max_f": 72.9,
+      "temp_min_f": 55.3,
+      "wind_max_mph": 6.8,
+      "gust_max_mph": 10.1,
+      "precip_prob": 1,
       "wave_max_ft": 4.593,
       "wave_period_max_s": 14.0,
       "sea_rating": "CALM"
@@ -891,6 +1023,11 @@
       "title": "Embarkation \u2014 Port of Los Angeles",
       "lat": 33.749,
       "lon": -118.2775,
+      "temp_max_f": 68.5,
+      "temp_min_f": 57.2,
+      "wind_max_mph": 7.5,
+      "gust_max_mph": 13.4,
+      "precip_prob": 49,
       "wave_max_ft": 3.675,
       "wave_period_max_s": 12.45,
       "sea_rating": "CALM"
@@ -901,6 +1038,11 @@
       "title": "At Sea \u2014 Southbound Baja Coast",
       "lat": 28.2,
       "lon": -115.8,
+      "temp_max_f": 70.0,
+      "temp_min_f": 67.9,
+      "wind_max_mph": 14.5,
+      "gust_max_mph": 14.5,
+      "precip_prob": 0,
       "wave_max_ft": 5.906,
       "wave_period_max_s": 12.2,
       "sea_rating": "MODERATE"
@@ -941,11 +1083,6 @@
       "title": "At Sea \u2014 Northbound Pacific",
       "lat": 24.5,
       "lon": -112.5,
-      "temp_max_f": 73.2,
-      "temp_min_f": 71.0,
-      "wind_max_mph": 9.4,
-      "gust_max_mph": 8.9,
-      "precip_prob": 4,
       "wave_max_ft": 8.399,
       "wave_period_max_s": 11.8,
       "sea_rating": "ROUGH"
@@ -971,21 +1108,16 @@
       "title": "Disembarkation \u2014 Port of Los Angeles",
       "lat": 33.749,
       "lon": -118.2775,
-      "temp_max_f": 62.8,
-      "temp_min_f": 56.9,
-      "wind_max_mph": 26.0,
-      "gust_max_mph": 31.3,
-      "precip_prob": 40,
       "wave_max_ft": 5.512,
       "wave_period_max_s": 11.75,
-      "sea_rating": "ROUGH"
+      "sea_rating": "MODERATE"
     }
   ],
   "concerns": [
     {
       "level": "HIGH",
       "category": "SEISMIC SWARM",
-      "title": "4 quakes M3.0+ near Hermosa/Manhattan Beach (Peak M5.01)",
+      "title": "5 quakes M3.0+ near Hermosa/Manhattan Beach (Peak M5.01)",
       "detail": "Closest cluster off South Bay coast; 20230 USGS DYFI crowdsourced felt reports logged. Zero tsunami threat."
     },
     {
@@ -997,8 +1129,8 @@
     {
       "level": "ELEVATED",
       "category": "PREDICTIVE SEA STATE",
-      "title": "Rough seas forecast on 3 voyage leg(s)",
-      "detail": "Day 8 (8.399 ft / 8.9 mph gusts), Day 9 (8.661 ft / 18.3 mph gusts), Day 10 (5.512 ft / 31.3 mph gusts)"
+      "title": "Rough seas forecast on 2 voyage leg(s)",
+      "detail": "Day 8 (8.399 ft / None mph gusts), Day 9 (8.661 ft / 18.3 mph gusts)"
     }
   ],
   "alerts": [
@@ -1014,7 +1146,7 @@
     }
   ],
   "earthquakes": {
-    "total_corridor": 33,
+    "total_corridor": 34,
     "max_mag": 5.01,
     "strongest": [
       {
@@ -1035,6 +1167,25 @@
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
         "dist_family_km": 6.6,
         "dist_ship_km": 603.9
+      },
+      {
+        "id": "ew1795892610",
+        "mag": 3.9,
+        "place": "10 km WSW of Manhattan Beach, California",
+        "time_ms": 1795892609000,
+        "time_iso": "2026-11-28T19:03:29Z",
+        "lat": 33.8413,
+        "lon": -118.5105,
+        "depth_km": 9.0,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ew1795892610",
+        "dist_family_km": 11.2,
+        "dist_ship_km": 603.8
       },
       {
         "id": "ci41581376",
@@ -1282,25 +1433,6 @@
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581400",
         "dist_family_km": 8.3,
         "dist_ship_km": 603.4
-      },
-      {
-        "id": "ci41581184",
-        "mag": 2.29,
-        "place": "7 km WSW of Manhattan Beach, CA",
-        "time_ms": 1795887325350,
-        "time_iso": "2026-11-28T17:35:25Z",
-        "lat": 33.861,
-        "lon": -118.4757,
-        "depth_km": 14.2,
-        "tsunami": 0,
-        "felt": 1469,
-        "cdi": 2.7,
-        "mmi": null,
-        "pager_alert": null,
-        "shakealert": false,
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581184",
-        "dist_family_km": 7.9,
-        "dist_ship_km": 604.6
       }
     ],
     "nearest": [
@@ -1598,11 +1730,30 @@
       },
       {
         "date": "2026-11-28",
-        "count": 27,
+        "count": 28,
         "max_mag": 5.01
       }
     ],
     "all": [
+      {
+        "id": "ew1795892610",
+        "mag": 3.9,
+        "place": "10 km WSW of Manhattan Beach, California",
+        "time_ms": 1795892609000,
+        "time_iso": "2026-11-28T19:03:29Z",
+        "lat": 33.8413,
+        "lon": -118.5105,
+        "depth_km": 9.0,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ew1795892610",
+        "dist_family_km": 11.2,
+        "dist_ship_km": 603.8
+      },
       {
         "id": "ci41581432",
         "mag": 1.92,
@@ -2344,6 +2495,14 @@
         "lon": -116.09433,
         "sog": 18.2,
         "heading": 340.0
+      },
+      {
+        "collected_at": "2026-11-28T19:03:42Z",
+        "seen_at": "2026-11-28T19:01:18Z",
+        "lat": 28.81829,
+        "lon": -116.09433,
+        "sog": 18.2,
+        "heading": 340.0
       }
     ],
     "snapshots": [
@@ -2406,6 +2565,16 @@
         "wind_mph": 1.1,
         "pressure_hpa": 1011.3,
         "quake_count": 33
+      },
+      {
+        "collected_at": "2026-11-28T19:03:42Z",
+        "trip_day": 2,
+        "temp_f": 69.1,
+        "wave_ft": 3.806,
+        "swell_period_s": 10.7,
+        "wind_mph": 1.1,
+        "pressure_hpa": 1011.3,
+        "quake_count": 34
       }
     ]
   }

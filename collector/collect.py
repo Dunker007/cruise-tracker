@@ -634,17 +634,23 @@ def fetch_space_weather():
     """Fetch live NOAA SWPC Planetary Kp-index (geomagnetic storm scale 0-9)."""
     try:
         rows = json.loads(http_get("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json", timeout=10))
-        if len(rows) > 1:
-            latest = rows[-1]
-            kp = float(latest[1])
-            scale = "G3+ STRONG STORM" if kp >= 7 else "G1-G2 STORM" if kp >= 5 else "ACTIVE" if kp >= 4 else "QUIET"
-            return {
-                "status": "live",
-                "observed_utc": latest[0],
-                "kp": kp,
-                "scale": scale,
-                "recent": [{"time": r[0], "kp": float(r[1])} for r in rows[-12:]],
-            }
+        if rows:
+            def parse_row(r):
+                if isinstance(r, dict):
+                    return {"time": r.get("time_tag", ""), "kp": float(r.get("Kp", 0))}
+                return {"time": r[0], "kp": float(r[1])}
+            parsed = [parse_row(r) for r in rows if (isinstance(r, dict) and r.get("Kp") is not None) or (isinstance(r, list) and len(r) > 1 and r[0] != "time_tag")]
+            if parsed:
+                latest = parsed[-1]
+                kp = latest["kp"]
+                scale = "G3+ STRONG STORM" if kp >= 7 else "G1-G2 STORM" if kp >= 5 else "ACTIVE" if kp >= 4 else "QUIET"
+                return {
+                    "status": "live",
+                    "observed_utc": latest["time"],
+                    "kp": kp,
+                    "scale": scale,
+                    "recent": parsed[-12:],
+                }
     except Exception as e:
         return {"status": "error", "error": str(e)}
     return {"status": "unavailable"}
