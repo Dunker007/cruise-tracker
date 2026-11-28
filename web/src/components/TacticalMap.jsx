@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 
-export default function TacticalMap({ data, layers, focusTarget, basemap = 'satellite' }) {
+export default function TacticalMap({ data, layers, focusTarget, basemap = 'street' }) {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
   const baseLayerRef = useRef(null);
@@ -14,6 +14,7 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'sate
     const map = L.map(mapElRef.current, {
       center: [28.5, -113.5],
       zoom: 5,
+      maxZoom: 17,
       zoomControl: true,
       scrollWheelZoom: true,
     });
@@ -27,7 +28,7 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'sate
     };
   }, []);
 
-  // Keyless Basemap Switcher (Esri Satellite / Esri Ocean Bathymetry / Dark OSM)
+  // Keyless Basemap Switcher (Street Map default / Esri Satellite / Esri Ocean Floor)
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -38,27 +39,31 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'sate
     }
 
     const tileConfigs = {
+      street: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        attr: 'Tiles &copy; Esri &mdash; World Street Map',
+        className: 'tile-street',
+        maxNativeZoom: 17,
+      },
       satellite: {
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         attr: 'Tiles &copy; Esri &mdash; World Imagery',
         className: 'tile-sat',
+        maxNativeZoom: 17,
       },
       ocean: {
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
         attr: 'Tiles &copy; Esri &mdash; GEBCO / NOAA Ocean Bathymetry',
         className: 'tile-ocean',
-      },
-      dark: {
-        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attr: '&copy; OpenStreetMap contributors',
-        className: 'tile-dark-osm',
+        maxNativeZoom: 10,
       },
     };
 
-    const cfg = tileConfigs[basemap] || tileConfigs.satellite;
+    const cfg = tileConfigs[basemap] || tileConfigs.street;
     baseLayerRef.current = L.tileLayer(cfg.url, {
       attribution: cfg.attr,
-      maxZoom: 18,
+      maxZoom: 17,
+      maxNativeZoom: cfg.maxNativeZoom,
       className: cfg.className,
     }).addTo(map);
     baseLayerRef.current.bringToBack();
@@ -308,13 +313,13 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'sate
     const map = mapRef.current;
     if (!map || !data || !focusTarget) return;
     if (focusTarget.type === 'family') {
-      map.flyTo([data.trip.family_coords.lat, data.trip.family_coords.lon], 10, { duration: 1.0 });
+      map.flyTo([data.trip.family_coords.lat, data.trip.family_coords.lon], 13, { duration: 0.9 });
     } else if (focusTarget.type === 'swarm') {
-      map.flyTo([33.805, -118.38], 11, { duration: 1.0 });
+      map.flyTo([33.805, -118.38], 10, { duration: 0.9 });
     } else if (focusTarget.type === 'ship' && data.ship?.ais?.lat) {
-      map.flyTo([data.ship.ais.lat, data.ship.ais.lon], 8, { duration: 1.0 });
+      map.flyTo([data.ship.ais.lat, data.ship.ais.lon], 7, { duration: 0.9 });
     } else if (focusTarget.type === 'route') {
-      map.flyTo([27.3, -112.2], 5, { duration: 1.0 });
+      map.flyTo([27.3, -112.2], 5, { duration: 0.9 });
     }
   }, [focusTarget, data]);
 

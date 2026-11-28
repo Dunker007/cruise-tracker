@@ -84,7 +84,7 @@ export default function App() {
   const [wxTarget, setWxTarget] = useState('family'); // 'family' | 'ship'
   const [quakeSort, setQuakeSort] = useState('strongest'); // 'strongest' | 'nearest'
   const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true, swell: true, radar: true });
-  const [basemap, setBasemap] = useState('satellite'); // 'satellite' | 'ocean' | 'dark'
+  const [basemap, setBasemap] = useState('street'); // 'street' | 'satellite' | 'ocean'
   const [focusTarget, setFocusTarget] = useState(null);
   const [activeCamId, setActiveCamId] = useState('encore-bow');
   const [selectedPortId, setSelectedPortId] = useState('hermosa');
@@ -343,6 +343,12 @@ export default function App() {
                 Live Radar
               </button>
               <button
+                className={`mini-btn ${basemap === 'street' ? 'on' : ''}`}
+                onClick={() => setBasemap('street')}
+              >
+                Street Map
+              </button>
+              <button
                 className={`mini-btn ${basemap === 'satellite' ? 'on' : ''}`}
                 onClick={() => setBasemap('satellite')}
               >
@@ -353,12 +359,6 @@ export default function App() {
                 onClick={() => setBasemap('ocean')}
               >
                 Ocean Floor
-              </button>
-              <button
-                className={`mini-btn ${basemap === 'dark' ? 'on' : ''}`}
-                onClick={() => setBasemap('dark')}
-              >
-                Dark Map
               </button>
               <button className="mini-btn" onClick={() => setFocusTarget({ type: 'swarm', t: Date.now() })}>
                 Focus Quake Swarm
