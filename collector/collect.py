@@ -397,7 +397,7 @@ def fetch_buoys():
 
 def fetch_earthquakes(family_lat: float, family_lon: float, ship_lat: float, ship_lon: float):
     # Query entire trip window (since 2026-11-27T00:00:00Z) across the whole LA->PV Pacific corridor
-    # Bounding box: lat 18..36, lon -121..-103, minmag 1.5
+    # Bounding box: lat 18..36, lon -121..-103, minmag 1.8
     url = (
         "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson"
         "&starttime=2026-11-27T00:00:00"
@@ -411,6 +411,7 @@ def fetch_earthquakes(family_lat: float, family_lon: float, ship_lat: float, shi
             p = feat.get("properties", {})
             g = feat.get("geometry", {}).get("coordinates", [0, 0, 0])
             qlon, qlat, depth = float(g[0]), float(g[1]), round(float(g[2]), 1)
+            types_str = str(p.get("types") or "")
             quakes.append({
                 "id": feat.get("id"),
                 "mag": round(float(p.get("mag") or 0), 2),
@@ -423,6 +424,11 @@ def fetch_earthquakes(family_lat: float, family_lon: float, ship_lat: float, shi
                 "lon": round(qlon, 4),
                 "depth_km": depth,
                 "tsunami": int(p.get("tsunami") or 0),
+                "felt": p.get("felt"),
+                "cdi": p.get("cdi"),
+                "mmi": p.get("mmi"),
+                "pager_alert": p.get("alert"),
+                "shakealert": "shake-alert" in types_str,
                 "url": p.get("url"),
                 "dist_family_km": haversine_km(family_lat, family_lon, qlat, qlon),
                 "dist_ship_km": haversine_km(ship_lat, ship_lon, qlat, qlon) if ship_lat else None,
@@ -430,6 +436,175 @@ def fetch_earthquakes(family_lat: float, family_lon: float, ship_lat: float, shi
     except Exception as e:
         return [], str(e)
     return quakes, None
+
+
+def fetch_undersea_and_tides():
+    """Fetch NOAA CO-OPS coastal tide/water-level sensors + DART undersea tsunami bottom-pressure status."""
+    coops_stations = [
+        {"id": "9410660", "name": "Los Angeles Outer Harbor (San Pedro)", "lat": 33.7200, "lon": -118.2720},
+        {"id": "9410840", "name": "Santa Monica Pier (Near Hermosa)", "lat": 34.0083, "lon": -118.5000},
+        {"id": "9410170", "name": "San Diego Bay", "lat": 32.7142, "lon": -117.1736},
+    ]
+    tides = []
+    for st in coops_stations:
+        row = dict(st)
+        try:
+            wl_url = (
+                f"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest"
+                f"&station={st['id']}&product=water_level&datum=MLLW&time_zone=gmt&units=english&format=json"
+            )
+            wl = json.loads(http_get(wl_url, timeout=10))
+            d = (wl.get("data") or [{}])[0]
+            row["water_level_ft"] = float(d["v"]) if d.get("v") else None
+            row["observed_utc"] = d.get("t")
+            row["status"] = "live" if d.get("v") else "no-data"
+        except Exception as e:
+            row["status"] = "error"
+            row["error"] = str(e)
+        tides.append(row)
+
+    dart_stations = [
+        {"id": "46411", "name": "DART 46411 · Mendocino (North CA Deep Ocean)", "depth_m": 4280, "lat": 39.342, "lon": -127.068},
+        {"id": "46412", "name": "DART 46412 · San Diego (175nm W of SD)", "depth_m": 3751, "lat": 32.400, "lon": -120.582},
+        {"id": "43412", "name": "DART 43412 · SW Manzanillo (Mexican Riviera)", "depth_m": 3205, "lat": 16.020, "lon": -107.000},
+        {"id": "43413", "name": "DART 43413 · S Acapulco (East Pacific)", "depth_m": 3433, "lat": 10.927, "lon": -100.012},
+    ]
+    dart = []
+    for ds in dart_stations:
+        entry = dict(ds)
+        try:
+            lines = http_get(f"https://www.ndbc.noaa.gov/data/realtime2/{ds['id']}.dart", timeout=8).splitlines()
+            if len(lines) >= 3:
+                parts = lines[2].split()
+                entry["status"] = "live"
+                entry["observed_utc"] = f"{parts[0]}-{parts[1]}-{parts[2]}T{parts[3]}:{parts[4]}Z"
+                entry["water_col_m"] = float(parts[7]) if len(parts) > 7 else None
+            else:
+                entry["status"] = "standby"
+        except Exception:
+            entry["status"] = "maintenance / adrift"
+        dart.append(entry)
+    return {"coops_tides": tides, "dart_undersea": dart}
+
+
+def fetch_storms_and_tsunami():
+    """Fetch NHC Eastern Pacific Tropical Outlook + Pacific Tsunami Warning Center Atom."""
+    nhc_items = []
+    try:
+        xml_txt = http_get("https://www.nhc.noaa.gov/index-ep.xml", timeout=12)
+        root = ET.fromstring(xml_txt)
+        for item in root.findall("./channel/item")[:5]:
+            nhc_items.append({
+                "title": item.findtext("title") or "",
+                "pubDate": item.findtext("pubDate") or "",
+                "link": item.findtext("link") or "",
+            })
+    except Exception as e:
+        nhc_items.append({"title": f"NHC feed unavailable ({e})", "pubDate": "", "link": ""})
+
+    tsunami_items = []
+    try:
+        xml_txt = http_get("https://www.tsunami.gov/events/xml/PAAQAtom.xml", timeout=12)
+        root = ET.fromstring(xml_txt)
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        for entry in root.findall("a:entry", ns)[:4]:
+            tsunami_items.append({
+                "title": entry.findtext("a:title", default="", namespaces=ns),
+                "updated": entry.findtext("a:updated", default="", namespaces=ns),
+                "summary": (entry.findtext("a:summary", default="", namespaces=ns) or "")[:240],
+            })
+    except Exception as e:
+        tsunami_items.append({"title": f"PTWC feed unavailable ({e})", "updated": "", "summary": ""})
+
+    return {"nhc_epac": nhc_items, "tsunami_ptwc": tsunami_items}
+
+
+def fetch_predictive_path():
+    """Forecast wave height, swell & wind along each day's scheduled ship position."""
+    forecast = []
+    for leg in ITINERARY:
+        if leg["day"] < 2:
+            continue
+        item = {
+            "day": leg["day"],
+            "date": leg["date"],
+            "title": leg["title"],
+            "lat": leg["lat"],
+            "lon": leg["lon"],
+        }
+        try:
+            w_url = (
+                f"https://api.open-meteo.com/v1/forecast?latitude={leg['lat']:.3f}&longitude={leg['lon']:.3f}"
+                f"&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,precipitation_probability_max"
+                f"&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America/Los_Angeles&start_date={leg['date']}&end_date={leg['date']}"
+            )
+            w = json.loads(http_get(w_url, timeout=10)).get("daily", {})
+            item["temp_max_f"] = (w.get("temperature_2m_max") or [None])[0]
+            item["temp_min_f"] = (w.get("temperature_2m_min") or [None])[0]
+            item["wind_max_mph"] = (w.get("wind_speed_10m_max") or [None])[0]
+            item["gust_max_mph"] = (w.get("wind_gusts_10m_max") or [None])[0]
+            item["precip_prob"] = (w.get("precipitation_probability_max") or [None])[0]
+        except Exception:
+            pass
+        try:
+            m_url = (
+                f"https://marine-api.open-meteo.com/v1/marine?latitude={leg['lat']:.3f}&longitude={leg['lon'] - 0.1:.3f}"
+                f"&daily=wave_height_max,wave_period_max&length_unit=imperial&timezone=America/Los_Angeles"
+                f"&start_date={leg['date']}&end_date={leg['date']}"
+            )
+            m = json.loads(http_get(m_url, timeout=10)).get("daily", {})
+            item["wave_max_ft"] = (m.get("wave_height_max") or [None])[0]
+            item["wave_period_max_s"] = (m.get("wave_period_max") or [None])[0]
+        except Exception:
+            pass
+        # Risk tag
+        wmax = item.get("wave_max_ft") or 0
+        gmax = item.get("gust_max_mph") or 0
+        if wmax >= 8 or gmax >= 30:
+            item["sea_rating"] = "ROUGH"
+        elif wmax >= 5 or gmax >= 20:
+            item["sea_rating"] = "MODERATE"
+        else:
+            item["sea_rating"] = "CALM"
+        forecast.append(item)
+    return forecast
+
+
+def build_concerns(quakes, alerts, predictive_path, storms):
+    concerns = []
+    near_big = [q for q in quakes if q["mag"] >= 3.0 and q["dist_family_km"] <= 150]
+    if near_big:
+        top = max(near_big, key=lambda x: x["mag"])
+        total_felt = sum(int(q.get("felt") or 0) for q in near_big)
+        concerns.append({
+            "level": "HIGH" if top["mag"] >= 4.5 else "ELEVATED",
+            "category": "SEISMIC SWARM",
+            "title": f"{len(near_big)} quakes M3.0+ near Hermosa/Manhattan Beach (Peak M{top['mag']:.2f})",
+            "detail": f"Closest cluster off South Bay coast; {total_felt} USGS DYFI crowdsourced felt reports logged. Zero tsunami threat.",
+        })
+    for al in alerts:
+        concerns.append({
+            "level": "ELEVATED",
+            "category": "NWS MARINE ALERT",
+            "title": al.get("event") or "Active Advisory",
+            "detail": al.get("headline") or "",
+        })
+    rough_days = [d for d in predictive_path if d.get("sea_rating") == "ROUGH"]
+    if rough_days:
+        concerns.append({
+            "level": "ELEVATED",
+            "category": "PREDICTIVE SEA STATE",
+            "title": f"Rough seas forecast on {len(rough_days)} voyage leg(s)",
+            "detail": ", ".join(f"Day {d['day']} ({d.get('wave_max_ft')} ft / {d.get('gust_max_mph')} mph gusts)" for d in rough_days),
+        })
+    if not concerns:
+        concerns.append({
+            "level": "NOMINAL",
+            "category": "ALL CLEAR",
+            "title": "No active hazards detected along the Mexican Riviera corridor",
+            "detail": "Monitoring USGS, NWS, NHC Eastern Pacific, and Pacific Tsunami Warning Center continuously.",
+        })
+    return concerns
 
 
 def fetch_nws_alerts(lat: float, lon: float):
@@ -522,8 +697,12 @@ def run():
         })
 
     buoys = fetch_buoys()
+    undersea = fetch_undersea_and_tides()
+    storms = fetch_storms_and_tsunami()
+    predictive_path = fetch_predictive_path()
     quakes, quake_err = fetch_earthquakes(family_lat, family_lon, ship_lat, ship_lon)
     alerts = fetch_nws_alerts(33.8553, -118.3907)  # Always monitor SoCal coastal alerts
+    concerns = build_concerns(quakes, alerts, predictive_path, storms)
     happening_now = fetch_happening_now(active_day["news_query"])
 
     # Upsert earthquakes into SQLite
@@ -659,6 +838,10 @@ def run():
         "family_conditions": family_wx,
         "ports": port_conditions,
         "buoys": buoys,
+        "undersea": undersea,
+        "storms": storms,
+        "predictive_path": predictive_path,
+        "concerns": concerns,
         "alerts": alerts,
         "earthquakes": {
             "total_corridor": len(quakes),

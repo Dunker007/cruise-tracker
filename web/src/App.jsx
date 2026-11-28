@@ -68,7 +68,7 @@ export default function App() {
 
   const loadSnapshot = useCallback(async () => {
     try {
-      const res = await fetch(`/data/voyage-data.json?t=${Date.now()}`);
+      const res = await fetch(`./data/voyage-data.json?t=${Date.now()}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       setData(json);
@@ -296,7 +296,7 @@ export default function App() {
 
           <div className="cam-frame">
             <img
-              src={`/cam/latest.jpg?t=${data.generated_at}`}
+              src={`./cam/latest.jpg?t=${data.generated_at}`}
               alt="Norwegian Encore Forward Bridge Webcam"
             />
             <div className="cam-overlay">
@@ -447,7 +447,12 @@ export default function App() {
                 <div className="quake-row" key={q.id}>
                   <div className={`mag-badge ${cls}`}>M{q.mag.toFixed(1)}</div>
                   <div>
-                    <div className="quake-place">{q.place}</div>
+                    <div className="quake-place">
+                      {q.place}
+                      {q.felt ? <span className="ext-pill" style={{ marginLeft: 8 }}>{q.felt} felt (DYFI)</span> : null}
+                      {q.mmi ? <span className="ext-pill" style={{ marginLeft: 6 }}>MMI {Number(q.mmi).toFixed(1)}</span> : null}
+                      {q.shakealert ? <span className="alert-pill" style={{ marginLeft: 6 }}>SHAKEALERT</span> : null}
+                    </div>
                     <div className="quake-meta">
                       {q.dist_family_km} km from family · Depth {q.depth_km} km · {q.time_iso.replace('T', ' ').replace('Z', ' UTC')}
                     </div>
@@ -512,7 +517,7 @@ export default function App() {
               <div className="cam-frame" style={{ aspectRatio: '16 / 9' }}>
                 {currentCam.type === 'image' && (
                   <img
-                    src={`${currentCam.src}?t=${data.generated_at}`}
+                    src={`.${currentCam.src}?t=${data.generated_at}`}
                     alt={currentCam.name}
                   />
                 )}
@@ -601,6 +606,166 @@ export default function App() {
           </section>
         );
       })()}
+
+      {/* Unusual Activity of Concern Radar */}
+      {data.concerns?.length > 0 && (
+        <section className="card" style={{ marginBottom: 16 }}>
+          <div className="card-head">
+            <div className="card-title">
+              <AlertTriangle size={15} /> Unusual Activity &amp; Hazard Watch (Auto-Triaged)
+            </div>
+            <span className="card-meta">USGS DYFI/ShakeAlert · NWS · NHC · PTWC · Sea State</span>
+          </div>
+          <div className="split-grid" style={{ marginBottom: 0 }}>
+            {data.concerns.map((c, idx) => (
+              <div
+                key={idx}
+                className="news-row"
+                style={{
+                  borderColor:
+                    c.level === 'HIGH'
+                      ? 'rgba(239,68,68,0.6)'
+                      : c.level === 'ELEVATED'
+                      ? 'rgba(245,158,11,0.55)'
+                      : 'rgba(16,185,129,0.45)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <strong style={{ fontSize: 13 }}>{c.title}</strong>
+                  <span
+                    className="alert-pill"
+                    style={{
+                      background:
+                        c.level === 'HIGH' ? '#ef4444' : c.level === 'ELEVATED' ? '#f59e0b' : '#10b981',
+                      color: '#040811',
+                    }}
+                  >
+                    {c.level} · {c.category}
+                  </span>
+                </div>
+                <div className="news-meta" style={{ marginTop: 6 }}>{c.detail}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Predictive Cruise Path & Storm Outlook */}
+      {data.predictive_path?.length > 0 && (
+        <section className="card" style={{ marginBottom: 16 }}>
+          <div className="card-head">
+            <div className="card-title">
+              <Wind size={15} /> Predictive Cruise Path &amp; Storm Corridor (Day-by-Day At-Ship Forecast)
+            </div>
+            <span className="card-meta">
+              NHC East Pacific: {data.storms?.nhc_epac?.[0]?.title?.slice(0, 65) || 'Monitoring'}
+            </span>
+          </div>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="buoy-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Leg / Scheduled Position</th>
+                  <th>High / Low</th>
+                  <th>Max Waves</th>
+                  <th>Peak Wind / Gusts</th>
+                  <th>Rain %</th>
+                  <th>Sea Rating</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.predictive_path.map((leg) => (
+                  <tr key={leg.day}>
+                    <td><strong>Day {leg.day}</strong> ({leg.date.slice(5)})</td>
+                    <td>{leg.title}</td>
+                    <td>
+                      {leg.temp_max_f != null ? `${Math.round(leg.temp_max_f)}° / ${Math.round(leg.temp_min_f)}°F` : '—'}
+                    </td>
+                    <td>
+                      {leg.wave_max_ft != null ? `${leg.wave_max_ft.toFixed(1)} ft (${leg.wave_period_max_s?.toFixed(0) ?? '—'}s)` : '—'}
+                    </td>
+                    <td>
+                      {leg.wind_max_mph != null ? `${Math.round(leg.wind_max_mph)} / ${Math.round(leg.gust_max_mph)} mph` : '—'}
+                    </td>
+                    <td>{leg.precip_prob != null ? `${leg.precip_prob}%` : '—'}</td>
+                    <td>
+                      <span
+                        className="ext-pill"
+                        style={{
+                          color:
+                            leg.sea_rating === 'ROUGH'
+                              ? '#fca5a5'
+                              : leg.sea_rating === 'MODERATE'
+                              ? '#fcd34d'
+                              : '#6ee7b7',
+                        }}
+                      >
+                        {leg.sea_rating}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* Undersea DART Sensors & Coastal Water-Level Gauges */}
+      {data.undersea && (
+        <section className="split-grid">
+          <div className="card">
+            <div className="card-head">
+              <div className="card-title">
+                <Radio size={15} /> NOAA DART Undersea Tsunami Sensors
+              </div>
+              <span className="card-meta">Deep-Ocean Bottom Pressure Recorders</span>
+            </div>
+            <div className="scroll-list">
+              {(data.undersea.dart_undersea || []).map((d) => (
+                <div className="news-row" key={d.id}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    <strong style={{ fontSize: 13 }}>{d.name}</strong>
+                    <span className="ext-pill">{d.status}</span>
+                  </div>
+                  <div className="news-meta">
+                    Seafloor depth {d.depth_m}m · {d.water_col_m ? `Col: ${d.water_col_m}m (${d.observed_utc})` : 'NOAA status tracked'}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="card">
+            <div className="card-head">
+              <div className="card-title">
+                <Waves size={15} /> NOAA CO-OPS Tide &amp; Tsunami Center
+              </div>
+              <span className="card-meta">Live Water Level (MLLW) + PTWC</span>
+            </div>
+            <div className="scroll-list">
+              {(data.undersea.coops_tides || []).map((t) => (
+                <div className="news-row" key={t.id}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    <strong style={{ fontSize: 13 }}>{t.name} (#{t.id})</strong>
+                    <span className="ext-pill">
+                      {t.water_level_ft != null ? `${t.water_level_ft.toFixed(2)} ft MLLW` : t.status}
+                    </span>
+                  </div>
+                  <div className="news-meta">Observed: {t.observed_utc || '—'} UTC</div>
+                </div>
+              ))}
+              {(data.storms?.tsunami_ptwc || []).slice(0, 2).map((ts, i) => (
+                <div className="news-row" key={i}>
+                  <strong style={{ fontSize: 12, color: '#38bdf8' }}>PTWC: {ts.title}</strong>
+                  <div className="news-meta">{ts.updated}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* NOAA Coastal Buoys Array */}
       <section className="card" style={{ marginBottom: 16 }}>
