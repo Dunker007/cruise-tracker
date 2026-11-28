@@ -8,14 +8,19 @@ import {
   ExternalLink,
   MapPin,
   Newspaper,
+  Pause,
+  Play,
   Radio,
   RefreshCw,
   Ship,
+  Sparkles,
+  Sun,
   Thermometer,
   Waves,
   Wind,
 } from 'lucide-react';
 import TacticalMap from './components/TacticalMap.jsx';
+import TelemetryCharts from './components/TelemetryCharts.jsx';
 
 const WMO_MAP = {
   0: 'Clear Sky',
@@ -49,6 +54,28 @@ function fmtClock(date, timeZone) {
   }).format(date);
 }
 
+function fmtCountdown(now) {
+  const milestones = [
+    { label: 'SAN PEDRO SAIL-AWAY', ts: Date.parse('2026-11-30T00:00:00Z') }, // Nov 29 16:00 PST
+    { label: 'CABO SAN LUCAS ARRIVAL', ts: Date.parse('2026-12-01T18:00:00Z') },
+    { label: 'MAZATLAN ARRIVAL', ts: Date.parse('2026-12-02T15:00:00Z') },
+    { label: 'PUERTO VALLARTA ARRIVAL', ts: Date.parse('2026-12-03T14:00:00Z') },
+    { label: 'LA RETURN ARRIVAL', ts: Date.parse('2026-12-06T15:00:00Z') },
+  ];
+  const next = milestones.find((m) => m.ts > now.getTime());
+  if (!next) return { label: 'VOYAGE COMPLETE', text: 'HOME SAFE' };
+  const diff = Math.max(0, Math.floor((next.ts - now.getTime()) / 1000));
+  const d = Math.floor(diff / 86400);
+  const h = Math.floor((diff % 86400) / 3600);
+  const m = Math.floor((diff % 3600) / 60);
+  const s = diff % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return {
+    label: next.label,
+    text: `${d > 0 ? `${d}d ` : ''}${pad(h)}:${pad(m)}:${pad(s)}`,
+  };
+}
+
 export default function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -56,15 +83,27 @@ export default function App() {
   const [now, setNow] = useState(new Date());
   const [wxTarget, setWxTarget] = useState('family'); // 'family' | 'ship'
   const [quakeSort, setQuakeSort] = useState('strongest'); // 'strongest' | 'nearest'
-  const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true });
+  const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true, swell: true, radar: true });
   const [focusTarget, setFocusTarget] = useState(null);
   const [activeCamId, setActiveCamId] = useState('encore-bow');
+  const [selectedPortId, setSelectedPortId] = useState('hermosa');
+  const [tlPlaying, setTlPlaying] = useState(false);
+  const [tlIndex, setTlIndex] = useState(0);
   const [liveNote, setLiveNote] = useState('Collector snapshot loaded');
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    const frames = data?.ship?.cam_timelapse || [];
+    if (!tlPlaying || frames.length <= 1) return;
+    const id = setInterval(() => {
+      setTlIndex((idx) => (idx + 1) % frames.length);
+    }, 900);
+    return () => clearInterval(id);
+  }, [tlPlaying, data?.ship?.cam_timelapse]);
 
   const loadSnapshot = useCallback(async () => {
     try {
@@ -224,6 +263,15 @@ export default function App() {
         </div>
 
         <div className="header-right">
+          {(() => {
+            const cd = fmtCountdown(now);
+            return (
+              <div className="clock-box" style={{ borderColor: 'rgba(16,185,129,0.45)' }}>
+                <span className="lbl" style={{ color: '#6ee7b7' }}>T-MINUS · {cd.label}</span>
+                <span className="val" style={{ color: '#10b981' }}>{cd.text}</span>
+              </div>
+            );
+          })()}
           <div className="clock-box">
             <span className="lbl">SHIP / PST</span>
             <span className="val">{fmtClock(now, 'America/Los_Angeles')}</span>
@@ -232,10 +280,14 @@ export default function App() {
             <span className="lbl">HOME / WI (CST)</span>
             <span className="val">{fmtClock(now, 'America/Chicago')}</span>
           </div>
-          <div className="clock-box">
-            <span className="lbl">UTC ZULU</span>
-            <span className="val">{fmtClock(now, 'UTC')}</span>
-          </div>
+          {data.space_weather?.kp != null && (
+            <div className="clock-box">
+              <span className="lbl">SPACE WX (KP)</span>
+              <span className="val" style={{ color: data.space_weather.kp >= 5 ? '#f59e0b' : '#38bdf8' }}>
+                Kp {data.space_weather.kp.toFixed(1)} · {data.space_weather.scale}
+              </span>
+            </div>
+          )}
           <div className="day-badge">
             DAY {activeDay.day} / {data.trip.total_days}
           </div>
@@ -270,7 +322,19 @@ export default function App() {
                 className={`mini-btn ${layers.buoys ? 'on' : ''}`}
                 onClick={() => setLayers((l) => ({ ...l, buoys: !l.buoys }))}
               >
-                NOAA Buoys
+                Buoys &amp; DART
+              </button>
+              <button
+                className={`mini-btn ${layers.swell ? 'on' : ''}`}
+                onClick={() => setLayers((l) => ({ ...l, swell: !l.swell }))}
+              >
+                Swell Corridor
+              </button>
+              <button
+                className={`mini-btn ${layers.radar ? 'on' : ''}`}
+                onClick={() => setLayers((l) => ({ ...l, radar: !l.radar }))}
+              >
+                Live Radar
               </button>
               <button className="mini-btn" onClick={() => setFocusTarget({ type: 'family', t: Date.now() })}>
                 Focus Family
@@ -295,17 +359,46 @@ export default function App() {
           </div>
 
           <div className="cam-frame">
-            <img
-              src={`./cam/latest.jpg?t=${data.generated_at}`}
-              alt="Norwegian Encore Forward Bridge Webcam"
-            />
-            <div className="cam-overlay">
-              <span className="live-tag">
-                <Radio size={12} /> BOW CAM SNAPSHOT
-              </span>
-              <span>{data.ship.cam_frame_count} frames archived</span>
-            </div>
+            {(() => {
+              const frames = data.ship.cam_timelapse || [];
+              const safeIdx = Math.min(tlIndex, Math.max(0, frames.length - 1));
+              const activeFrame = frames.length > 0 ? frames[safeIdx] : null;
+              return (
+                <>
+                  <img
+                    src={activeFrame ? activeFrame.file : `./cam/latest.jpg?t=${data.generated_at}`}
+                    alt="Norwegian Encore Forward Bridge Webcam"
+                  />
+                  <div className="cam-overlay">
+                    <span className="live-tag">
+                      <Radio size={12} /> {tlPlaying ? 'TIMELAPSE' : 'BOW CAM'}
+                    </span>
+                    <span>{activeFrame ? activeFrame.label : `${data.ship.cam_frame_count} frames`}</span>
+                  </div>
+                </>
+              );
+            })()}
           </div>
+
+          {(data.ship.cam_timelapse?.length || 0) > 1 && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <button className="mini-btn on" onClick={() => setTlPlaying((p) => !p)}>
+                {tlPlaying ? <Pause size={11} /> : <Play size={11} />}{' '}
+                {tlPlaying ? 'Pause' : `Play Timelapse (${data.ship.cam_timelapse.length}f)`}
+              </button>
+              <input
+                type="range"
+                min={0}
+                max={data.ship.cam_timelapse.length - 1}
+                value={Math.min(tlIndex, data.ship.cam_timelapse.length - 1)}
+                onChange={(e) => {
+                  setTlPlaying(false);
+                  setTlIndex(Number(e.target.value));
+                }}
+                style={{ flex: 1, accentColor: '#38bdf8' }}
+              />
+            </div>
+          )}
 
           <div className="vitals-grid">
             <div className="vital-cell">
@@ -805,33 +898,87 @@ export default function App() {
         </div>
       </section>
 
-      {/* All 5 Key Stops Weather & Sea Strip */}
+      {/* Telemetry Trends & SQLite Analytics */}
+      <TelemetryCharts data={data} />
+
+      {/* All 5 Key Stops Weather & Sea Strip (Interactive Port Dossier) */}
       <section className="card" style={{ marginBottom: 16 }}>
         <div className="card-head">
           <div className="card-title">
-            <MapPin size={15} /> Route Port Conditions (Live Snapshot)
+            <MapPin size={15} /> Interactive Port Call Dossiers (Click Any Stop)
           </div>
           <span className="card-meta">Hermosa Beach → LA → Cabo → Mazatlán → Puerto Vallarta</span>
         </div>
         <div className="port-grid">
-          {(data.ports || []).map((pt) => (
-            <div className="port-card" key={pt.id}>
-              <div className="port-name">{pt.name}</div>
-              <div className="port-day">{pt.day}</div>
-              <div className="port-stats">
-                <span className="port-temp">
-                  {pt.weather?.temperature_2m != null ? `${Math.round(pt.weather.temperature_2m)}°F` : '—'}
-                </span>
+          {(data.ports || []).map((pt) => {
+            const isSel = pt.id === selectedPortId;
+            return (
+              <div
+                className="port-card"
+                key={pt.id}
+                onClick={() => setSelectedPortId(pt.id)}
+                style={{
+                  cursor: 'pointer',
+                  borderColor: isSel ? '#38bdf8' : undefined,
+                  background: isSel ? 'rgba(56,189,248,0.12)' : undefined,
+                }}
+              >
+                <div className="port-name">{pt.name}</div>
+                <div className="port-day">{pt.day}</div>
+                <div className="port-stats">
+                  <span className="port-temp">
+                    {pt.weather?.temperature_2m != null ? `${Math.round(pt.weather.temperature_2m)}°F` : '—'}
+                  </span>
+                  <span className="card-meta">
+                    Waves {pt.marine?.wave_height != null ? `${pt.marine.wave_height.toFixed(1)} ft` : '—'}
+                  </span>
+                </div>
+                <div className="kpi-sub">
+                  SST {pt.marine?.sea_surface_temp_f ?? '—'}°F · Wind {pt.weather?.wind_speed_10m?.toFixed(0) ?? '—'} mph
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {(() => {
+          const pt = (data.ports || []).find((p) => p.id === selectedPortId) || data.ports?.[0];
+          const d = pt?.daily;
+          if (!pt || !d?.time?.length) return null;
+          return (
+            <div
+              style={{
+                background: 'rgba(5,10,20,0.6)',
+                border: '1px solid rgba(56,189,248,0.22)',
+                borderRadius: 10,
+                padding: '12px 14px',
+              }}
+            >
+              <div className="card-head" style={{ marginBottom: 10 }}>
+                <div style={{ fontWeight: 700, fontSize: 13 }}>
+                  <Sun size={13} style={{ verticalAlign: '-2px', marginRight: 6, color: '#f59e0b' }} />
+                  {pt.name} — 5-Day Port Forecast &amp; Solar Window
+                </div>
                 <span className="card-meta">
-                  Waves {pt.marine?.wave_height != null ? `${pt.marine.wave_height.toFixed(1)} ft` : '—'}
+                  Local Time: {fmtClock(now, pt.tz || 'America/Los_Angeles')} · Sunrise {d.sunrise?.[0]?.slice(11)} · Sunset {d.sunset?.[0]?.slice(11)}
                 </span>
               </div>
-              <div className="kpi-sub">
-                SST {pt.marine?.sea_surface_temp_f ?? '—'}°F · Wind {pt.weather?.wind_speed_10m?.toFixed(0) ?? '—'} mph
+              <div className="port-grid" style={{ marginBottom: 0 }}>
+                {d.time.map((dt, idx) => (
+                  <div className="vital-cell" key={dt}>
+                    <div className="k">{dt.slice(5)}</div>
+                    <div className="v" style={{ fontSize: 13 }}>
+                      {Math.round(d.temperature_2m_max?.[idx] ?? 0)}° / {Math.round(d.temperature_2m_min?.[idx] ?? 0)}°F
+                    </div>
+                    <div className="kpi-sub">
+                      UV {d.uv_index_max?.[idx]?.toFixed(1) ?? '—'} · Rain {d.precipitation_probability_max?.[idx] ?? 0}%
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </section>
 
       {/* 10-Day Voyage Mission Timeline */}

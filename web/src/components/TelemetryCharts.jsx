@@ -1,0 +1,157 @@
+import React from 'react';
+import { Activity, BarChart3, Gauge, Waves } from 'lucide-react';
+
+function Sparkline({ points, color = '#38bdf8', unit = '', label = '' }) {
+  const valid = (points || []).filter((p) => p.v != null && Number.isFinite(p.v));
+  if (valid.length === 0) {
+    return (
+      <div className="vital-cell">
+        <div className="k">{label}</div>
+        <div className="v">—</div>
+        <div className="kpi-sub">Collecting history...</div>
+      </div>
+    );
+  }
+  const vals = valid.map((p) => p.v);
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min || 1;
+  const W = 260;
+  const H = 64;
+  const pad = 6;
+  const coords = valid.map((p, i) => {
+    const x = valid.length === 1 ? W / 2 : pad + (i / (valid.length - 1)) * (W - pad * 2);
+    const y = H - pad - ((p.v - min) / span) * (H - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const latest = valid[valid.length - 1].v;
+
+  return (
+    <div className="vital-cell" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <span className="k">{label}</span>
+        <span className="v" style={{ color }}>
+          {latest.toFixed(1)} {unit}
+        </span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 64, overflow: 'visible' }}>
+        <polyline
+          fill="none"
+          stroke={color}
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          points={coords.join(' ')}
+        />
+        {valid.map((p, i) => {
+          const [cx, cy] = coords[i].split(',');
+          return <circle key={i} cx={cx} cy={cy} r={i === valid.length - 1 ? 3.8 : 2.2} fill={color} />;
+        })}
+      </svg>
+      <div className="kpi-sub" style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <span>Min {min.toFixed(1)}{unit}</span>
+        <span>{valid.length} pts</span>
+        <span>Max {max.toFixed(1)}{unit}</span>
+      </div>
+    </div>
+  );
+}
+
+export default function TelemetryCharts({ data }) {
+  const snaps = data?.history?.snapshots || [];
+  const aisTrack = data?.history?.ais_track || [];
+  const dailyQuakes = data?.earthquakes?.daily || [];
+  const kpRecent = data?.space_weather?.recent || [];
+
+  const maxDailyCount = Math.max(1, ...dailyQuakes.map((d) => d.count));
+
+  return (
+    <section className="card" style={{ marginBottom: 16 }}>
+      <div className="card-head">
+        <div className="card-title">
+          <BarChart3 size={15} /> Live Telemetry Trends &amp; SQLite History Analytics
+        </div>
+        <span className="card-meta">
+          {snaps.length} snapshots · {aisTrack.length} AIS fixes · Auto-updating every 15 min
+        </span>
+      </div>
+
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+          gap: 12,
+        }}
+      >
+        <Sparkline
+          label="Ship Speed (AIS SOG)"
+          unit="kn"
+          color="#10b981"
+          points={aisTrack.map((p) => ({ v: p.sog }))}
+        />
+        <Sparkline
+          label="Wave Height (Marine)"
+          unit="ft"
+          color="#38bdf8"
+          points={snaps.map((s) => ({ v: s.wave_ft }))}
+        />
+        <Sparkline
+          label="Barometric Pressure"
+          unit="hPa"
+          color="#a78bfa"
+          points={snaps.map((s) => ({ v: s.pressure_hpa }))}
+        />
+        <Sparkline
+          label="NOAA Geomagnetic Kp"
+          unit="Kp"
+          color="#f59e0b"
+          points={kpRecent.map((k) => ({ v: k.kp }))}
+        />
+      </div>
+
+      {dailyQuakes.length > 0 && (
+        <div style={{ marginTop: 6 }}>
+          <div className="kpi-label" style={{ marginBottom: 8 }}>
+            <Activity size={12} /> Daily Corridor Seismic Swarm Histogram (Count &amp; Peak Magnitude)
+          </div>
+          <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
+            {dailyQuakes.map((d) => {
+              const pct = Math.max(14, Math.round((d.count / maxDailyCount) * 84));
+              const isHigh = d.max_mag >= 4.0;
+              return (
+                <div
+                  key={d.date}
+                  style={{
+                    minWidth: 110,
+                    background: 'rgba(5,10,20,0.6)',
+                    border: '1px solid rgba(56,189,248,0.18)',
+                    borderRadius: 8,
+                    padding: '8px 10px',
+                    fontFamily: 'var(--mono)',
+                    fontSize: 11,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                    <span>{d.date.slice(5)}</span>
+                    <span style={{ color: isHigh ? '#fca5a5' : '#38bdf8', fontWeight: 700 }}>
+                      M{d.max_mag.toFixed(1)}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      height: 8,
+                      width: `${pct}%`,
+                      borderRadius: 4,
+                      background: isHigh ? '#ef4444' : '#38bdf8',
+                    }}
+                  />
+                  <div style={{ color: 'var(--muted)', marginTop: 5 }}>{d.count} quakes</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

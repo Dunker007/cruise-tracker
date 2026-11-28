@@ -24,6 +24,7 @@ WEB_PUBLIC = ROOT / "web" / "public"
 OUT_JSON = WEB_PUBLIC / "data" / "voyage-data.json"
 CAM_DIR = DATA_DIR / "cam_archive"
 WEB_CAM_LATEST = WEB_PUBLIC / "cam" / "latest.jpg"
+WEB_CAM_FRAMES = WEB_PUBLIC / "cam" / "frames"
 
 SHIP = {
     "name": "Norwegian Encore",
@@ -223,6 +224,7 @@ def init_db():
     CAM_DIR.mkdir(parents=True, exist_ok=True)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     WEB_CAM_LATEST.parent.mkdir(parents=True, exist_ok=True)
+    WEB_CAM_FRAMES.mkdir(parents=True, exist_ok=True)
 
     conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
@@ -628,6 +630,44 @@ def fetch_nws_alerts(lat: float, lon: float):
     return alerts
 
 
+def fetch_space_weather():
+    """Fetch live NOAA SWPC Planetary Kp-index (geomagnetic storm scale 0-9)."""
+    try:
+        rows = json.loads(http_get("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json", timeout=10))
+        if len(rows) > 1:
+            latest = rows[-1]
+            kp = float(latest[1])
+            scale = "G3+ STRONG STORM" if kp >= 7 else "G1-G2 STORM" if kp >= 5 else "ACTIVE" if kp >= 4 else "QUIET"
+            return {
+                "status": "live",
+                "observed_utc": latest[0],
+                "kp": kp,
+                "scale": scale,
+                "recent": [{"time": r[0], "kp": float(r[1])} for r in rows[-12:]],
+            }
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
+    return {"status": "unavailable"}
+
+
+def fetch_radar_meta():
+    """Fetch latest RainViewer public precipitation radar tile path."""
+    try:
+        rv = json.loads(http_get("https://api.rainviewer.com/public/weather-maps.json", timeout=10))
+        past = rv.get("radar", {}).get("past", [])
+        if past:
+            latest = past[-1]
+            return {
+                "host": rv.get("host", "https://tilecache.rainviewer.com"),
+                "path": latest.get("path"),
+                "time": latest.get("time"),
+                "tile_url": f"{rv.get('host', 'https://tilecache.rainviewer.com')}{latest.get('path')}/256/{{z}}/{{x}}/{{y}}/2/1_1.png",
+            }
+    except Exception as e:
+        return {"error": str(e)}
+    return {}
+
+
 def fetch_happening_now(query: str):
     items = []
     try:
@@ -700,6 +740,8 @@ def run():
     undersea = fetch_undersea_and_tides()
     storms = fetch_storms_and_tsunami()
     predictive_path = fetch_predictive_path()
+    space_weather = fetch_space_weather()
+    radar = fetch_radar_meta()
     quakes, quake_err = fetch_earthquakes(family_lat, family_lon, ship_lat, ship_lon)
     alerts = fetch_nws_alerts(33.8553, -118.3907)  # Always monitor SoCal coastal alerts
     concerns = build_concerns(quakes, alerts, predictive_path, storms)
@@ -742,7 +784,28 @@ def run():
             "SELECT collected_at, trip_day, temp_f, wave_ft, swell_period_s, wind_mph, pressure_hpa, quake_count FROM snapshots ORDER BY id ASC"
         ).fetchall()
     ]
-    cam_frames = sorted([f.name for f in CAM_DIR.glob("encore_*.jpg")])
+    cam_frames = sorted([f for f in CAM_DIR.glob("encore_*.jpg")])
+    # Publish rolling last 48 bow-cam frames for the in-app timelapse theater
+    cam_timelapse = []
+    for cf in cam_frames[-48:]:
+        dst = WEB_CAM_FRAMES / cf.name
+        if not dst.exists():
+            dst.write_bytes(cf.read_bytes())
+        tag = cf.stem.replace("encore_", "")
+        label = f"{tag[:4]}-{tag[4:6]}-{tag[6:8]} {tag[9:11]}:{tag[11:13]} UTC" if len(tag) >= 13 else tag
+        cam_timelapse.append({"file": f"./cam/frames/{cf.name}", "label": label})
+
+    # Daily seismic histogram
+    quake_by_day = {}
+    for q in quakes:
+        dkey = (q.get("time_iso") or "")[:10]
+        if not dkey:
+            continue
+        b = quake_by_day.setdefault(dkey, {"date": dkey, "count": 0, "max_mag": 0.0})
+        b["count"] += 1
+        if q["mag"] > b["max_mag"]:
+            b["max_mag"] = q["mag"]
+    seismic_daily = [quake_by_day[k] for k in sorted(quake_by_day.keys())]
     conn.close()
 
     # Sort quakes: highlight closest/largest
@@ -769,6 +832,7 @@ def run():
             "ais": ais,
             "bridge_cam": cam,
             "cam_frame_count": len(cam_frames),
+            "cam_timelapse": cam_timelapse,
             "weather": ship_wx.get("weather"),
             "marine": ship_wx.get("marine"),
         },
@@ -840,6 +904,8 @@ def run():
         "buoys": buoys,
         "undersea": undersea,
         "storms": storms,
+        "space_weather": space_weather,
+        "radar": radar,
         "predictive_path": predictive_path,
         "concerns": concerns,
         "alerts": alerts,
@@ -848,6 +914,7 @@ def run():
             "max_mag": quakes_by_mag[0]["mag"] if quakes_by_mag else 0,
             "strongest": quakes_by_mag[:15],
             "nearest": nearest_quakes[:15],
+            "daily": seismic_daily,
             "all": quakes,
             "error": quake_err,
         },

@@ -5,6 +5,7 @@ export default function TacticalMap({ data, layers, focusTarget }) {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
   const layerGroupRef = useRef(null);
+  const radarLayerRef = useRef(null);
 
   useEffect(() => {
     if (!mapElRef.current || mapRef.current) return;
@@ -31,6 +32,26 @@ export default function TacticalMap({ data, layers, focusTarget }) {
     };
   }, []);
 
+  // RainViewer Live Precipitation Radar Layer
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (radarLayerRef.current) {
+      map.removeLayer(radarLayerRef.current);
+      radarLayerRef.current = null;
+    }
+
+    const tileUrl = data?.radar?.tile_url;
+    if (layers.radar && tileUrl) {
+      radarLayerRef.current = L.tileLayer(tileUrl, {
+        opacity: 0.55,
+        zIndex: 400,
+        attribution: 'Radar &copy; RainViewer',
+      }).addTo(map);
+    }
+  }, [data?.radar?.tile_url, layers.radar]);
+
   useEffect(() => {
     const map = mapRef.current;
     const grp = layerGroupRef.current;
@@ -53,8 +74,31 @@ export default function TacticalMap({ data, layers, focusTarget }) {
     if (layers.route && aisTrail.length > 1) {
       L.polyline(
         aisTrail.map((p) => [p.lat, p.lon]),
-        { color: '#10b981', weight: 3, opacity: 0.9 }
+        { color: '#10b981', weight: 3.2, opacity: 0.95 }
       ).addTo(grp);
+    }
+
+    // 3. Predictive Swell Corridor Nodes (Day 3-10 color-coded by sea_rating)
+    if (layers.swell && data.predictive_path?.length) {
+      data.predictive_path.forEach((leg) => {
+        const col =
+          leg.sea_rating === 'ROUGH' ? '#ef4444' : leg.sea_rating === 'MODERATE' ? '#f59e0b' : '#10b981';
+        const node = L.circleMarker([leg.lat, leg.lon], {
+          radius: leg.sea_rating === 'ROUGH' ? 11 : 8,
+          color: col,
+          fillColor: col,
+          fillOpacity: 0.22,
+          weight: 2,
+          dashArray: '3 3',
+        });
+        node.bindPopup(
+          `<strong>Day ${leg.day} (${leg.date}) · ${leg.sea_rating}</strong><br/>` +
+            `${leg.title}<br/>` +
+            `Max Waves: ${leg.wave_max_ft != null ? leg.wave_max_ft.toFixed(1) + ' ft' : '—'}<br/>` +
+            `Peak Gusts: ${leg.gust_max_mph != null ? Math.round(leg.gust_max_mph) + ' mph' : '—'}`
+        );
+        node.addTo(grp);
+      });
     }
 
     // 3. Port markers
@@ -91,6 +135,22 @@ export default function TacticalMap({ data, layers, focusTarget }) {
             `Water: ${b.water_temp_f ?? '—'}°F`
         );
         buoyMarker.addTo(grp);
+      });
+
+      (data.undersea?.dart_undersea || []).forEach((d) => {
+        const dartMarker = L.circleMarker([d.lat, d.lon], {
+          radius: 6,
+          color: '#a78bfa',
+          fillColor: d.status === 'live' ? '#8b5cf6' : '#64748b',
+          fillOpacity: 0.8,
+          weight: 2,
+        });
+        dartMarker.bindPopup(
+          `<strong>${d.name}</strong><br/>Status: ${d.status}<br/>` +
+            `Seafloor Depth: ${d.depth_m}m` +
+            (d.water_col_m ? `<br/>Water Col: ${d.water_col_m}m` : '')
+        );
+        dartMarker.addTo(grp);
       });
     }
 
