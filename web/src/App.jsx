@@ -58,6 +58,7 @@ export default function App() {
   const [quakeSort, setQuakeSort] = useState('strongest'); // 'strongest' | 'nearest'
   const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true });
   const [focusTarget, setFocusTarget] = useState(null);
+  const [activeCamId, setActiveCamId] = useState('encore-bow');
   const [liveNote, setLiveNote] = useState('Collector snapshot loaded');
 
   useEffect(() => {
@@ -484,6 +485,122 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Live Ship & Port Cams Matrix */}
+      {data.cameras?.length > 0 && (() => {
+        const currentCam = data.cameras.find((c) => c.id === activeCamId) || data.cameras[0];
+        return (
+          <section className="card" style={{ marginBottom: 16 }}>
+            <div className="card-head">
+              <div className="card-title">
+                <Camera size={15} /> Live Ship &amp; Port Camera Wall (6 Feeds)
+              </div>
+              <div className="map-controls">
+                {data.cameras.map((cam) => (
+                  <button
+                    key={cam.id}
+                    className={`mini-btn ${currentCam.id === cam.id ? 'on' : ''}`}
+                    onClick={() => setActiveCamId(cam.id)}
+                  >
+                    {cam.name.split('·')[0].trim()}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="split-grid" style={{ marginBottom: 0 }}>
+              <div className="cam-frame" style={{ aspectRatio: '16 / 9' }}>
+                {currentCam.type === 'image' && (
+                  <img
+                    src={`${currentCam.src}?t=${data.generated_at}`}
+                    alt={currentCam.name}
+                  />
+                )}
+                {currentCam.type === 'youtube' && (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${currentCam.youtube_id}?autoplay=0&mute=1&rel=0`}
+                    title={currentCam.name}
+                    style={{ width: '100%', height: '100%', border: 0 }}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                )}
+                {currentCam.type === 'external' && (
+                  <div
+                    style={{
+                      height: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      padding: 20,
+                      textAlign: 'center',
+                      gap: 10,
+                    }}
+                  >
+                    <Camera size={28} color="#38bdf8" />
+                    <div style={{ fontWeight: 700, fontSize: 15 }}>{currentCam.name}</div>
+                    <div style={{ fontSize: 12, color: '#8da2bf', maxWidth: 420 }}>{currentCam.notes}</div>
+                    <div className="link-row" style={{ justifyContent: 'center' }}>
+                      <a className="btn active" href={currentCam.page_url} target="_blank" rel="noreferrer">
+                        Open Official Live Stream <ExternalLink size={12} />
+                      </a>
+                      {currentCam.alt_url && (
+                        <a className="btn" href={currentCam.alt_url} target="_blank" rel="noreferrer">
+                          Backup Feed <ExternalLink size={12} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="scroll-list" style={{ maxHeight: 330 }}>
+                {data.cameras.map((cam) => (
+                  <div
+                    key={cam.id}
+                    className="news-row"
+                    style={{
+                      cursor: 'pointer',
+                      borderColor: currentCam.id === cam.id ? '#38bdf8' : undefined,
+                      background: currentCam.id === cam.id ? 'rgba(56,189,248,0.12)' : undefined,
+                    }}
+                    onClick={() => setActiveCamId(cam.id)}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                      <strong style={{ fontSize: 13 }}>{cam.name}</strong>
+                      <span className="card-meta">{cam.day}</span>
+                    </div>
+                    <div className="news-meta">{cam.location} — {cam.notes}</div>
+                    <div className="link-row" style={{ marginTop: 6 }}>
+                      <a
+                        className="ext-pill"
+                        href={cam.page_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        Direct Link <ExternalLink size={10} />
+                      </a>
+                      {cam.alt_url && (
+                        <a
+                          className="ext-pill"
+                          href={cam.alt_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          EarthCam / Alt <ExternalLink size={10} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* NOAA Coastal Buoys Array */}
       <section className="card" style={{ marginBottom: 16 }}>
