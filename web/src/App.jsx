@@ -90,6 +90,12 @@ const STAGE_QUERY = {
   cover: '(max-width: 540px) and (max-aspect-ratio: 4/5)',
 };
 
+function shortStamp(published) {
+  const date = new Date(published);
+  if (Number.isNaN(date.getTime())) return published;
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(date);
+}
+
 function readStage() {
   for (const [stage, query] of Object.entries(STAGE_QUERY)) {
     if (window.matchMedia(query).matches) return stage;
@@ -743,14 +749,15 @@ export default function App() {
             <span className="card-meta">{activeDay.location}</span>
           </div>
 
-          <div className="scroll-list">
+          <div className="scroll-list news-list">
             {(data.happening_now || []).map((item, idx) => (
               <div className="news-row" key={idx}>
                 <a className="news-title" href={item.link || '#'} target="_blank" rel="noreferrer">
                   {item.title}
                 </a>
                 <div className="news-meta">
-                  {item.source || 'Local Wire'} {item.published ? `· ${item.published}` : ''}
+                  {item.source || 'Wire'}
+                  {item.published ? ` · ${shortStamp(item.published)}` : ''}
                 </div>
               </div>
             ))}

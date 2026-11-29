@@ -11,36 +11,33 @@ const NCL = {
 const BY_DATE = {
   '2026-11-28': {
     kicker: 'Tonight, a walk',
-    note: 'From the hotel at 125 PCH. All of these are on foot. The sun sets at 4:45 PM.',
+    note: 'On foot from 125 PCH. Sunset 4:45 PM.',
     items: [
       {
         tag: 'Walk',
         title: 'The beach, the Strand, and the pier',
-        detail:
-          'About 15 minutes west. Hermosa Beach Pier is at 1 Pier Ave. Hennessey’s Tavern, 8 Pier Ave, is on the Strand and open until 2 AM.',
+        detail: '15 min west. Pier at 1 Pier Ave. Hennessey’s, 8 Pier Ave, open until 2 AM.',
         href: 'https://www.hennesseystavern.com/hermosa-beach',
         link: 'Hennessey’s',
       },
       {
         tag: 'Tonight',
         title: 'The Lighthouse Cafe',
-        detail:
-          '30 Pier Ave, the same walk. Posted for tonight: Joe’s Band at 4 PM, Snapback at 8 PM. 21+.',
+        detail: '30 Pier Ave. Joe’s Band at 4 PM, Snapback at 8 PM. 21+.',
         href: 'https://www.thelighthousecafe.net/',
         link: 'Lineup',
       },
       {
         tag: 'Tonight',
         title: 'Comedy & Magic Club',
-        detail:
-          '1018 Hermosa Ave, about 15 minutes. 10 comics at 8 PM, doors 6:30, $27, 18+. Tickets only from the club.',
+        detail: '1018 Hermosa Ave, 15 min. 8 PM, doors 6:30, $27, 18+. Club tickets only.',
         href: 'https://thecomedyandmagicclub.com/',
         link: 'Tickets',
       },
       {
         tag: 'Walk',
         title: 'Baran’s 2239',
-        detail: '502 PCH, about 5 minutes up the highway. Opens at 5 PM if they want dinner without the pier.',
+        detail: '502 PCH, 5 min up the highway. Opens at 5 PM.',
       },
     ],
   },

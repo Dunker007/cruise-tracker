@@ -82,47 +82,50 @@ function marineLine(periods, day) {
   return periods.find((p) => p.name === weekday)?.text || periods.find((p) => p.name === 'Today')?.text || null;
 }
 
+function shortMarine(text) {
+  if (!text) return null;
+  return String(text).split(/Wave Detail:/i)[0].replace(/\s+/g, ' ').trim();
+}
+
 function shipCloseLine(ais) {
   if (ais?.lat == null || ais?.lon == null) return null;
   const nm = haversineNm(ais.lat, ais.lon, PORT.lat, PORT.lon);
   const sog = Number(ais.sog);
-  const miles = `${Math.round(nm)} nautical miles from the World Cruise Center`;
   const aisEta = ais.eta ? `AIS ETA ${ais.eta}` : 'no AIS ETA posted';
   if (sog > 1) {
     const hours = nm / sog;
     const h = Math.floor(hours);
     const m = Math.round((hours - h) * 60);
-    return `${miles}. At ${sog} kn that is about ${h}h ${String(m).padStart(2, '0')}m. ${aisEta}. Scheduled alongside 7:00 AM PST.`;
+    return `${Math.round(nm)} nm out, about ${h}h ${String(m).padStart(2, '0')}m at ${sog} kn. ${aisEta}. Alongside 7:00 AM.`;
   }
-  return `${miles}. She is not making way, so speed does not give an arrival time. ${aisEta}. Scheduled alongside 7:00 AM PST.`;
+  return `${Math.round(nm)} nm out. She is not making way. ${aisEta}. Alongside 7:00 AM.`;
 }
 
 function sightsFor(day, ctx) {
   const lines = [];
   if (!day) return lines;
   const sun = sunFacts(ctx.daily, day.date);
-  const marine = marineLine(ctx.senses?.marine, day);
+  const marine = shortMarine(marineLine(ctx.senses?.marine, day));
   if (day.phase === 'pre-cruise') {
+    const quake = [];
     if (ctx.pulse?.latest) {
-      lines.push(
-        `Quakes about ${ctx.pulse.latest.dist_hotel_mi} mi ${ctx.pulse.latest.bearing_from_hotel} of the hotel. Latest M${ctx.pulse.latest.mag.toFixed(1)}.`
+      quake.push(
+        `Latest M${ctx.pulse.latest.mag.toFixed(1)}, ${ctx.pulse.latest.dist_hotel_mi} mi ${ctx.pulse.latest.bearing_from_hotel}`
       );
     }
     if (ctx.mainshock) {
-      lines.push(
-        `Largest so far M${ctx.mainshock.mag.toFixed(1)}, ${ctx.mainshock.dist_hotel_mi} mi from the hotel. ${ctx.pulse?.felt || 0} felt reports. Tsunami clear.`
-      );
+      quake.push(`Largest M${ctx.mainshock.mag.toFixed(1)} at ${ctx.mainshock.dist_hotel_mi} mi. Tsunami clear`);
     }
+    if (quake.length) lines.push(`${quake.join('. ')}.`);
     if (marine) lines.push(marine);
     for (const alert of ctx.alerts || []) {
       if (/surf|beach|wind|flood/i.test(`${alert.event} ${alert.headline}`)) {
-        lines.push(alert.headline || alert.event);
+        lines.push(alert.event || alert.headline);
       }
     }
-    if (sun) lines.push(`Sunrise ${sun.rise}. The sun sets over the water at ${sun.set}.`);
+    if (sun) lines.push(`Sunrise ${sun.rise}. Sunset ${sun.set} over the water.`);
   } else if (day.phase === 'embarkation') {
-    lines.push(`Norwegian Encore at the World Cruise Center. ${day.port_time}.`);
-    lines.push('Sail-away looks across the main channel toward the Vincent Thomas Bridge.');
+    lines.push('Sail-away looks across the channel toward the Vincent Thomas Bridge.');
     if (sun) {
       lines.push(
         sun.beforeSail
@@ -154,34 +157,34 @@ function sightsFor(day, ctx) {
 
 function conditionsFor(day, forecast, live, senses) {
   const lines = [];
+  const now = [];
   if (live?.weather) {
     const wx = live.weather;
     const sky = SKY[wx.weather_code] || 'coastal sky';
-    lines.push(
-      `Right now ${wx.temperature_2m?.toFixed(0) ?? '—'}°F, feels ${wx.apparent_temperature?.toFixed(0) ?? '—'}°F, ${sky}. Wind ${wx.wind_speed_10m?.toFixed(0) ?? '—'} mph from the ${compass(wx.wind_direction_10m) || '—'}, gusts ${wx.wind_gusts_10m?.toFixed(0) ?? '—'}.`
+    now.push(
+      `${wx.temperature_2m?.toFixed(0) ?? '—'}°F, feels ${wx.apparent_temperature?.toFixed(0) ?? '—'}°, ${sky}. Wind ${wx.wind_speed_10m?.toFixed(0) ?? '—'} mph ${compass(wx.wind_direction_10m) || ''}`.trim()
     );
   }
   if (live?.marine) {
     const sea = live.marine;
-    lines.push(
-      `Waves about ${sea.wave_height?.toFixed(0) ?? '—'} ft. Water ${sea.sea_surface_temp_f ?? '—'}°F.`
-    );
+    now.push(`Waves ${sea.wave_height?.toFixed(0) ?? '—'} ft, water ${sea.sea_surface_temp_f ?? '—'}°F`);
   }
   if (day?.phase === 'pre-cruise' && senses?.air) {
-    lines.push(`Air quality is ${String(senses.air.category || '').toLowerCase()}${senses.air.us_aqi != null ? ` (${senses.air.us_aqi})` : ''}.`);
+    now.push(`Air ${String(senses.air.category || '').toLowerCase()}${senses.air.us_aqi != null ? ` ${senses.air.us_aqi}` : ''}`);
   }
+  if (now.length) lines.push(now.join('. ') + '.');
   const beach = senses?.tide?.beach;
   if (day?.phase === 'pre-cruise' && beach?.next_high) {
-    const high = `Next high tide ${beach.next_high.ft} ft at ${clockFromLocal(beach.next_high.time)}`;
-    const low = beach.next_low ? `, next low ${beach.next_low.ft} ft at ${clockFromLocal(beach.next_low.time)}` : '';
-    lines.push(`${high}${low}. Santa Monica Pier.`);
+    const high = `High tide ${beach.next_high.ft} ft at ${clockFromLocal(beach.next_high.time)}`;
+    const low = beach.next_low ? `, low ${beach.next_low.ft} ft at ${clockFromLocal(beach.next_low.time)}` : '';
+    lines.push(`${high}${low}.`);
   }
   const harbor = senses?.tide?.harbor;
   if (day?.phase === 'embarkation' && harbor) {
     const parts = [];
-    if (harbor.at_0700) parts.push(`7:00 AM water level ${harbor.at_0700.ft} ft`);
+    if (harbor.at_0700) parts.push(`7:00 AM ${harbor.at_0700.ft} ft`);
     if (harbor.at_1600) parts.push(`4:00 PM ${harbor.at_1600.ft} ft`);
-    if (parts.length) lines.push(`${parts.join(', ')}. Los Angeles Outer Harbor.`);
+    if (parts.length) lines.push(`Harbor water ${parts.join(', ')}.`);
   }
   if (forecast) {
     const high = forecast.temp_max_f != null ? Math.round(forecast.temp_max_f) : '—';
@@ -190,9 +193,7 @@ function conditionsFor(day, forecast, live, senses) {
     const gust = forecast.gust_max_mph != null ? Math.round(forecast.gust_max_mph) : '—';
     const waves = forecast.wave_max_ft != null ? forecast.wave_max_ft.toFixed(1) : '—';
     const rain = forecast.precip_prob != null ? forecast.precip_prob : '—';
-    lines.push(
-      `Expected ${low}–${high}°F, wind to ${wind} mph, gusts ${gust}, waves to ${waves} ft. Rain ${rain}%. ${seaLine(forecast.sea_rating)}`
-    );
+    lines.push(`${low}–${high}°F expected, wind ${wind} mph, waves ${waves} ft, rain ${rain}%. ${seaLine(forecast.sea_rating)}`);
   }
   return lines;
 }
@@ -208,14 +209,18 @@ function Nearby({ day }) {
         <ul className="nearby-list">
           {pack.items.map((item) => (
             <li key={item.title}>
-              <div className="k">{item.tag}</div>
-              <div className="nearby-title">{item.title}</div>
-              <p>{item.detail}</p>
-              {item.href && (
-                <a href={item.href} target="_blank" rel="noreferrer">
-                  {item.link || 'Details'}
-                </a>
-              )}
+              <span className="k">{item.tag}</span>
+              <p>
+                <span className="nearby-title">{item.title}.</span> {item.detail}
+                {item.href && (
+                  <>
+                    {' '}
+                    <a href={item.href} target="_blank" rel="noreferrer">
+                      {item.link || 'Details'}
+                    </a>
+                  </>
+                )}
+              </p>
             </li>
           ))}
         </ul>
@@ -228,11 +233,18 @@ function BubbleDay({ kicker, day, forecast, live, sights, conditions, onShow }) 
   if (!day) return null;
   return (
     <article className={`bubble-day${kicker === 'Tomorrow' ? ' next' : ''}`}>
-      <div className="card-title">
-        <MapPin size={14} /> {kicker} · {niceDay(day.date)}
+      <div className="bubble-top">
+        <div className="card-title">
+          <MapPin size={12} /> {kicker} · {niceDay(day.date)}
+        </div>
+        <button type="button" className="text-link" onClick={onShow}>
+          Map
+        </button>
       </div>
-      <h2>{day.location}</h2>
-      <p className="bubble-when">{day.port_time}</p>
+      <p className="bubble-place">
+        {day.location}
+        <span>{day.port_time}</span>
+      </p>
       <div className="bubble-block">
         <div className="k">Sights</div>
         <ul>
@@ -249,9 +261,6 @@ function BubbleDay({ kicker, day, forecast, live, sights, conditions, onShow }) 
           ))}
         </ul>
       </div>
-      <button type="button" className="btn" onClick={onShow}>
-        Show on the map
-      </button>
     </article>
   );
 }
@@ -276,7 +285,6 @@ export default function BubbleBoard({ data, pulse, onShow }) {
     <section className="bubble-board" aria-label="Heather and Dan bubble">
       <div className="bubble-lead">
         <div className="card-title">Heather &amp; Dan</div>
-        <p>Places they can reach are on the left. The day stays on the right.</p>
       </div>
       <div className="bubble-split">
         <Nearby day={today} />
