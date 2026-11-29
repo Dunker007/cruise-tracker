@@ -854,7 +854,7 @@ def fetch_radar_meta():
 def fetch_happening_now(query: str):
     items = []
     try:
-        q = urllib.parse.quote(query)
+        q = urllib.parse.quote(f"({query}) when:7d")
         xml_txt = http_get(f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en", timeout=12)
         root = ET.fromstring(xml_txt)
         for item in root.findall("./channel/item")[:10]:
@@ -990,10 +990,14 @@ def run():
         label = f"{tag[:4]}-{tag[4:6]}-{tag[6:8]} {tag[9:11]}:{tag[11:13]} UTC" if len(tag) >= 13 else tag
         cam_timelapse.append({"file": f"./cam/frames/{cf.name}", "label": label})
 
-    # Daily seismic histogram
+    # Daily seismic histogram (bucketed by PST UTC-8 voyage date, matching get_active_day)
     quake_by_day = {}
     for q in quakes:
-        dkey = (q.get("time_iso") or "")[:10]
+        tms = q.get("time_ms")
+        if tms:
+            dkey = datetime.datetime.fromtimestamp((tms - 8 * 3600 * 1000) / 1000, tz=datetime.timezone.utc).strftime("%Y-%m-%d")
+        else:
+            dkey = (q.get("time_iso") or "")[:10]
         if not dkey:
             continue
         b = quake_by_day.setdefault(dkey, {"date": dkey, "count": 0, "max_mag": 0.0})

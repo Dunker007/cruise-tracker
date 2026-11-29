@@ -152,8 +152,22 @@ export function portIdForDay(day) {
   return 'la';
 }
 
+export function resolveActiveDay(trip, now = new Date()) {
+  const days = trip?.itinerary || [];
+  const base = trip?.active_day || days[0] || null;
+  if (!days.length) return base;
+  // Exact same UTC-8 date math as collector/collect.py get_active_day (timezone-independent).
+  const pstDate = new Date(now.getTime() - 8 * 3600000).toISOString().slice(0, 10);
+  if (base?.date && pstDate > base.date) {
+    const hit = days.find((d) => d.date === pstDate);
+    if (hit) return hit;
+    if (pstDate > days[days.length - 1].date) return days[days.length - 1];
+  }
+  return base;
+}
+
 export function youAreHereState(data, now = new Date()) {
-  const active = data?.trip?.active_day;
+  const active = resolveActiveDay(data?.trip, now);
   const days = data?.trip?.itinerary || [];
   const ais = data?.ship?.ais || {};
   const hasAis = ais.lat != null && ais.lon != null;

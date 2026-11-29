@@ -15,11 +15,19 @@ export default function SwarmBoard({ pulse, now, liveNote, compact, onSelect, se
   if (compact) {
     return (
       <section className="swarm-board compact" aria-label="Offshore quakes">
-        <span className="swarm-status">{pulse.active ? 'Quakes offshore' : 'Quiet offshore'}</span>
+        <span className={`swarm-status${pulse.active ? ' on' : ''}`}>
+          {pulse.active ? 'Quakes offshore' : 'Quiet offshore'}
+        </span>
         {latest ? (
-          <span className="swarm-compact-copy">
-            <strong>M{latest.mag.toFixed(2)}</strong> {latest.place} · {ageLabel(latest.time_ms, nowMs)} · {pulse.h1.length} in the last hour · {pulse.h6.length} in 6 hours
-          </span>
+          <button
+            type="button"
+            className="swarm-compact-btn"
+            onClick={() => onSelect?.(latest)}
+            title="Show latest quake on the map"
+          >
+            <strong>M{latest.mag.toFixed(2)}</strong> {latest.place} · {ageLabel(latest.time_ms, nowMs)} ·{' '}
+            {pulse.h1.length} in the last hour · {pulse.h6.length} in 6 hours
+          </button>
         ) : (
           <span className="swarm-compact-copy">Waiting on the first hotel-area event.</span>
         )}

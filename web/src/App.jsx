@@ -24,7 +24,7 @@ import TelemetryCharts from './components/TelemetryCharts.jsx';
 import SwarmBoard from './components/SwarmBoard.jsx';
 import BubbleBoard from './components/BubbleBoard.jsx';
 import { DayPics, PicLightbox, useTripPics } from './components/TripPics.jsx';
-import { hourLine, itineraryClock, portIdForDay, youAreHereState } from './hourBand.js';
+import { hourLine, itineraryClock, portIdForDay, resolveActiveDay, youAreHereState } from './hourBand.js';
 import { applyUsgsFeatures, swarmPulse, ageLabel, quakeZone, USGS_CORRIDOR_URL, USGS_LOCAL_URL } from './quake.js';
 
 const WMO_MAP = {
@@ -57,6 +57,23 @@ function fmtClock(date, timeZone) {
     second: '2-digit',
     hour12: false,
   }).format(date);
+}
+
+function fmtFrameStamp(raw, timeZone = 'America/Los_Angeles', tag = 'PST') {
+  if (!raw) return 'Live';
+  const normalized = String(raw).endsWith(' UTC')
+    ? `${String(raw).slice(0, -4).replace(' ', 'T')}:00Z`
+    : String(raw);
+  const d = new Date(normalized);
+  if (Number.isNaN(d.getTime())) return String(raw);
+  const txt = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(d);
+  return `${txt} ${tag}`;
 }
 
 function fmtCountdown(now) {
@@ -132,7 +149,7 @@ export default function App() {
   const [activeCamId, setActiveCamId] = useState('encore-bow');
   const [selectedPortId, setSelectedPortId] = useState('hermosa');
   const [tlPlaying, setTlPlaying] = useState(false);
-  const [tlIndex, setTlIndex] = useState(0);
+  const [tlScrubIndex, setTlScrubIndex] = useState(null);
   const [liveNote, setLiveNote] = useState('Collector snapshot loaded');
   const [stage, setStage] = useState('');
   const [hold, setHold] = useState(() => {
@@ -202,9 +219,9 @@ export default function App() {
 
   useEffect(() => {
     const frames = data?.ship?.cam_timelapse || [];
-    if (!tlPlaying || frames.length <= 1) return;
+    if (!tlPlaying || frames.length <= 1) return undefined;
     const id = setInterval(() => {
-      setTlIndex((idx) => (idx + 1) % frames.length);
+      setTlScrubIndex((idx) => ((idx ?? 0) + 1) % frames.length);
     }, 900);
     return () => clearInterval(id);
   }, [tlPlaying, data?.ship?.cam_timelapse]);
@@ -265,11 +282,11 @@ export default function App() {
     };
   }, []);
 
+  const resolvedDateKey = data ? resolveActiveDay(data.trip, now)?.date : null;
   const lastActiveDateRef = useRef(null);
   useEffect(() => {
-    const activeDate = data?.trip?.active_day?.date;
-    if (!data || !activeDate || lastActiveDateRef.current === activeDate) return;
-    lastActiveDateRef.current = activeDate;
+    if (!data || !resolvedDateKey || lastActiveDateRef.current === resolvedDateKey) return;
+    lastActiveDateRef.current = resolvedDateKey;
     const initHere = youAreHereState(data, new Date());
     setSelectedPortId(initHere.defaultPortId);
     if ((data.cameras || []).some((c) => c.id === initHere.defaultCamId)) {
@@ -278,9 +295,9 @@ export default function App() {
     if (initHere.initialFocus) {
       setFocusTarget({ ...initHere.initialFocus, t: Date.now() });
     }
-  }, [data]);
+  }, [data, resolvedDateKey]);
 
-  // Client-side live refresh of CORS-enabled public APIs (Open-Meteo, USGS, NWS)
+  // Client-side live refresh of CORS-enabled public APIs (Open-Meteo, USGS, NWS, OpenWaters AIS)
   const refreshLiveFeeds = async () => {
     if (!data) return;
     setRefreshing(true);
@@ -294,7 +311,7 @@ export default function App() {
           ? `https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`
           : null;
 
-      const [wxRes, marRes, qRes, alRes] = await Promise.allSettled([
+      const [wxRes, marRes, qRes, alRes, aisRes] = await Promise.allSettled([
         fetch(
           `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America/Los_Angeles`
         ).then((r) => r.json()),
@@ -303,9 +320,30 @@ export default function App() {
         ).then((r) => r.json()),
         fetch(USGS_CORRIDOR_URL).then((r) => r.json()),
         nwsPointUrl ? fetch(nwsPointUrl).then((r) => r.json()) : Promise.resolve(null),
+        base.ship?.mmsi
+          ? fetch(`https://ais.openwaters.io/v1/vessels/${base.ship.mmsi}`).then((r) => r.json())
+          : Promise.resolve(null),
       ]);
 
       const next = structuredClone(base);
+      if (aisRes.status === 'fulfilled' && aisRes.value?.geometry?.coordinates) {
+        const [alon, alat] = aisRes.value.geometry.coordinates;
+        const props = aisRes.value.properties || {};
+        if (alat != null && alon != null) {
+          next.ship.ais = {
+            ...next.ship.ais,
+            lat: Number(Number(alat).toFixed(5)),
+            lon: Number(Number(alon).toFixed(5)),
+            sog: props.sog ?? next.ship.ais?.sog,
+            cog: props.cog ?? next.ship.ais?.cog,
+            heading: props.heading ?? next.ship.ais?.heading,
+            destination: props.destination ?? next.ship.ais?.destination,
+            eta: props.eta ?? next.ship.ais?.eta,
+            seen: props.seen ?? next.ship.ais?.seen,
+            status: 'live',
+          };
+        }
+      }
       if (wxRes.status === 'fulfilled' && wxRes.value?.current) {
         next.family_conditions.weather = wxRes.value.current;
       }
@@ -361,7 +399,7 @@ export default function App() {
     );
   }
 
-  const activeDay = data.trip.active_day;
+  const activeDay = resolveActiveDay(data.trip, now);
   const ais = data.ship.ais || {};
   const here = youAreHereState(data, now);
   const wxObj = wxTarget === 'family' ? data.family_conditions?.weather : data.ship?.weather;
@@ -762,11 +800,15 @@ export default function App() {
             <span className="card-meta">IMO {data.ship.imo} · MMSI {data.ship.mmsi}</span>
           </div>
 
-          <div className="cam-frame">
+          <div className="cam-frame hero-bow-cam">
             {(() => {
               const frames = data.ship.cam_timelapse || [];
-              const safeIdx = Math.min(tlIndex, Math.max(0, frames.length - 1));
-              const activeFrame = frames.length > 0 ? frames[safeIdx] : null;
+              const isLiveCam = !tlPlaying && tlScrubIndex == null;
+              const safeIdx =
+                tlScrubIndex == null
+                  ? Math.max(0, frames.length - 1)
+                  : Math.min(tlScrubIndex, Math.max(0, frames.length - 1));
+              const activeFrame = !isLiveCam && frames.length > 0 ? frames[safeIdx] : null;
               return (
                 <>
                   <img
@@ -774,35 +816,66 @@ export default function App() {
                     alt="Norwegian Encore Forward Bridge Webcam"
                   />
                   <div className="cam-overlay">
-                    <span className="live-tag">
-                      <Radio size={12} /> {tlPlaying ? 'TIMELAPSE' : 'BOW CAM'}
+                    <span className={`live-tag${isLiveCam ? '' : ' archive'}`}>
+                      <Radio size={12} /> {tlPlaying ? 'TIMELAPSE' : isLiveCam ? '● LIVE BOW CAM' : 'ARCHIVE FRAME'}
                     </span>
-                    <span>{activeFrame ? activeFrame.label : `${data.ship.cam_frame_count} frames`}</span>
+                    <span>
+                      {activeFrame
+                        ? `${fmtFrameStamp(activeFrame.label, shipClock.tz, shipClock.tag)} · ${safeIdx + 1}/${frames.length}`
+                        : `${fmtFrameStamp(data.generated_at, shipClock.tz, shipClock.tag)} · ${data.ship.cam_frame_count} frames`}
+                    </span>
                   </div>
                 </>
               );
             })()}
           </div>
 
-          {(data.ship.cam_timelapse?.length || 0) > 1 && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <button className="mini-btn on" onClick={() => setTlPlaying((p) => !p)}>
-                {tlPlaying ? <Pause size={11} /> : <Play size={11} />}{' '}
-                {tlPlaying ? 'Pause' : `Play Timelapse (${data.ship.cam_timelapse.length}f)`}
-              </button>
-              <input
-                type="range"
-                min={0}
-                max={data.ship.cam_timelapse.length - 1}
-                value={Math.min(tlIndex, data.ship.cam_timelapse.length - 1)}
-                onChange={(e) => {
-                  setTlPlaying(false);
-                  setTlIndex(Number(e.target.value));
-                }}
-                style={{ flex: 1, accentColor: '#38bdf8' }}
-              />
-            </div>
-          )}
+          {(data.ship.cam_timelapse?.length || 0) > 1 && (() => {
+            const frames = data.ship.cam_timelapse;
+            const isLiveCam = !tlPlaying && tlScrubIndex == null;
+            const sliderVal =
+              tlScrubIndex == null ? frames.length - 1 : Math.min(tlScrubIndex, frames.length - 1);
+            return (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  className={`mini-btn ${tlPlaying ? 'on' : ''}`}
+                  onClick={() => {
+                    if (tlPlaying) {
+                      setTlPlaying(false);
+                    } else {
+                      setTlScrubIndex((cur) => (cur == null || cur >= frames.length - 1 ? 0 : cur));
+                      setTlPlaying(true);
+                    }
+                  }}
+                >
+                  {tlPlaying ? <Pause size={11} /> : <Play size={11} />}{' '}
+                  {tlPlaying ? 'Pause' : `Play Timelapse (${frames.length}f)`}
+                </button>
+                <button
+                  className={`mini-btn ${isLiveCam ? 'on' : ''}`}
+                  onClick={() => {
+                    setTlPlaying(false);
+                    setTlScrubIndex(null);
+                  }}
+                  title="Return to latest live bridge frame"
+                >
+                  ● LIVE
+                </button>
+                <input
+                  type="range"
+                  min={0}
+                  max={frames.length - 1}
+                  value={sliderVal}
+                  onChange={(e) => {
+                    const idx = Number(e.target.value);
+                    setTlPlaying(false);
+                    setTlScrubIndex(idx >= frames.length - 1 ? null : idx);
+                  }}
+                  style={{ flex: 1, minWidth: 90, accentColor: '#38bdf8' }}
+                />
+              </div>
+            );
+          })()}
 
           <div className="vitals-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
             <div className="vital-cell">
@@ -918,17 +991,32 @@ export default function App() {
           </div>
 
           <div className="scroll-list news-list">
-            {(data.happening_now || []).map((item, idx) => (
-              <div className="news-row" key={idx}>
-                <a className="news-title" href={item.link || '#'} target="_blank" rel="noreferrer">
-                  {item.title}
-                </a>
-                <div className="news-meta">
-                  {item.source || 'Wire'}
-                  {item.published ? ` · ${shortStamp(item.published)}` : ''}
+            {(() => {
+              const rawItems = data.happening_now || [];
+              const withTs = rawItems.map((item) => {
+                const ts = item.published ? Date.parse(item.published) : NaN;
+                const cleanTitle =
+                  item.source && item.title?.endsWith(` - ${item.source}`)
+                    ? item.title.slice(0, -(` - ${item.source}`.length))
+                    : item.title;
+                return { ...item, cleanTitle, ts: Number.isFinite(ts) ? ts : 0 };
+              });
+              const sorted = [...withTs].sort((a, b) => b.ts - a.ts);
+              const cutoff = now.getTime() - 14 * 86400 * 1000;
+              const fresh = sorted.filter((i) => !i.ts || i.ts >= cutoff);
+              const list = fresh.length >= 3 ? fresh : sorted;
+              return list.map((item, idx) => (
+                <div className="news-row" key={idx}>
+                  <a className="news-title" href={item.link || '#'} target="_blank" rel="noreferrer" title={item.cleanTitle}>
+                    {item.cleanTitle}
+                  </a>
+                  <div className="news-meta">
+                    {item.source || 'Wire'}
+                    {item.published ? ` · ${shortStamp(item.published)}` : ''}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ));
+            })()}
           </div>
 
           <div style={{ borderTop: '1px solid var(--border)', paddingTop: 10 }}>
@@ -1022,37 +1110,55 @@ export default function App() {
                 </tr>
               </thead>
               <tbody>
-                {data.predictive_path.map((leg) => (
-                  <tr key={leg.day}>
-                    <td><strong>Day {leg.day}</strong> ({leg.date.slice(5)})</td>
-                    <td>{leg.title}</td>
-                    <td>
-                      {leg.temp_max_f != null ? `${Math.round(leg.temp_max_f)}° / ${Math.round(leg.temp_min_f)}°F` : '—'}
-                    </td>
-                    <td>
-                      {leg.wave_max_ft != null ? `${leg.wave_max_ft.toFixed(0)} ft` : '—'}
-                    </td>
-                    <td>
-                      {leg.wind_max_mph != null ? `${Math.round(leg.wind_max_mph)} / ${Math.round(leg.gust_max_mph)} mph` : '—'}
-                    </td>
-                    <td>{leg.precip_prob != null ? `${leg.precip_prob}%` : '—'}</td>
-                    <td>
-                      <span
-                        className="ext-pill"
-                        style={{
-                          color:
-                            leg.sea_rating === 'ROUGH'
-                              ? '#fca5a5'
-                              : leg.sea_rating === 'MODERATE'
-                              ? '#fcd34d'
-                              : '#6ee7b7',
-                        }}
-                      >
-                        {leg.sea_rating === 'ROUGH' ? 'Rough water' : leg.sea_rating === 'MODERATE' ? 'A little motion' : 'Easy water'}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
+                {data.predictive_path.map((leg) => {
+                  const isTodayLeg = leg.date === activeDay.date;
+                  const isPastLeg = leg.date < activeDay.date;
+                  const itinDay = (data.trip.itinerary || []).find((d) => d.day === leg.day);
+                  return (
+                    <tr
+                      key={leg.day}
+                      className={`leg-row${isTodayLeg ? ' active-leg' : isPastLeg ? ' past-leg' : ''}`}
+                      onClick={() => {
+                        setLayers((l) => ({ ...l, swell: true }));
+                        if (itinDay) showBubble(itinDay);
+                        else setFocusTarget({ type: 'place', lat: leg.lat, lon: leg.lon, t: Date.now() });
+                        document.querySelector('.hero-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                      title={`Focus Day ${leg.day} on the map`}
+                    >
+                      <td>
+                        <strong>Day {leg.day}</strong> ({leg.date.slice(5)})
+                        {isTodayLeg ? <span className="leg-live-dot"> ● LIVE</span> : null}
+                      </td>
+                      <td>{leg.title}</td>
+                      <td>
+                        {leg.temp_max_f != null ? `${Math.round(leg.temp_max_f)}° / ${Math.round(leg.temp_min_f)}°F` : '—'}
+                      </td>
+                      <td>
+                        {leg.wave_max_ft != null ? `${leg.wave_max_ft.toFixed(0)} ft` : '—'}
+                      </td>
+                      <td>
+                        {leg.wind_max_mph != null ? `${Math.round(leg.wind_max_mph)} / ${Math.round(leg.gust_max_mph)} mph` : '—'}
+                      </td>
+                      <td>{leg.precip_prob != null ? `${leg.precip_prob}%` : '—'}</td>
+                      <td>
+                        <span
+                          className="ext-pill"
+                          style={{
+                            color:
+                              leg.sea_rating === 'ROUGH'
+                                ? '#fca5a5'
+                                : leg.sea_rating === 'MODERATE'
+                                ? '#fcd34d'
+                                : '#6ee7b7',
+                          }}
+                        >
+                          {leg.sea_rating === 'ROUGH' ? 'Rough water' : leg.sea_rating === 'MODERATE' ? 'A little motion' : 'Easy water'}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -1200,7 +1306,7 @@ export default function App() {
       {data.cameras?.length > 0 && (() => {
         const currentCam = data.cameras.find((c) => c.id === activeCamId) || data.cameras[0];
         return (
-          <section className="card" style={{ marginBottom: 16 }}>
+          <section className="card cam-wall-section" style={{ marginBottom: 16 }}>
             <div className="card-head">
               <div className="card-title">
                 <Camera size={15} /> Live Ship, Hotel Area &amp; Port Camera Wall ({data.cameras.length} Feeds)

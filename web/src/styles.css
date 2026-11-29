@@ -503,6 +503,9 @@ a:hover {
   object-fit: cover;
   display: block;
 }
+.hero-bow-cam img {
+  object-position: center top;
+}
 .cam-overlay {
   position: absolute;
   bottom: 8px;
@@ -524,6 +527,9 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+.live-tag.archive {
+  color: var(--amber);
 }
 
 .vitals-grid {
@@ -816,6 +822,20 @@ a:hover {
   font-size: 13px;
   color: var(--text);
 }
+.swarm-compact-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.swarm-compact-btn:hover {
+  color: #fca5a5;
+  text-decoration: underline;
+}
 .swarm-lead {
   display: flex;
   flex-direction: column;
@@ -979,6 +999,28 @@ a:hover {
 .buoy-table td {
   padding: 8px;
   border-bottom: 1px solid rgba(56, 189, 248, 0.08);
+}
+.leg-row {
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+.leg-row:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+.leg-row.active-leg {
+  background: rgba(56, 189, 248, 0.14);
+}
+.leg-row.active-leg td:first-child {
+  box-shadow: inset 3px 0 0 var(--cyan);
+}
+.leg-row.past-leg {
+  opacity: 0.68;
+}
+.leg-live-dot {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 4px;
 }
 
 /* Compact nominal hazard strip & collapsible sensor drawer */
@@ -1682,7 +1724,67 @@ a:hover {
 }
 
 @media print {
-  body { background: #050a14 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .btn, .map-controls, .pic-x, .pic-input { display: none !important; }
-  .app-shell { max-width: 100%; padding: 8px; }
+  @page {
+    margin: 10mm;
+  }
+  body {
+    background: #050a14 !important;
+    color: #e2e8f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .app-shell {
+    max-width: 100% !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .header-actions,
+  .map-controls,
+  .legend-rail,
+  .cam-wall-section,
+  .story-news,
+  .sensor-drawer:not([open]),
+  .pic-lightbox-backdrop,
+  .pic-x,
+  .pic-input,
+  .text-link,
+  .link-row,
+  input[type='range'],
+  .mini-btn,
+  .btn {
+    display: none !important;
+  }
+  .hero-grid {
+    display: grid !important;
+    grid-template-columns: 52% 48% !important;
+    height: auto !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+    break-inside: avoid;
+  }
+  .hero-grid .map-wrap {
+    height: 290px !important;
+  }
+  .hero-grid .cam-frame {
+    aspect-ratio: 16 / 10 !important;
+    height: auto !important;
+  }
+  .story-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-areas:
+      "lead lead"
+      "today tonight"
+      "tomorrow tomorrow" !important;
+    gap: 10px !important;
+  }
+  .timeline-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  .card,
+  .bubble-day,
+  .day-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
 }

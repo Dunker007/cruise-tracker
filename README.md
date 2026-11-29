@@ -46,7 +46,7 @@ Do not put `// HEATHER & DAN` back on the kicker. Do not put military wording ba
 
 ## How a day is chosen
 
-The collector picks the day, in `collector/collect.py` `get_active_day`. It subtracts 8 hours from UTC and matches that date to the itinerary. The page displays `data.trip.active_day`. It does not recompute the day. November and December 2026 are Pacific Standard Time, so UTC-8 matches Los Angeles. Do not “fix” this with the browser timezone or with `America/Chicago`.
+The collector picks the day, in `collector/collect.py` `get_active_day`. It subtracts 8 hours from UTC and matches that date to the itinerary. The page displays `data.trip.active_day`, with `resolveActiveDay` in `web/src/hourBand.js` applying that exact same `UTC - 8h` date check only if a snapshot lags past midnight Pacific. November and December 2026 are Pacific Standard Time, so UTC-8 matches Los Angeles. Do not “fix” this with the browser timezone or with `America/Chicago`.
 
 Clocks shown on the page: Los Angeles, Hermosa, and San Pedro are `America/Los_Angeles`. Cabo and Mazatlán are `America/Phoenix`. Puerto Vallarta is `America/Mexico_City`. Sea days keep the previous port’s zone. Home is `America/Chicago`.
 

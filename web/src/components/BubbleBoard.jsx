@@ -1,6 +1,6 @@
 import { MapPin } from 'lucide-react';
 import { nearbyFor } from '../nearby';
-import { embarkState, itineraryClock, wallParts } from '../hourBand.js';
+import { embarkState, itineraryClock, resolveActiveDay, wallParts } from '../hourBand.js';
 
 const SKY = {
   0: 'clear',
@@ -265,7 +265,7 @@ function BubbleDay({ kicker, day, forecast, live, sights, conditions, onShow }) 
 
 export default function BubbleBoard({ data, pulse, now = new Date(), onShow, children }) {
   const days = data.trip?.itinerary || [];
-  const active = data.trip?.active_day;
+  const active = resolveActiveDay(data.trip, now);
   const idx = days.findIndex((d) => d.date === active?.date);
   const today = (idx >= 0 ? days[idx] : active) || null;
   const tomorrow = idx >= 0 ? days[idx + 1] : null;

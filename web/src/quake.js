@@ -145,7 +145,9 @@ export function rebuildEarthquakeBlock(all, refs) {
   const mainshock = byMag[0] || null;
   const daily = {};
   for (const q of enriched) {
-    const key = (q.time_iso || '').slice(0, 10);
+    const key = q.time_ms
+      ? new Date(q.time_ms - 8 * 3600000).toISOString().slice(0, 10)
+      : (q.time_iso || '').slice(0, 10);
     if (!key) continue;
     const bucket = daily[key] || { date: key, count: 0, max_mag: 0 };
     bucket.count += 1;
