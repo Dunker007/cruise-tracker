@@ -1,6 +1,6 @@
 # CURSOR HANDOFF — Norwegian Encore 10-Day Voyage Telemetry (`cruise.dlxstudios.ai`)
 
-> **Stale on deploy.** Read `README.md` first. The live site is https://cruise.dlxstudios.ai on Netlify project `cruise-tracker-565`, publishing `docs/` with no build. Do not point `cruise` at `dunker007.github.io`, do not add `docs/CNAME` for that, and do not `git add -A`. The repo path is `C:\Repos\Cruise Tracker\cruise-tracker`.
+> **Archived early-day note (superseded).** Read `AGENTS.md`, `README.md`, and `ROADMAP.md` first. The live site is https://cruise.dlxstudios.ai on Netlify project `cruise-tracker-565`, publishing `docs/` with no build. Do not point `cruise` at `dunker007.github.io`, do not add `docs/CNAME` for that, and do not `git add -A`. The repo path on `LuxRig` is `C:\Repos\Cruise Tracker\cruise-tracker`.
 
 **Created by:** DLX Studios (Chris "Dunker" + Lux)  
 **Repo:** `C:\Repos\Cruise Tracker\cruise-tracker` (`https://github.com/Dunker007/cruise-tracker`)  

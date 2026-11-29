@@ -1,6 +1,6 @@
 # Cruise tracker — read this first
 
-This is the entry note for any agent opening `Dunker007/cruise-tracker`. The page follows Heather and Dan on the Norwegian Encore, 27 Nov–6 Dec 2026. The live site is already public.
+This is the entry note for any agent opening `Dunker007/cruise-tracker` (alongside the quick-start checklist in `AGENTS.md`). The page follows Heather and Dan on the Norwegian Encore, 27 Nov–6 Dec 2026. The live site is already public.
 
 The way of working is `.cursor/rules/crash-building.mdc` (mirrored as a portable skill in `skills/crash-building/SKILL.md`). That rule is the general one-off process. This file is the voyage.
 
@@ -62,9 +62,9 @@ Port notes live in `web/src/nearby.js` and only show when that date is the live 
 
 ## Layout that is live
 
-Widescreen hero: the map is a fixed 45% column, the legend is a fixed rail between the map and the bow cam, and the cam takes the rest. RainViewer radar stays at `maxNativeZoom: 7`. Esri Ocean stays at `maxNativeZoom: 10`.
+Widescreen hero: the map is a fixed 45% column, the legend is a fixed rail between the map and the bow cam, and the cam takes the rest. The bow cam opens on `./cam/latest.jpg` (`● LIVE BOW CAM` with top-aligned NCL timestamp framing) and includes a `● LIVE` snap-back button beside the timelapse scrubber. RainViewer radar stays at `maxNativeZoom: 7`. Esri Ocean stays at `maxNativeZoom: 10`.
 
-Under the hero, the 10-Day Voyage block sits directly above the Heather & Dan group. The quad is CSS grid areas, not source order. Wide layout:
+Under the hero, the 10-Day Voyage block sits directly above the Heather & Dan group (clicking any day card flies the map and selects its port forecast). The quad is CSS grid areas, not source order. Wide layout:
 
 ```
 lead      lead
@@ -74,9 +74,9 @@ tomorrow  news
 
 That is Today then Tonight on top, Tomorrow then Happening Now below. Below 1180px the same areas stack: lead, Today, Tonight, Tomorrow, Happening Now. A later fold rule (780–1180px, landscape tablet) puts the quad back. Change both rules together or the columns will fight.
 
-The yellow dot says **You are here** (Hermosa hotel on Days 1–2, World Cruise Center on Day 3 pre-sail and Day 10, and the live **Norwegian Encore** AIS marker once underway on Days 3–9), with its source subtitle underneath. The red ring is `quakeZone()` in `web/src/quake.js`: every loaded quake within 20 km of the hotel, circle fitted around those points plus 0.7 km. The USGS local feed is magnitude 1.5 and up since 27 Nov, so that is what the count means after a live merge. Do not hardcode the count. The **Quakes** button is `total_corridor`, the whole voyage list, and it will be a larger number than the ring.
+The yellow dot says **You are here** (Hermosa hotel on Days 1–2, World Cruise Center on Day 3 pre-sail and Day 10, and the live **Norwegian Encore** AIS marker once underway on Days 3–9), with its source subtitle underneath. Photos added via **TRIP PICS** stay 100% local in browser IndexedDB (`dlx-trip-pics`), open in a full-screen Lightbox, and plot gold camera pins on the map when EXIF GPS is present. The red ring is `quakeZone()` in `web/src/quake.js`: every loaded quake within 20 km of the hotel, circle fitted around those points plus 0.7 km. The USGS local feed is magnitude 1.5 and up since 27 Nov, so that is what the count means after a live merge. Do not hardcode the count. The **Quakes** button is `total_corridor`, the whole voyage list, and it will be a larger number than the ring. `Quakes by day` buckets events by Pacific (`UTC - 8h`) date.
 
-Expired NWS alerts are hidden. An alert with an `expires` time in the past is dropped from the banner, from Today’s sights, and from the hazard list.
+Expired NWS alerts are hidden. An alert with an `expires` time in the past is dropped from the banner, from Today’s sights, and from the hazard list. Raw NOAA Buoy, DART Undersea, and CO-OPS/PTWC tables live inside the collapsible `Ocean Buoys, Tides & Undersea Sensors` drawer behind live summary pills.
 
 ## Deploy
 
@@ -87,16 +87,17 @@ Two copies of the voyage file exist on purpose:
 - `web/public/data/voyage-data.json` and `web/public/cam/` are what http://127.0.0.1:5178 reads.
 - `docs/data/voyage-data.json` and `docs/cam/` are what https://cruise.dlxstudios.ai reads.
 
-The collector writes the public copy first. `--publish` then copies that into `docs/` and commits only `docs/data/voyage-data.json` and `docs/cam`. If you edit one copy and not the other, local and live will disagree. Do not leave unrelated files staged while the collector runs. Its commit includes whatever is already staged.
+The collector writes the public copy first. `--publish` then rebases onto `origin/main`, copies into `docs/`, and commits only `docs/data/voyage-data.json` and `docs/cam`. If you edit one copy and not the other, local and live will disagree. Do not leave unrelated files staged while the collector runs.
 
-To change the page, from `C:\Repos\Cruise Tracker\cruise-tracker`:
+To change the page:
 
-1. Edit `web/src`. Check it at http://127.0.0.1:5178.
+1. Edit `web/src`. Check it at http://127.0.0.1:5178 across `16:9` desktop and Galaxy Fold (`4:3` & `10:16`).
 2. Run `npm run build` in `web/`.
-3. Copy only `web/dist/index.html` to `docs/index.html`.
-4. Copy only the new `web/dist/assets/index-*` CSS and JS into `docs/assets/`.
-5. Delete an old `docs/assets/index-*` file only after `docs/index.html` no longer names it. If the CSS hash did not change, leave that CSS file in place.
-6. Commit the changed files under `web/src`, `docs/index.html`, and those asset files by name. Push `main`.
+3. Run `git pull --rebase --autostash origin main` so any intermediate collector commits stay intact.
+4. Copy only `web/dist/index.html` to `docs/index.html`.
+5. Copy only the new `web/dist/assets/index-*` CSS and JS into `docs/assets/`.
+6. Delete an old `docs/assets/index-*` file only after `docs/index.html` no longer names it. If the CSS hash did not change, leave that CSS file in place.
+7. Commit the changed files under `web/src`, `docs/index.html`, and those asset files by name. Push `main`.
 
 `.github/workflows/collector.yml` runs `collect.py --publish --if-stale 11` in GitHub Actions every 15 minutes through 7 Dec 2026 (hydrating prior history from `docs/` via `hydrate_from_published`, and skipping if `LuxRig`’s `DLX-CruiseTracker-Collector` already published within 11 minutes). Do not start extra collector loops. The repo on `LuxRig` is `C:\Repos\Cruise Tracker\cruise-tracker`, not `C:\Repos\cruise-tracker`.
 
@@ -121,15 +122,18 @@ Do not `git add -A`. Do not delete the database, the quake archive, or the camer
 
 ## Code map
 
-- `web/src/App.jsx` — page order and header
-- `web/src/components/BubbleBoard.jsx` — Today, Tonight, Tomorrow
-- `web/src/styles.css` — `.story-grid` areas `today tonight` / `tomorrow news`
-- `web/src/components/TacticalMap.jsx` — map, quake-zone ring, `"You are here"` label, local GPS Trip Pic pins
+- `AGENTS.md` — concise onboarding & safety checklist for any AI co-lead
+- `.cursor/rules/crash-building.mdc` & `skills/crash-building/SKILL.md` — general crash-building rule & skill
+- `web/src/App.jsx` — page order, header, live bow cam & timelapse controls, interactive voyage & forecast tables, collapsible sensor drawer
+- `web/src/components/BubbleBoard.jsx` — Today, Tonight, Tomorrow (`resolveActiveDay` + `embarkState`)
+- `web/src/styles.css` — `.story-grid` areas, `16:9` & Galaxy Fold (`4:3`, `3:4`, `10:16`) responsive stages, `@media print` logbook
+- `web/src/components/TacticalMap.jsx` — Leaflet map, quake-zone ring, phase-aware `"You are here"`, `embark` framing, local GPS Trip Pic pins
 - `web/src/components/TripPics.jsx` & `web/src/photoMeta.js` — device-local IndexedDB photos, EXIF time/GPS reader, full-screen Lightbox
-- `web/src/quake.js` — `quakeZone()`, USGS merge
+- `web/src/components/SwarmBoard.jsx` & `web/src/components/TelemetryCharts.jsx` — offshore quake pulse & SVG trend sparklines
+- `web/src/quake.js` — `quakeZone()`, USGS merge, Pacific-date (`UTC - 8h`) daily histogram
 - `web/src/nearby.js` — date-keyed port and walk notes
-- `web/src/hourBand.js` — header hour line, `embarkState()`, `youAreHereState()`
-- `collector/collect.py` — live feeds and `--publish`
+- `web/src/hourBand.js` — header hour line, `resolveActiveDay()`, `embarkState()`, `youAreHereState()`
+- `collector/collect.py` & `.github/workflows/collector.yml` — live feeds, history hydration, `--if-stale`, and `--publish`
 - `netlify.toml` — publish `docs`, no build
 
 ## When you are done with a visible change
