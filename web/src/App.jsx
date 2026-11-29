@@ -759,7 +759,7 @@ export default function App() {
                 <span className="leg-swatch">
                   <span style={{ width: 16, borderTop: '2px dotted #94a3b8' }} />
                 </span>
-                <div>Encore&apos;s arrival<small>Previous sailing, before boarding</small></div>
+                <div>Encore&apos;s arrival<small>Tracked Days 1–2, before boarding</small></div>
               </div>
             ) : null}
             <div className="legend-item">
@@ -1030,7 +1030,7 @@ export default function App() {
             <Ship size={15} /> 10-Day Voyage (Nov 27 – Dec 6, 2026)
           </div>
           <span className="card-meta">
-            Since boarding: {data.history?.ais_track?.length || 0} ship positions · {data.ship.cam_frame_count || 0} bow-cam pictures
+            {(data.history?.inbound?.ais_track?.length || 0) + (data.history?.ais_track?.length || 0)} ship positions since Day 1 ({data.history?.ais_track?.length || 0} since boarding) · {(data.ship.cam_timelapse_inbound?.length || 0) + (data.ship.cam_frame_count || 0)} bow-cam pictures
           </span>
         </div>
         <p className="trip-pic-note">

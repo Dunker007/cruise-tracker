@@ -44,6 +44,16 @@ function Sparkline({ points, color = '#38bdf8', unit = '', label = '' }) {
           points={coords.join(' ')}
         />
         {(() => {
+          const bi = valid.findIndex((p) => p.board);
+          if (bi <= 0) return null;
+          const [bx] = coords[bi].split(',');
+          return (
+            <line x1={bx} x2={bx} y1={0} y2={H} stroke="#e2e8f0" strokeOpacity="0.45" strokeDasharray="3 3">
+              <title>Boarding · Sun Nov 29</title>
+            </line>
+          );
+        })()}
+        {(() => {
           const [cx, cy] = coords[coords.length - 1].split(',');
           return <circle cx={cx} cy={cy} r={3.8} fill={color} />;
         })()}
@@ -106,8 +116,14 @@ function QuakeDays({ dailyQuakes }) {
 }
 
 export default function TelemetryCharts({ data, part = 'story' }) {
-  const snaps = data?.history?.snapshots || [];
-  const aisTrack = data?.history?.ais_track || [];
+  const inbound = data?.history?.inbound || {};
+  const cruiseSnaps = data?.history?.snapshots || [];
+  const cruiseAis = data?.history?.ais_track || [];
+  // Whole trip: Encore's inbound leg (tracked since Day 1) + everything since boarding.
+  const snaps = [...(inbound.snapshots || []), ...cruiseSnaps];
+  const aisTrack = [...(inbound.ais_track || []), ...cruiseAis];
+  const aisBoard = (inbound.ais_track || []).length;
+  const snapBoard = (inbound.snapshots || []).length;
   const dailyQuakes = data?.earthquakes?.daily || [];
   const kpRecent = data?.space_weather?.recent || [];
 
@@ -117,10 +133,10 @@ export default function TelemetryCharts({ data, part = 'story' }) {
     <section className="card" style={{ marginBottom: 16 }}>
       <div className="card-head">
         <div className="card-title">
-          <BarChart3 size={15} /> Her cruise so far
+          <BarChart3 size={15} /> The trip so far
         </div>
         <span className="card-meta">
-          Since boarding · {aisTrack.length} ship positions
+          {aisTrack.length} ship positions · dashed line = boarding
         </span>
       </div>
 
@@ -135,13 +151,13 @@ export default function TelemetryCharts({ data, part = 'story' }) {
           label="Ship speed"
           unit="kn"
           color="#10b981"
-          points={aisTrack.map((p) => ({ v: p.sog }))}
+          points={aisTrack.map((p, i) => ({ v: p.sog, board: i === aisBoard && aisBoard > 0 }))}
         />
         <Sparkline
           label="Wave height"
           unit="ft"
           color="#38bdf8"
-          points={snaps.map((s) => ({ v: s.wave_ft }))}
+          points={snaps.map((s, i) => ({ v: s.wave_ft, board: i === snapBoard && snapBoard > 0 }))}
         />
       </div>
       <details className="saved-readings">
@@ -158,7 +174,7 @@ export default function TelemetryCharts({ data, part = 'story' }) {
             label="Air pressure"
             unit="hPa"
             color="#a78bfa"
-            points={snaps.map((s) => ({ v: s.pressure_hpa }))}
+            points={snaps.map((s, i) => ({ v: s.pressure_hpa, board: i === snapBoard && snapBoard > 0 }))}
           />
           <Sparkline
             label="Geomagnetic Kp"
