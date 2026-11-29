@@ -119,6 +119,7 @@ function sightsFor(day, ctx) {
     if (quake.length) lines.push(`${quake.join('. ')}.`);
     if (marine) lines.push(marine);
     for (const alert of ctx.alerts || []) {
+      if (alert.expires && Date.parse(alert.expires) <= Date.now()) continue;
       if (/surf|beach|wind|flood/i.test(`${alert.event} ${alert.headline}`)) {
         lines.push(alert.event || alert.headline);
       }
@@ -202,7 +203,7 @@ function Nearby({ day }) {
   const pack = nearbyFor(day?.date);
   if (!pack) return null;
   return (
-    <article className="bubble-day nearby">
+    <article className="bubble-day nearby story-walk">
       <div className="card-title">{pack.kicker}</div>
       <p className="nearby-note">{pack.note}</p>
       {pack.items.length > 0 && (
@@ -232,7 +233,7 @@ function Nearby({ day }) {
 function BubbleDay({ kicker, day, forecast, live, sights, conditions, onShow }) {
   if (!day) return null;
   return (
-    <article className={`bubble-day${kicker === 'Tomorrow' ? ' next' : ''}`}>
+    <article className={`bubble-day story-${kicker === 'Tomorrow' ? 'tomorrow next' : 'today'}`}>
       <div className="bubble-top">
         <div className="card-title">
           <MapPin size={12} /> {kicker} · {niceDay(day.date)}
@@ -265,7 +266,7 @@ function BubbleDay({ kicker, day, forecast, live, sights, conditions, onShow }) 
   );
 }
 
-export default function BubbleBoard({ data, pulse, onShow }) {
+export default function BubbleBoard({ data, pulse, onShow, children }) {
   const days = data.trip?.itinerary || [];
   const active = data.trip?.active_day;
   const idx = days.findIndex((d) => d.date === active?.date);
@@ -282,29 +283,26 @@ export default function BubbleBoard({ data, pulse, onShow }) {
   };
 
   return (
-    <section className="bubble-board" aria-label="Heather and Dan bubble">
+    <section className="story-grid" aria-label="Heather and Dan bubble">
       <div className="bubble-lead">
         <div className="card-title">Heather &amp; Dan</div>
       </div>
-      <div className="bubble-split">
-        <Nearby day={today} />
-        <div className="bubble-grid">
-        <BubbleDay
-          kicker="Today"
-          day={today}
-          sights={sightsFor(today, ctx)}
-          conditions={conditionsFor(today, forecast(today?.date), data.family_conditions, data.senses)}
-          onShow={() => onShow(today)}
-        />
-        <BubbleDay
-          kicker="Tomorrow"
-          day={tomorrow}
-          sights={sightsFor(tomorrow, ctx)}
-          conditions={conditionsFor(tomorrow, forecast(tomorrow?.date), null, data.senses)}
-          onShow={() => onShow(tomorrow)}
-        />
-        </div>
-      </div>
+      <BubbleDay
+        kicker="Today"
+        day={today}
+        sights={sightsFor(today, ctx)}
+        conditions={conditionsFor(today, forecast(today?.date), data.family_conditions, data.senses)}
+        onShow={() => onShow(today)}
+      />
+      <Nearby day={today} />
+      <BubbleDay
+        kicker="Tomorrow"
+        day={tomorrow}
+        sights={sightsFor(tomorrow, ctx)}
+        conditions={conditionsFor(tomorrow, forecast(tomorrow?.date), null, data.senses)}
+        onShow={() => onShow(tomorrow)}
+      />
+      {children}
     </section>
   );
 }

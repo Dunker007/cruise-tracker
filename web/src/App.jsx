@@ -341,12 +341,23 @@ export default function App() {
   const marObj = wxTarget === 'family' ? data.family_conditions?.marine : data.ship?.marine;
   const pulse = swarmPulse(data.earthquakes?.all || [], now.getTime());
   const shipClock = itineraryClock(data.trip.itinerary, activeDay);
+  const liveAlerts = (data.alerts || []).filter((alert) => {
+    if (!alert.expires) return true;
+    const ends = Date.parse(alert.expires);
+    return Number.isFinite(ends) && ends > now.getTime();
+  });
+  const expiredEvents = new Set(
+    (data.alerts || [])
+      .filter((alert) => alert.expires && Date.parse(alert.expires) <= now.getTime())
+      .map((alert) => alert.event)
+  );
+  const liveConcerns = (data.concerns || []).filter((item) => !expiredEvents.has(item.title));
   const band = hourLine({
     now,
     days: data.trip.itinerary,
     active: activeDay,
     daily: data.family_conditions?.daily,
-    alerts: data.alerts,
+    alerts: liveAlerts,
     pulse,
     ais,
     current: data.senses?.current,
@@ -381,13 +392,13 @@ export default function App() {
   return (
     <div className="app-shell">
       {/* Active Weather / Marine Alerts */}
-      {data.alerts?.length > 0 && (
+      {liveAlerts.length > 0 && (
         <div className="alert-banner">
           <span className="alert-pill">
             <AlertTriangle size={12} style={{ verticalAlign: '-2px', marginRight: 4 }} />
             ACTIVE NWS ALERT
           </span>
-          {data.alerts.map((al, i) => (
+          {liveAlerts.map((al, i) => (
             <span key={al.id || i}>
               <strong>{al.event}:</strong> {al.headline}
             </span>
@@ -737,11 +748,50 @@ export default function App() {
         </div>
       </section>
 
-      <BubbleBoard data={data} pulse={pulse} onShow={showBubble} />
+      <section className="card voyage-log" style={{ marginBottom: 16 }}>
+        <div className="card-head">
+          <div className="card-title">
+            <Ship size={15} /> 10-Day Voyage Mission Log (Nov 27 – Dec 6, 2026)
+          </div>
+          <span className="card-meta">
+            {data.history?.snapshots?.length || 1} telemetry snapshots · {data.history?.ais_track?.length || 1} AIS fixes archived
+          </span>
+        </div>
+        <p className="trip-pic-note">
+          Trip pics stay on this phone. The time written by the camera is what matches a photo to the day.
+          {tripPics.note ? ` ${tripPics.note}` : ''}
+        </p>
+        <div className="timeline-grid">
+          {(data.trip.itinerary || []).map((d) => {
+            const isActive = d.day === activeDay.day;
+            const isPast = d.day < activeDay.day;
+            const dayPics = tripPics.pics.filter((p) => p.dateKey === d.date);
+            return (
+              <div key={d.day} className={`day-card ${isActive ? 'active' : isPast ? 'past' : ''}`}>
+                <div className="day-num">
+                  <span>DAY {d.day} · {d.date.slice(5)}</span>
+                  <span>{isActive ? '● LIVE' : isPast ? 'DONE' : d.phase.toUpperCase()}</span>
+                </div>
+                <div className="day-title">{d.title}</div>
+                <div className="day-sub">{d.port_time}</div>
+                <DayPics pics={dayPics} onRemove={tripPics.removePic} />
+              </div>
+            );
+          })}
+        </div>
+        {tripPics.pics.some((p) => !(data.trip.itinerary || []).some((d) => d.date === p.dateKey)) && (
+          <div className="day-card">
+            <div className="day-title">Outside the voyage dates</div>
+            <DayPics
+              pics={tripPics.pics.filter((p) => !(data.trip.itinerary || []).some((d) => d.date === p.dateKey))}
+              onRemove={tripPics.removePic}
+            />
+          </div>
+        )}
+      </section>
 
-      {/* Local intel. The quake catalog sits further down. */}
-      <section className="intel-row">
-        <div className="card">
+      <BubbleBoard data={data} pulse={pulse} onShow={showBubble}>
+        <div className="card story-news">
           <div className="card-head">
             <div className="card-title">
               <Newspaper size={15} /> Happening Now — Local Intel
@@ -827,49 +877,7 @@ export default function App() {
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="card voyage-log" style={{ marginBottom: 16 }}>
-        <div className="card-head">
-          <div className="card-title">
-            <Ship size={15} /> 10-Day Voyage Mission Log (Nov 27 – Dec 6, 2026)
-          </div>
-          <span className="card-meta">
-            {data.history?.snapshots?.length || 1} telemetry snapshots · {data.history?.ais_track?.length || 1} AIS fixes archived
-          </span>
-        </div>
-        <p className="trip-pic-note">
-          Trip pics stay on this phone. The time written by the camera is what matches a photo to the day.
-          {tripPics.note ? ` ${tripPics.note}` : ''}
-        </p>
-        <div className="timeline-grid">
-          {(data.trip.itinerary || []).map((d) => {
-            const isActive = d.day === activeDay.day;
-            const isPast = d.day < activeDay.day;
-            const dayPics = tripPics.pics.filter((p) => p.dateKey === d.date);
-            return (
-              <div key={d.day} className={`day-card ${isActive ? 'active' : isPast ? 'past' : ''}`}>
-                <div className="day-num">
-                  <span>DAY {d.day} · {d.date.slice(5)}</span>
-                  <span>{isActive ? '● LIVE' : isPast ? 'DONE' : d.phase.toUpperCase()}</span>
-                </div>
-                <div className="day-title">{d.title}</div>
-                <div className="day-sub">{d.port_time}</div>
-                <DayPics pics={dayPics} onRemove={tripPics.removePic} />
-              </div>
-            );
-          })}
-        </div>
-        {tripPics.pics.some((p) => !(data.trip.itinerary || []).some((d) => d.date === p.dateKey)) && (
-          <div className="day-card">
-            <div className="day-title">Outside the voyage dates</div>
-            <DayPics
-              pics={tripPics.pics.filter((p) => !(data.trip.itinerary || []).some((d) => d.date === p.dateKey))}
-              onRemove={tripPics.removePic}
-            />
-          </div>
-        )}
-      </section>
+      </BubbleBoard>
 
       {/* Predictive Cruise Path & Storm Outlook */}
       {data.predictive_path?.length > 0 && (
@@ -1162,7 +1170,7 @@ export default function App() {
                       <span className="card-meta">{cam.day}</span>
                     </div>
                     <div className="news-meta">{cam.location} — {cam.notes}</div>
-                    <div className="link-row" style={{ marginTop: 6 }}>
+                    <div className="link-row">
                       <a
                         className="ext-pill"
                         href={cam.page_url}
@@ -1193,7 +1201,7 @@ export default function App() {
       })()}
 
       {/* Unusual Activity of Concern Radar */}
-      {data.concerns?.length > 0 && (
+      {liveConcerns.length > 0 && (
         <section className="card" style={{ marginBottom: 16 }}>
           <div className="card-head">
             <div className="card-title">
@@ -1202,7 +1210,7 @@ export default function App() {
             <span className="card-meta">USGS DYFI/ShakeAlert · NWS · NHC · PTWC · Sea State</span>
           </div>
           <div className="split-grid" style={{ marginBottom: 0 }}>
-            {data.concerns.map((c, idx) => (
+            {liveConcerns.map((c, idx) => (
               <div
                 key={idx}
                 className="news-row"
@@ -1228,7 +1236,7 @@ export default function App() {
                     {c.level} · {c.category === 'SEISMIC SWARM' ? 'OFFSHORE QUAKES' : c.category}
                   </span>
                 </div>
-                <div className="news-meta" style={{ marginTop: 6 }}>{c.detail}</div>
+                <div className="news-meta">{c.detail}</div>
               </div>
             ))}
           </div>
