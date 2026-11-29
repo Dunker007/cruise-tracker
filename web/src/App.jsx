@@ -127,7 +127,7 @@ export default function App() {
   const [selectedQuakeId, setSelectedQuakeId] = useState(null);
   const [layers, setLayers] = useState({
     route: true,
-    quakes: false,
+    quakes: true,
     buoys: false,
     swell: false,
     radar: true,
@@ -136,9 +136,9 @@ export default function App() {
   });
   const [basemap, setBasemap] = useState('street');
   const [focusTarget, setFocusTarget] = useState(null);
-  const [followShip, setFollowShip] = useState(true);
-  const [activeCamId, setActiveCamId] = useState('encore-bow');
-  const [heroCamPinned, setHeroCamPinned] = useState(null); // null = auto rotate / sail-away smart default
+  const [followShip, setFollowShip] = useState(false);
+  const [activeCamId, setActiveCamId] = useState('port-la-main');
+  const [heroCamPinned, setHeroCamPinned] = useState('encore-bow'); // 'encore-bow' | camId | null (auto rotate)
   const [rotIdx, setRotIdx] = useState(0);
   const [selectedPortId, setSelectedPortId] = useState('la');
   const [tlPlaying, setTlPlaying] = useState(false);
@@ -146,7 +146,7 @@ export default function App() {
   const [liveNote, setLiveNote] = useState('Collector snapshot loaded');
   const [liveSyncedAt, setLiveSyncedAt] = useState(0);
   const [stage, setStage] = useState(() => (typeof window !== 'undefined' ? readStage() : ''));
-  const [viewMode, setViewMode] = useState('auto'); // 'auto' | 'glance' | 'full'
+  const [viewMode, setViewMode] = useState('full'); // 'auto' | 'glance' | 'full'
   const [hold, setHold] = useState(() => {
     try {
       return sessionStorage.getItem('dlx-hold') || 'landscape';
@@ -254,8 +254,28 @@ export default function App() {
   }
 
   const [tlScope, setTlScope] = useState('cruise'); // 'cruise' | 'inbound'
+  const initTlRef = useRef(false);
+  const inboundAtTailRef = useRef(true);
   const tlFrames =
     (tlScope === 'inbound' ? data?.ship?.cam_timelapse_inbound : data?.ship?.cam_timelapse) || [];
+  const cruiseTlLen = data?.ship?.cam_timelapse?.length || 0;
+  const inboundTlLen = data?.ship?.cam_timelapse_inbound?.length || 0;
+
+  useEffect(() => {
+    if (!data || initTlRef.current) return;
+    initTlRef.current = true;
+    if (cruiseTlLen <= 1 && inboundTlLen > 1) {
+      setTlScope('inbound');
+      setTlScrubIndex(inboundTlLen - 1);
+      inboundAtTailRef.current = true;
+    }
+  }, [data, cruiseTlLen, inboundTlLen]);
+
+  useEffect(() => {
+    if (tlScope === 'inbound' && !tlPlaying && inboundAtTailRef.current && inboundTlLen > 1) {
+      setTlScrubIndex(inboundTlLen - 1);
+    }
+  }, [inboundTlLen, tlScope, tlPlaying]);
 
   useEffect(() => {
     const frames = tlFrames;
@@ -1177,6 +1197,7 @@ export default function App() {
                 setHeroCamPinned('encore-bow');
                 setTlPlaying(false);
                 setTlScope(scope);
+                inboundAtTailRef.current = false;
                 setTlScrubIndex(scope === 'inbound' ? 0 : null);
               };
               return (
@@ -1219,7 +1240,7 @@ export default function App() {
                       Encore&apos;s arrival ({inboundFrames.length})
                     </button>
                   )}
-                  {canPlay && !isLiveCam && (
+                  {canPlay && (
                     <button
                       type="button"
                       className="mini-btn"
@@ -1227,6 +1248,7 @@ export default function App() {
                         setHeroCamPinned('encore-bow');
                         if (tlPlaying) setTlPlaying(false);
                         else {
+                          inboundAtTailRef.current = false;
                           setTlScrubIndex((cur) => (cur == null || cur >= frames.length - 1 ? 0 : cur));
                           setTlPlaying(true);
                         }
@@ -1247,6 +1269,7 @@ export default function App() {
                         const idx = Number(e.target.value);
                         setHeroCamPinned('encore-bow');
                         setTlPlaying(false);
+                        inboundAtTailRef.current = tlScope === 'inbound' && idx >= frames.length - 1;
                         setTlScrubIndex(tlScope === 'cruise' && idx >= frames.length - 1 ? null : idx);
                       }}
                     />

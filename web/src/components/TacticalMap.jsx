@@ -28,8 +28,8 @@ export default function TacticalMap({
     if (!mapElRef.current || mapRef.current) return;
 
     const map = L.map(mapElRef.current, {
-      center: [28.5, -113.5],
-      zoom: 5,
+      center: [33.46, -117.78],
+      zoom: 8,
       maxZoom: 17,
       zoomControl: true,
       scrollWheelZoom: true,
@@ -537,9 +537,11 @@ export default function TacticalMap({
     const data = dataForFlyRef.current;
     const here = hereForFlyRef.current;
     if (!map || !data || !focusTarget) return;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const reduce = Boolean(focusTarget.instant) || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const fly = (ll, z, d = 0.9) => (reduce ? map.setView(ll, z) : map.flyTo(ll, z, { duration: d }));
-    if (focusTarget.type === 'family') {
+    if (focusTarget.type === 'bight') {
+      fly([33.46, -117.78], 8);
+    } else if (focusTarget.type === 'family') {
       const lat = here?.lat ?? data.trip.family_coords.lat;
       const lon = here?.lon ?? data.trip.family_coords.lon;
       fly([lat, lon], here?.target === 'ship' ? 8 : 13);

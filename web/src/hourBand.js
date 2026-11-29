@@ -265,7 +265,7 @@ export function youAreHereState(data, now = new Date()) {
       sub: '* estimated location based on itinerary',
       defaultPortId: 'hermosa',
       defaultCamId: 'encore-bow',
-      initialFocus: { type: 'swarm' },
+      initialFocus: { type: 'bight', instant: true },
       shipSubline: `${nmHotel} nautical miles from Heather and Dan`,
     };
   }
@@ -286,7 +286,7 @@ export function youAreHereState(data, now = new Date()) {
         sub: '* aboard Norwegian Encore · live AIS',
         defaultPortId: 'la',
         defaultCamId: eb.nmToPort <= 2.8 ? 'port-la-main' : 'encore-bow',
-        initialFocus: eb.nmToPort <= 3.5 ? { type: 'embark' } : { type: 'ship' },
+        initialFocus: eb.nmToPort <= 45 ? { type: 'bight', instant: true } : { type: 'ship' },
         shipSubline: `Heather and Dan aboard · ${distTxt}`,
       };
     }
@@ -309,7 +309,7 @@ export function youAreHereState(data, now = new Date()) {
             : '* all aboard · sails 4:00 PM',
       defaultPortId: 'la',
       defaultCamId: 'port-la-main',
-      initialFocus: { type: 'embark' },
+      initialFocus: { type: 'bight', instant: true },
       shipSubline,
     };
   }
@@ -325,7 +325,7 @@ export function youAreHereState(data, now = new Date()) {
       sub: '* arrival day · World Cruise Center',
       defaultPortId: 'la',
       defaultCamId: 'port-la-main',
-      initialFocus: { type: 'embark' },
+      initialFocus: { type: 'bight', instant: true },
       shipSubline: nmPort > 2 ? `${nmPort} nm to San Pedro berth` : 'Back at World Cruise Center · Heading home',
     };
   }
