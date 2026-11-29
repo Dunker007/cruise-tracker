@@ -7,6 +7,7 @@ and exports web/public/data/voyage-data.json for the dashboard.
 """
 
 import datetime
+import hashlib
 import json
 import math
 import os
@@ -14,6 +15,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -27,6 +29,9 @@ OUT_JSON = WEB_PUBLIC / "data" / "voyage-data.json"
 CAM_DIR = DATA_DIR / "cam_archive"
 WEB_CAM_LATEST = WEB_PUBLIC / "cam" / "latest.jpg"
 WEB_CAM_FRAMES = WEB_PUBLIC / "cam" / "frames"
+LOCK_PATH = DATA_DIR / "collector.lock"
+SAIL_AWAY_DONE_PATH = DATA_DIR / "sail_away_done.json"
+SUBPROC_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 # Her cruise track begins at NCL all-aboard: guests must be onboard 1 hour before the 16:00 PST
 # departure (ncl.com/faq/boarding-times), i.e. Sun 29 Nov 15:00 PST = 23:00 UTC. Per-guest arrival
@@ -36,6 +41,14 @@ WEB_CAM_FRAMES = WEB_PUBLIC / "cam" / "frames"
 # kept in full under history.inbound, but not counted as part of this cruise.
 CRUISE_START_UTC = "2026-11-29T23:00:00Z"
 CRUISE_START_TAG = "20261129_230000"
+
+# Sail-away 1-minute burst window: starts at 3:00 PM PST (23:00 UTC) on Nov 29, 2026 and stops
+# automatically once Encore clears Angels Gate breakwater into open water (lat <= 33.700°N,
+# sog >= 4 kn) with a fresh open-water bow-cam photo, or at the 5:30 PM PST (01:30 UTC) ceiling.
+SAIL_AWAY_BURST_START_UTC = "2026-11-29T23:00:00Z"
+SAIL_AWAY_OPEN_WATER_EARLIEST_UTC = "2026-11-30T00:15:00Z"
+SAIL_AWAY_BURST_END_UTC = "2026-11-30T01:30:00Z"
+ANGELS_GATE_CLEAR_LAT = 33.7000
 
 SHIP = {
     "name": "Norwegian Encore",
@@ -463,17 +476,54 @@ def fetch_ais():
     return {"status": "unavailable"}
 
 
-def fetch_bridge_cam(now_tag: str):
+def _latest_saved_cam_frame():
+    candidates = []
+    for d in (CAM_DIR, ROOT / "docs" / "cam" / "frames"):
+        if d.exists():
+            candidates.extend(d.glob("encore_*.jpg"))
+    if not candidates:
+        return None, None
+    newest = sorted(candidates, key=lambda p: p.name)[-1]
     try:
-        img = http_get(SHIP["webcam_url"], timeout=20, binary=True)
+        raw = newest.read_bytes()
+        return newest.stem.replace("encore_", ""), hashlib.sha256(raw).hexdigest()
+    except Exception:
+        return None, None
+
+
+def fetch_bridge_cam(now_tag: str):
+    CAM_DIR.mkdir(parents=True, exist_ok=True)
+    WEB_CAM_LATEST.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        cam_url = f"{SHIP['webcam_url']}?t={int(time.time())}"
+        img = http_get(cam_url, timeout=20, binary=True, headers={"Cache-Control": "no-cache"})
         if len(img) > 5000:
+            sha = hashlib.sha256(img).hexdigest()
+            prev_tag, prev_sha = _latest_saved_cam_frame()
+            # Save a new timelapse frame only when NCL's 5-min image changed (or right as 3:00 PM PST boarding opens)
+            force_boarding_opener = bool(prev_tag and prev_tag < CRUISE_START_TAG and now_tag >= CRUISE_START_TAG)
+            is_new = bool(sha != prev_sha or prev_sha is None or force_boarding_opener)
             WEB_CAM_LATEST.write_bytes(img)
-            archive_file = CAM_DIR / f"encore_{now_tag}.jpg"
-            archive_file.write_bytes(img)
-            return {"status": "ok", "bytes": len(img), "path": "/cam/latest.jpg", "captured_at": now_tag}
+            if is_new:
+                archive_file = CAM_DIR / f"encore_{now_tag}.jpg"
+                archive_file.write_bytes(img)
+                captured_at = now_tag
+            else:
+                captured_at = prev_tag or now_tag
+            return (
+                {
+                    "status": "ok",
+                    "new_frame": is_new,
+                    "sha256": sha[:12],
+                    "bytes": len(img),
+                    "path": "/cam/latest.jpg",
+                    "captured_at": captured_at,
+                },
+                img,
+            )
     except Exception as e:
-        return {"status": "error", "error": str(e)}
-    return {"status": "empty"}
+        return {"status": "error", "error": str(e)}, None
+    return {"status": "empty"}, None
 
 
 def fetch_weather_and_marine(lat: float, lon: float, tz: str = "America/Los_Angeles"):
@@ -982,7 +1032,74 @@ def fetch_happening_now(query: str):
 
 
 def _git(*args, check=False):
-    return subprocess.run(["git", "-C", str(ROOT), *args], check=check, capture_output=True, text=True)
+    return subprocess.run(
+        ["git", "-C", str(ROOT), *args],
+        check=check,
+        capture_output=True,
+        text=True,
+        creationflags=SUBPROC_FLAGS,
+    )
+
+
+def _acquire_lock() -> bool:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if LOCK_PATH.exists():
+        try:
+            age_s = time.time() - LOCK_PATH.stat().st_mtime
+            if age_s < 150:
+                return False
+        except Exception:
+            pass
+    try:
+        LOCK_PATH.write_text(f"{os.getpid()} {int(time.time())}\n", encoding="utf-8")
+        return True
+    except Exception:
+        return True
+
+
+def _release_lock():
+    try:
+        LOCK_PATH.unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def _read_published_snapshot(now_utc: datetime.datetime):
+    pub_json = ROOT / "docs" / "data" / "voyage-data.json"
+    if not pub_json.exists():
+        return None, 999.0
+    try:
+        pub = json.loads(pub_json.read_text(encoding="utf-8"))
+        gen = pub.get("generated_at", "")
+        if gen:
+            gen_dt = datetime.datetime.fromisoformat(gen.replace("Z", "+00:00"))
+            age_m = (now_utc - gen_dt).total_seconds() / 60.0
+            return pub, age_m
+        return pub, 999.0
+    except Exception:
+        return None, 999.0
+
+
+def _ais_moved(ais: dict, prev_ais: dict) -> bool:
+    if ais.get("status") != "live" or ais.get("lat") is None or ais.get("lon") is None:
+        return False
+    if prev_ais.get("lat") is None or prev_ais.get("lon") is None:
+        return True
+    lat_diff = abs(float(ais["lat"]) - float(prev_ais["lat"]))
+    lon_diff = abs(float(ais["lon"]) - float(prev_ais["lon"]))
+    sog_now = float(ais.get("sog") or 0.0)
+    sog_prev = float(prev_ais.get("sog") or 0.0)
+    sog_diff = abs(sog_now - sog_prev)
+    hdg_diff = 0.0
+    if ais.get("heading") is not None and prev_ais.get("heading") is not None:
+        h1, h2 = float(ais["heading"]), float(prev_ais["heading"])
+        hdg_diff = min((h1 - h2) % 360.0, (h2 - h1) % 360.0)
+    return (
+        lat_diff >= 0.00025
+        or lon_diff >= 0.00025
+        or sog_diff >= 0.4
+        or (sog_now >= 0.5 and hdg_diff >= 3.0)
+    )
 
 
 def git_sync():
@@ -1003,32 +1120,71 @@ def git_sync():
 
 def run():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
-    if "--publish" in sys.argv:
-        git_sync()
-    if "--if-stale" in sys.argv:
-        idx = sys.argv.index("--if-stale")
-        min_age_m = float(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) else 12.0
-        pub_json = ROOT / "docs" / "data" / "voyage-data.json"
-        if pub_json.exists():
-            try:
-                gen = json.loads(pub_json.read_text(encoding="utf-8")).get("generated_at", "")
-                if gen:
-                    gen_dt = datetime.datetime.fromisoformat(gen.replace("Z", "+00:00"))
-                    age_m = (now_utc - gen_dt).total_seconds() / 60.0
-                    if age_m < min_age_m:
-                        print(f"[SKIP] Published snapshot is {age_m:.1f}m old (< {min_age_m}m threshold).")
-                        return
-            except Exception:
-                pass
     now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     now_tag = now_utc.strftime("%Y%m%d_%H%M%S")
+    burst_tick = "--burst-tick" in sys.argv
+
+    if burst_tick:
+        if now_iso < SAIL_AWAY_BURST_START_UTC:
+            print(f"[BURST WAIT] {now_iso} is before {SAIL_AWAY_BURST_START_UTC} (3:00 PM PST).")
+            return
+        if now_iso > SAIL_AWAY_BURST_END_UTC:
+            print(f"[BURST DONE] Past {SAIL_AWAY_BURST_END_UTC} ceiling — back to 15-min schedule.")
+            return
+        if SAIL_AWAY_DONE_PATH.exists():
+            print("[BURST DONE] Encore already cleared Angels Gate into open water — back to 15-min schedule.")
+            return
+
+    if not _acquire_lock():
+        print("[SKIP] Another collector tick is currently active.")
+        return
+
+    try:
+        _run_locked(now_utc, now_iso, now_tag, burst_tick)
+    finally:
+        _release_lock()
+
+
+def _run_locked(now_utc: datetime.datetime, now_iso: str, now_tag: str, burst_tick: bool):
+    if burst_tick:
+        prev_pub, age_m = _read_published_snapshot(now_utc)
+        ais = fetch_ais()
+        cam, cam_bytes = fetch_bridge_cam(now_tag)
+        cam_is_new = bool(cam.get("new_frame"))
+        prev_gen = (prev_pub or {}).get("generated_at", "")
+        rollover_needed = bool(now_iso >= CRUISE_START_UTC and prev_gen < CRUISE_START_UTC)
+        stale_10m = bool(age_m >= 10.0 or prev_pub is None)
+        ais_changed = _ais_moved(ais, ((prev_pub or {}).get("ship") or {}).get("ais") or {})
+
+        if not (cam_is_new or rollover_needed or stale_10m or ais_changed):
+            print(f"[BURST IDLE] {now_iso} | Cam unchanged & ship stationary (snapshot {age_m:.1f}m old).")
+            return
+
+        if "--publish" in sys.argv:
+            git_sync()
+            prev_pub, age_m = _read_published_snapshot(now_utc)
+            stale_10m = bool(age_m >= 10.0 or prev_pub is None)
+    else:
+        if "--publish" in sys.argv:
+            git_sync()
+        prev_pub, age_m = _read_published_snapshot(now_utc)
+        if "--if-stale" in sys.argv:
+            idx = sys.argv.index("--if-stale")
+            min_age_m = float(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) else 12.0
+            if prev_pub is not None and age_m < min_age_m:
+                print(f"[SKIP] Published snapshot is {age_m:.1f}m old (< {min_age_m}m threshold).")
+                return
+        ais = fetch_ais()
+        cam, cam_bytes = fetch_bridge_cam(now_tag)
+        cam_is_new = bool(cam.get("new_frame"))
+        rollover_needed = False
+        stale_10m = True
+        ais_changed = True
 
     conn = init_db()
     cur = conn.cursor()
 
     active_day = get_active_day(now_utc)
-    ais = fetch_ais()
-    cam = fetch_bridge_cam(now_tag)
 
     # Determine family location: pre-cruise (Days 1-2) = hotel; embarkation morning / disembarkation = port; cruise = live ship AIS
     pst_now = now_utc - datetime.timedelta(hours=8)
@@ -1048,8 +1204,8 @@ def run():
     ship_lat = ais.get("lat") or active_day["lat"]
     ship_lon = ais.get("lon") or active_day["lon"]
 
-    # Record AIS track point
-    if ais.get("status") == "live":
+    # Record AIS track point (in burst mode, only when ship moved, 10m elapsed, or boarding rollover)
+    if ais.get("status") == "live" and (not burst_tick or ais_changed or stale_10m or rollover_needed):
         cur.execute(
             """INSERT INTO ais_track (collected_at, seen_at, lat, lon, sog, cog, heading, destination, eta, source)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
@@ -1057,62 +1213,146 @@ def run():
              ais.get("cog"), ais.get("heading"), ais.get("destination"), ais.get("eta"), ais.get("source"))
         )
 
-    # Weather + Marine for family location & ship location
-    family_wx = fetch_weather_and_marine(family_lat, family_lon, "America/Los_Angeles")
-    ship_wx = fetch_weather_and_marine(ship_lat, ship_lon, "America/Los_Angeles")
+    fast_reuse = bool(burst_tick and prev_pub is not None and not stale_10m)
+    if fast_reuse:
+        family_wx = prev_pub.get("family_conditions") or {}
+        ship_wx = {
+            "weather": (prev_pub.get("ship") or {}).get("weather"),
+            "marine": (prev_pub.get("ship") or {}).get("marine"),
+        }
+        port_conditions = prev_pub.get("ports") or []
+        buoys = prev_pub.get("buoys") or []
+        undersea = prev_pub.get("undersea") or {}
+        senses = prev_pub.get("senses") or {}
+        storms = prev_pub.get("storms") or {}
+        predictive_path = prev_pub.get("predictive_path") or []
+        space_weather = prev_pub.get("space_weather") or {}
+        radar = prev_pub.get("radar") or {}
+        alerts = prev_pub.get("alerts") or []
+        concerns = prev_pub.get("concerns") or []
+        happening_now = prev_pub.get("happening_now") or []
+        earthquakes_block = prev_pub.get("earthquakes") or {
+            "total_corridor": 0, "max_mag": 0, "strongest": [], "nearest": [],
+            "geometry": None, "daily": [], "all": [], "error": None,
+        }
+        quakes = earthquakes_block.get("all") or []
+        if rollover_needed:
+            fw = family_wx.get("weather") or {}
+            fm = family_wx.get("marine") or {}
+            cur.execute(
+                """INSERT INTO snapshots (collected_at, trip_day, family_lat, family_lon, ship_lat, ship_lon,
+                   temp_f, wave_ft, swell_period_s, wind_mph, pressure_hpa, quake_count, alert_count, payload_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    now_iso, active_day["day"], family_lat, family_lon, ship_lat, ship_lon,
+                    fw.get("temperature_2m"), fm.get("wave_height"), fm.get("swell_wave_period"),
+                    fw.get("wind_speed_10m"), fw.get("surface_pressure"), len(quakes), len(alerts), None,
+                )
+            )
+        conn.commit()
+    else:
+        # Weather + Marine for family location & ship location
+        family_wx = fetch_weather_and_marine(family_lat, family_lon, "America/Los_Angeles")
+        ship_wx = fetch_weather_and_marine(ship_lat, ship_lon, "America/Los_Angeles")
 
-    # Port weather snapshots
-    port_conditions = []
-    for pt in PORTS:
-        pw = fetch_weather_and_marine(pt["lat"], pt["lon"], pt["tz"])
-        port_conditions.append({
-            **pt,
-            "weather": pw.get("weather"),
-            "marine": pw.get("marine"),
-            "daily": pw.get("daily"),
-        })
+        # Port weather snapshots
+        port_conditions = []
+        for pt in PORTS:
+            pw = fetch_weather_and_marine(pt["lat"], pt["lon"], pt["tz"])
+            port_conditions.append({
+                **pt,
+                "weather": pw.get("weather"),
+                "marine": pw.get("marine"),
+                "daily": pw.get("daily"),
+            })
 
-    buoys = fetch_buoys()
-    undersea = fetch_undersea_and_tides()
-    senses = fetch_senses()
-    storms = fetch_storms_and_tsunami()
-    predictive_path = fetch_predictive_path()
-    space_weather = fetch_space_weather()
-    radar = fetch_radar_meta()
-    quakes, quake_err = fetch_earthquakes(family_lat, family_lon, ship_lat, ship_lon)
-    alerts = fetch_nws_alerts(33.8553, -118.3907)  # Always monitor SoCal coastal alerts
-    concerns = build_concerns(quakes, alerts, predictive_path, storms)
-    happening_now = fetch_happening_now(active_day["news_query"])
+        buoys = fetch_buoys()
+        undersea = fetch_undersea_and_tides()
+        senses = fetch_senses()
+        storms = fetch_storms_and_tsunami()
+        predictive_path = fetch_predictive_path()
+        space_weather = fetch_space_weather()
+        radar = fetch_radar_meta()
+        quakes, quake_err = fetch_earthquakes(family_lat, family_lon, ship_lat, ship_lon)
+        alerts = fetch_nws_alerts(33.8553, -118.3907)  # Always monitor SoCal coastal alerts
+        concerns = build_concerns(quakes, alerts, predictive_path, storms)
+        happening_now = fetch_happening_now(active_day["news_query"])
 
-    # Upsert earthquakes into SQLite (updating revised magnitudes/depths while preserving full history)
-    for q in quakes:
+        # Upsert earthquakes into SQLite (updating revised magnitudes/depths while preserving full history)
+        for q in quakes:
+            cur.execute(
+                """INSERT INTO earthquakes (usgs_id, mag, place, event_time_ms, lat, lon, depth_km, url, tsunami, first_seen)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(usgs_id) DO UPDATE SET
+                     mag=excluded.mag, place=excluded.place, depth_km=excluded.depth_km, tsunami=excluded.tsunami""",
+                (q["id"], q["mag"], q["place"], q["time_ms"], q["lat"], q["lon"], q["depth_km"], q["url"], q["tsunami"], now_iso)
+            )
+        # Also persist full enriched quake archive JSON on disk so nothing is ever lost
+        (DATA_DIR / "quakes_archive.json").write_text(
+            json.dumps({"updated_at": now_iso, "count": len(quakes), "quakes": quakes}, indent=2),
+            encoding="utf-8",
+        )
+
+        # Snapshot summary into SQLite
+        fw = family_wx.get("weather") or {}
+        fm = family_wx.get("marine") or {}
         cur.execute(
-            """INSERT INTO earthquakes (usgs_id, mag, place, event_time_ms, lat, lon, depth_km, url, tsunami, first_seen)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-               ON CONFLICT(usgs_id) DO UPDATE SET
-                 mag=excluded.mag, place=excluded.place, depth_km=excluded.depth_km, tsunami=excluded.tsunami""",
-            (q["id"], q["mag"], q["place"], q["time_ms"], q["lat"], q["lon"], q["depth_km"], q["url"], q["tsunami"], now_iso)
+            """INSERT INTO snapshots (collected_at, trip_day, family_lat, family_lon, ship_lat, ship_lon,
+               temp_f, wave_ft, swell_period_s, wind_mph, pressure_hpa, quake_count, alert_count, payload_json)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                now_iso, active_day["day"], family_lat, family_lon, ship_lat, ship_lon,
+                fw.get("temperature_2m"), fm.get("wave_height"), fm.get("swell_wave_period"),
+                fw.get("wind_speed_10m"), fw.get("surface_pressure"), len(quakes), len(alerts), None,
+            )
         )
-    # Also persist full enriched quake archive JSON on disk so nothing is ever lost
-    (DATA_DIR / "quakes_archive.json").write_text(
-        json.dumps({"updated_at": now_iso, "count": len(quakes), "quakes": quakes}, indent=2),
-        encoding="utf-8",
-    )
+        conn.commit()
 
-    # Snapshot summary into SQLite
-    fw = family_wx.get("weather") or {}
-    fm = family_wx.get("marine") or {}
-    cur.execute(
-        """INSERT INTO snapshots (collected_at, trip_day, family_lat, family_lon, ship_lat, ship_lon,
-           temp_f, wave_ft, swell_period_s, wind_mph, pressure_hpa, quake_count, alert_count, payload_json)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-        (
-            now_iso, active_day["day"], family_lat, family_lon, ship_lat, ship_lon,
-            fw.get("temperature_2m"), fm.get("wave_height"), fm.get("swell_wave_period"),
-            fw.get("wind_speed_10m"), fw.get("surface_pressure"), len(quakes), len(alerts), None,
-        )
-    )
-    conn.commit()
+        # Daily seismic histogram (bucketed by PST UTC-8 voyage date, matching get_active_day)
+        quake_by_day = {}
+        for q in quakes:
+            tms = q.get("time_ms")
+            if tms:
+                dkey = datetime.datetime.fromtimestamp((tms - 8 * 3600 * 1000) / 1000, tz=datetime.timezone.utc).strftime("%Y-%m-%d")
+            else:
+                dkey = (q.get("time_iso") or "")[:10]
+            if not dkey:
+                continue
+            b = quake_by_day.setdefault(dkey, {"date": dkey, "count": 0, "max_mag": 0.0})
+            b["count"] += 1
+            if q["mag"] > b["max_mag"]:
+                b["max_mag"] = q["mag"]
+        seismic_daily = [quake_by_day[k] for k in sorted(quake_by_day.keys())]
+
+        # Sort quakes: highlight closest/largest + compute Hotel vs Epicenter vs Port vs Planned Route geometry
+        quakes_by_mag = sorted(quakes, key=lambda x: x["mag"], reverse=True)
+        nearest_quakes = sorted(quakes, key=lambda x: x["dist_hotel_km"])
+        mainshock = quakes_by_mag[0] if quakes_by_mag else None
+        near_15 = [q for q in quakes if q["dist_hotel_km"] <= 15]
+        near_30 = [q for q in quakes if q["dist_hotel_km"] <= 30]
+        near_50 = [q for q in quakes if q["dist_hotel_km"] <= 50]
+        seismic_geometry = None
+        if mainshock:
+            seismic_geometry = {
+                "mainshock": mainshock,
+                "hotel": {"name": "Holiday Inn Express Hermosa Beach", "lat": 33.8553, "lon": -118.3907},
+                "port": {"name": "Port of LA World Cruise Center", "lat": 33.7490, "lon": -118.2775},
+                "closest_route_pt": mainshock.get("closest_route_pt"),
+                "within_15km_hotel": len(near_15),
+                "within_30km_hotel": len(near_30),
+                "within_50km_hotel": len(near_50),
+                "hotel_swarm_list": sorted(near_30, key=lambda x: x["time_ms"] or 0, reverse=True),
+            }
+        earthquakes_block = {
+            "total_corridor": len(quakes),
+            "max_mag": quakes_by_mag[0]["mag"] if quakes_by_mag else 0,
+            "strongest": quakes_by_mag[:20],
+            "nearest": nearest_quakes[:20],
+            "geometry": seismic_geometry,
+            "daily": seismic_daily,
+            "all": quakes,
+            "error": quake_err,
+        }
 
     # Read back history for dashboard charts & track breadcrumbs (time order, one row per collection time)
     ais_all = {}
@@ -1126,6 +1366,8 @@ def run():
             "collected_at": r[0], "trip_day": r[1], "temp_f": r[2], "wave_ft": r[3],
             "swell_period_s": r[4], "wind_mph": r[5], "pressure_hpa": r[6], "quake_count": r[7]
         }
+    conn.close()
+
     ais_history = [p for k, p in ais_all.items() if k >= CRUISE_START_UTC]
     inbound_ais = [p for k, p in ais_all.items() if k < CRUISE_START_UTC]
     snapshot_history = [s for k, s in snaps_all.items() if k >= CRUISE_START_UTC]
@@ -1143,47 +1385,10 @@ def run():
     cam_frames = sorted([f for f in CAM_DIR.glob("encore_*.jpg")])
     cruise_frames = [f for f in cam_frames if f.stem.replace("encore_", "") >= CRUISE_START_TAG]
     inbound_frames = [f for f in cam_frames if f.stem.replace("encore_", "") < CRUISE_START_TAG]
-    # Bow-cam timelapse for this cruise (rolling last 96 = about a day at 15-minute spacing)
-    cam_timelapse = [frame_entry(cf) for cf in cruise_frames[-96:]]
+    # Bow-cam timelapse for this cruise (rolling last 144 keeps sail-away burst + ~30h of 15-min frames)
+    cam_timelapse = [frame_entry(cf) for cf in cruise_frames[-144:]]
     # Encore's previous sailing coming in to San Pedro, kept as its own short timelapse
     cam_timelapse_inbound = [frame_entry(cf) for cf in inbound_frames]
-
-    # Daily seismic histogram (bucketed by PST UTC-8 voyage date, matching get_active_day)
-    quake_by_day = {}
-    for q in quakes:
-        tms = q.get("time_ms")
-        if tms:
-            dkey = datetime.datetime.fromtimestamp((tms - 8 * 3600 * 1000) / 1000, tz=datetime.timezone.utc).strftime("%Y-%m-%d")
-        else:
-            dkey = (q.get("time_iso") or "")[:10]
-        if not dkey:
-            continue
-        b = quake_by_day.setdefault(dkey, {"date": dkey, "count": 0, "max_mag": 0.0})
-        b["count"] += 1
-        if q["mag"] > b["max_mag"]:
-            b["max_mag"] = q["mag"]
-    seismic_daily = [quake_by_day[k] for k in sorted(quake_by_day.keys())]
-    conn.close()
-
-    # Sort quakes: highlight closest/largest + compute Hotel vs Epicenter vs Port vs Planned Route geometry
-    quakes_by_mag = sorted(quakes, key=lambda x: x["mag"], reverse=True)
-    nearest_quakes = sorted(quakes, key=lambda x: x["dist_hotel_km"])
-    mainshock = quakes_by_mag[0] if quakes_by_mag else None
-    near_15 = [q for q in quakes if q["dist_hotel_km"] <= 15]
-    near_30 = [q for q in quakes if q["dist_hotel_km"] <= 30]
-    near_50 = [q for q in quakes if q["dist_hotel_km"] <= 50]
-    seismic_geometry = None
-    if mainshock:
-        seismic_geometry = {
-            "mainshock": mainshock,
-            "hotel": {"name": "Holiday Inn Express Hermosa Beach", "lat": 33.8553, "lon": -118.3907},
-            "port": {"name": "Port of LA World Cruise Center", "lat": 33.7490, "lon": -118.2775},
-            "closest_route_pt": mainshock.get("closest_route_pt"),
-            "within_15km_hotel": len(near_15),
-            "within_30km_hotel": len(near_30),
-            "within_50km_hotel": len(near_50),
-            "hotel_swarm_list": sorted(near_30, key=lambda x: x["time_ms"] or 0, reverse=True),
-        }
 
     payload = {
         "generated_at": now_iso,
@@ -1222,7 +1427,7 @@ def run():
                 "src": "/cam/latest.jpg",
                 "live_url": "https://www.ncl.com/shipcams/encorecam/fullsize.jpg",
                 "page_url": "https://www.cruisingearth.com/ship-webcams/norwegian-cruise-line/norwegian-encore/",
-                "notes": "NCL updates it about every 5 minutes. We keep a picture every 15 minutes for the timelapse. In San Pedro it looks out over the harbor; at sail-away it shows the Main Channel ahead.",
+                "notes": "NCL updates it about every 5 minutes. During sail-away we check every minute until Encore clears Angels Gate into open water, then keep one picture every 15 minutes for the rest of the voyage.",
             },
             {
                 "id": "port-la-main",
@@ -1315,16 +1520,7 @@ def run():
         "predictive_path": predictive_path,
         "concerns": concerns,
         "alerts": alerts,
-        "earthquakes": {
-            "total_corridor": len(quakes),
-            "max_mag": quakes_by_mag[0]["mag"] if quakes_by_mag else 0,
-            "strongest": quakes_by_mag[:20],
-            "nearest": nearest_quakes[:20],
-            "geometry": seismic_geometry,
-            "daily": seismic_daily,
-            "all": quakes,
-            "error": quake_err,
-        },
+        "earthquakes": earthquakes_block,
         "happening_now": happening_now,
         "history": {
             "cruise_start_utc": CRUISE_START_UTC,
@@ -1340,17 +1536,50 @@ def run():
 
     json_text = json.dumps(payload, indent=2)
     OUT_JSON.write_text(json_text, encoding="utf-8")
-    latest_bytes = WEB_CAM_LATEST.read_bytes() if WEB_CAM_LATEST.exists() else None
+    if cam_bytes is not None:
+        WEB_CAM_LATEST.write_bytes(cam_bytes)
+        latest_bytes = cam_bytes
+    else:
+        latest_bytes = WEB_CAM_LATEST.read_bytes() if WEB_CAM_LATEST.exists() else None
+
+    mode_tag = "BURST-FAST" if fast_reuse else ("BURST-FULL" if burst_tick else "OK")
     print(
-        f"[OK] {now_iso} | Day {active_day['day']}/10 | "
+        f"[{mode_tag}] {now_iso} | Day {active_day['day']}/10 | "
         f"AIS: {ais.get('lat')},{ais.get('lon')} ({ais.get('sog')} kn) | "
-        f"Cam: {cam.get('status')} ({cam.get('bytes', 0)}B) | "
+        f"Cam: {cam.get('status')} new={cam_is_new} ({cam.get('bytes', 0)}B) | "
         f"Quakes: {len(quakes)} (max M{payload['earthquakes']['max_mag']}) | "
         f"Alerts: {len(alerts)} | News: {len(happening_now)} | Saved -> {OUT_JSON}"
     )
 
     if "--publish" in sys.argv:
         publish_live_data(now_iso, json_text, latest_bytes)
+
+    if (
+        burst_tick
+        and now_iso >= SAIL_AWAY_OPEN_WATER_EARLIEST_UTC
+        and ais.get("status") == "live"
+        and ais.get("lat") is not None
+        and float(ais["lat"]) <= ANGELS_GATE_CLEAR_LAT
+        and float(ais.get("sog") or 0.0) >= 4.0
+        and (cam_is_new or float(ais["lat"]) <= 33.6750)
+    ):
+        SAIL_AWAY_DONE_PATH.write_text(
+            json.dumps(
+                {
+                    "completed_at": now_iso,
+                    "lat": ais["lat"],
+                    "lon": ais.get("lon"),
+                    "sog": ais.get("sog"),
+                    "heading": ais.get("heading"),
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        print(
+            f"[SAIL-AWAY COMPLETE] {now_iso} | Encore cleared Angels Gate into open water "
+            f"({ais['lat']}, {ais.get('lon')} @ {ais.get('sog')} kn) — back to 15-min schedule."
+        )
 
 
 def publish_live_data(now_iso: str, json_text: str, latest_bytes: bytes | None):
@@ -1377,13 +1606,10 @@ def publish_live_data(now_iso: str, json_text: str, latest_bytes: bytes | None):
             shutil.copy2(f, dst)
 
     try:
-        subprocess.run(["git", "-C", str(ROOT), "add", "docs/data/voyage-data.json", "docs/cam"], check=True)
-        diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet"])
+        _git("add", "docs/data/voyage-data.json", "docs/cam", check=True)
+        diff = _git("diff", "--cached", "--quiet")
         if diff.returncode != 0:
-            subprocess.run(
-                ["git", "-C", str(ROOT), "commit", "-m", f"data(auto): telemetry snapshot {now_iso}"],
-                check=True,
-            )
+            _git("commit", "-m", f"data(auto): telemetry snapshot {now_iso}", check=True)
             for attempt in range(3):
                 push = _git("push", "origin", "main")
                 if push.returncode == 0:
@@ -1401,4 +1627,11 @@ def publish_live_data(now_iso: str, json_text: str, latest_bytes: bytes | None):
 
 
 if __name__ == "__main__":
+    if sys.stdout is None or sys.stderr is None:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        log_fh = open(DATA_DIR / "collector.log", "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None:
+            sys.stdout = log_fh
+        if sys.stderr is None:
+            sys.stderr = log_fh
     run()

@@ -264,7 +264,7 @@ export default function App() {
   useEffect(() => {
     if (!data || initTlRef.current) return;
     initTlRef.current = true;
-    if (cruiseTlLen <= 1 && inboundTlLen > 1) {
+    if (cruiseTlLen === 0 && inboundTlLen > 1) {
       setTlScope('inbound');
       setTlScrubIndex(inboundTlLen - 1);
       inboundAtTailRef.current = true;
@@ -272,10 +272,15 @@ export default function App() {
   }, [data, cruiseTlLen, inboundTlLen]);
 
   useEffect(() => {
-    if (tlScope === 'inbound' && !tlPlaying && inboundAtTailRef.current && inboundTlLen > 1) {
-      setTlScrubIndex(inboundTlLen - 1);
+    if (tlScope === 'inbound' && !tlPlaying && inboundAtTailRef.current) {
+      if (cruiseTlLen > 0) {
+        setTlScope('cruise');
+        setTlScrubIndex(null);
+      } else if (inboundTlLen > 1) {
+        setTlScrubIndex(inboundTlLen - 1);
+      }
     }
-  }, [inboundTlLen, tlScope, tlPlaying]);
+  }, [cruiseTlLen, inboundTlLen, tlScope, tlPlaying]);
 
   useEffect(() => {
     const frames = tlFrames;
@@ -306,10 +311,20 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const BURST_START_MS = Date.UTC(2026, 10, 29, 22, 55, 0); // 2:55 PM PST Nov 29
+    const BURST_END_MS = Date.UTC(2026, 10, 30, 1, 40, 0); // 5:40 PM PST Nov 29
+    let lastCheck = Date.now();
     loadSnapshot();
-    const id = setInterval(() => {
-      if (!document.hidden) loadSnapshot({ onlyIfNewer: true });
-    }, 5 * 60 * 1000);
+    const tick = () => {
+      if (document.hidden) return;
+      const nowMs = Date.now();
+      const inBurst = nowMs >= BURST_START_MS && nowMs <= BURST_END_MS;
+      if (inBurst || nowMs - lastCheck >= 5 * 60 * 1000) {
+        lastCheck = nowMs;
+        loadSnapshot({ onlyIfNewer: true });
+      }
+    };
+    const id = setInterval(tick, 60 * 1000);
     return () => clearInterval(id);
   }, [loadSnapshot]);
 

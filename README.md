@@ -29,7 +29,7 @@ The old copy-paste deploy has been removed from `CURSOR_HANDOFF.md`. If it reapp
 - Also served at https://cruise-tracker-565.netlify.app
 - GitHub Pages serves the same `docs/` folder at https://dunker007.github.io/cruise-tracker/ — that is not the custom domain, and it does not build the app
 - Local preview: http://127.0.0.1:5178 only. Never bind `0.0.0.0`
-- Repo on this machine: `C:\Repos\Cruise Tracker\cruise-tracker`
+- Repo on `LuxRig`: `C:\Repos\cruise-tracker`
 - Remote: https://github.com/Dunker007/cruise-tracker
 
 `CURSOR_HANDOFF.md` is an older note. Sections 5 and 8 of that file now point here. If they ever contain a copy command or a DNS change again, do not run them. Use this file, `ROADMAP.md`, `SESSION-2026-11-28.md`, and `SESSION-2026-11-29.md`.
@@ -101,7 +101,7 @@ To change the page:
 6. Delete an old `docs/assets/index-*` file only after `docs/index.html` no longer names it. If the CSS hash did not change, leave that CSS file in place.
 7. Commit the changed files under `web/src`, `docs/index.html`, and those asset files by name. Push `main`.
 
-`.github/workflows/collector.yml` (`7,22,37,52 * * * *`) runs `collect.py --publish --if-stale 11` in GitHub Actions through 7 Dec 2026 (hydrating prior inbound + cruise history from `docs/` via `hydrate_from_published`, and skipping if `LuxRig`’s `DLX-CruiseTracker-Collector` already published within 11 minutes). Do not start extra collector loops. The repo on `LuxRig` is `C:\Repos\Cruise Tracker\cruise-tracker`, not `C:\Repos\cruise-tracker`.
+`.github/workflows/collector.yml` (`7,22,37,52 * * * *`) runs `collect.py --publish --if-stale 11` in GitHub Actions through 7 Dec 2026 (hydrating prior inbound + cruise history from `docs/` via `hydrate_from_published`, and skipping if `LuxRig`’s `DLX-CruiseTracker-Collector` already published within 11 minutes). During Day 3 sail-away (`15:00 PST` until Encore clears Angels Gate `lat <= 33.700°N` into open water, ceiling `17:30 PST`), `DLX-CruiseTracker-SailAwayBurst` runs `collect.py --burst-tick --publish` once per minute with SHA-256 bow-cam deduplication and AIS delta gating, then hands seamlessly back to the 15-minute task. The repo on `LuxRig` is `C:\Repos\cruise-tracker`.
 
 ## Do not commit
 
