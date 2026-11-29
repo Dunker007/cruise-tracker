@@ -2,6 +2,8 @@
 
 This is the entry note for any agent opening `Dunker007/cruise-tracker`. The page follows Heather and Dan on the Norwegian Encore, 27 Nov–6 Dec 2026. The live site is already public.
 
+The way of working is `.cursor/rules/crash-building.mdc`. It was rewritten at the close of 28 Nov from the full day. Follow it, then use this file for the facts.
+
 ## Stop
 
 If the command you are about to run is one of these, do not run it.
@@ -103,7 +105,7 @@ The scheduled task `DLX-CruiseTracker-Collector` already runs `collect.py --publ
 - `data/voyage.db`
 - `data/quakes_archive.json`
 - `data/cam_archive/`
-- `.cursor/`
+- `.cursor/` except `.cursor/rules/crash-building.mdc`, which is the process and belongs on `main`
 - `.agents/`
 - `web/dist/` (gitignored)
 

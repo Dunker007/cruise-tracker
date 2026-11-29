@@ -4,7 +4,7 @@ No roadmap file existed before 28 Nov 2026. This is the working one. The trip en
 
 ## Done
 
-The public page is up at https://cruise.dlxstudios.ai with a real certificate, Netlify publishing `docs/` from `main`, and the collector refreshing voyage data and the bow cam.
+The public page is up at https://cruise.dlxstudios.ai with a real certificate, Netlify publishing `docs/` from `main`, and the collector refreshing voyage data and the bow cam. The crash-build rule in `.cursor/rules/crash-building.mdc` is the process for the rest of the voyage.
 
 The widescreen page has the 45% map, the legend between the map and the bow cam, the voyage block, and the four-tile group (Today, Tonight, Tomorrow, Happening Now). The hotel dot, the quake-zone ring, the title line, and the plain-language labels are in place. Expired weather alerts drop off by themselves.
 
