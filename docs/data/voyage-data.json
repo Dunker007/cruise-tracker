@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T17:11:57Z",
+  "generated_at": "2026-11-29T17:29:45Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Voyage",
@@ -137,76 +137,208 @@
     ],
     "route_waypoints": [
       [
-        33.749,
-        -118.277
+        33.746,
+        -118.276
       ],
       [
-        33.3,
-        -118.45
+        33.7365,
+        -118.275
       ],
       [
-        32.2,
+        33.72,
+        -118.268
+      ],
+      [
+        33.705,
+        -118.252
+      ],
+      [
+        33.655,
+        -118.253
+      ],
+      [
+        33.52,
+        -118.235
+      ],
+      [
+        33.34,
+        -118.175
+      ],
+      [
+        32.95,
+        -117.95
+      ],
+      [
+        32.42,
         -117.65
       ],
       [
-        30.5,
-        -116.8
+        31.75,
+        -117.28
       ],
       [
-        28.5,
-        -116.0
+        30.35,
+        -116.55
       ],
       [
-        26.5,
-        -114.6
+        28.95,
+        -115.98
       ],
       [
-        24.5,
-        -112.5
+        28.15,
+        -115.78
       ],
       [
-        22.88,
+        27.45,
+        -115.2
+      ],
+      [
+        26.1,
+        -113.65
+      ],
+      [
+        24.55,
+        -112.35
+      ],
+      [
+        23.45,
+        -110.65
+      ],
+      [
+        22.835,
+        -110.03
+      ],
+      [
+        22.84,
         -109.91
       ],
       [
-        22.85,
-        -108.2
+        22.88,
+        -109.904
       ],
       [
-        23.2,
-        -106.42
+        22.845,
+        -109.885
       ],
       [
-        21.9,
-        -105.9
+        22.92,
+        -108.9
       ],
       [
-        20.65,
-        -105.24
+        23.08,
+        -107.4
       ],
       [
-        21.6,
-        -107.2
+        23.168,
+        -106.455
       ],
       [
-        23.2,
-        -110.6
+        23.194,
+        -106.421
       ],
       [
-        26.0,
-        -114.2
+        23.168,
+        -106.455
       ],
       [
-        29.5,
-        -116.5
+        22.35,
+        -106.15
       ],
       [
-        32.4,
-        -117.8
+        21.45,
+        -105.85
       ],
       [
-        33.749,
-        -118.277
+        20.78,
+        -105.7
+      ],
+      [
+        20.635,
+        -105.63
+      ],
+      [
+        20.648,
+        -105.38
+      ],
+      [
+        20.6534,
+        -105.242
+      ],
+      [
+        20.648,
+        -105.38
+      ],
+      [
+        20.58,
+        -105.78
+      ],
+      [
+        21.25,
+        -107.1
+      ],
+      [
+        22.65,
+        -109.95
+      ],
+      [
+        23.5,
+        -110.95
+      ],
+      [
+        24.55,
+        -112.55
+      ],
+      [
+        26.2,
+        -114.05
+      ],
+      [
+        27.55,
+        -115.45
+      ],
+      [
+        28.3,
+        -115.95
+      ],
+      [
+        29.43,
+        -116.36
+      ],
+      [
+        30.98,
+        -117.03
+      ],
+      [
+        31.89,
+        -117.43
+      ],
+      [
+        32.6,
+        -117.74
+      ],
+      [
+        33.25,
+        -118.08
+      ],
+      [
+        33.56,
+        -118.195
+      ],
+      [
+        33.66,
+        -118.235
+      ],
+      [
+        33.705,
+        -118.252
+      ],
+      [
+        33.722,
+        -118.268
+      ],
+      [
+        33.746,
+        -118.276
       ]
     ]
   },
@@ -236,19 +368,16 @@
       "lat": 33.74369,
       "lon": -118.27647,
       "sog": 0,
-      "cog": 266,
+      "cog": 175.9,
       "heading": 206,
       "destination": "US LAX",
       "eta": "11-29 13:30",
-      "seen": "2026-11-29T17:09:24Z",
-      "source": "aishub",
+      "seen": "2026-11-29T17:27:24Z",
+      "source": "aisstream",
       "status": "live"
     },
     "bridge_cam": {
-      "status": "ok",
-      "bytes": 106521,
-      "path": "/cam/latest.jpg",
-      "captured_at": "20261129_171157"
+      "status": "empty"
     },
     "cam_frame_count": 0,
     "cam_timelapse": [],
@@ -408,22 +537,22 @@
     ],
     "cruise_start_utc": "2026-11-29T23:00:00Z",
     "weather": {
-      "time": "2026-11-29T09:00",
+      "time": "2026-11-29T09:15",
       "interval": 900,
       "temperature_2m": 62.4,
       "relative_humidity_2m": 71,
-      "apparent_temperature": 62.8,
+      "apparent_temperature": 62.4,
       "is_day": 1,
       "precipitation": 0.0,
       "weather_code": 3,
-      "cloud_cover": 88,
-      "surface_pressure": 1015.1,
-      "wind_speed_10m": 1.1,
-      "wind_direction_10m": 24,
-      "wind_gusts_10m": 2.0
+      "cloud_cover": 89,
+      "surface_pressure": 1015.2,
+      "wind_speed_10m": 2.2,
+      "wind_direction_10m": 32,
+      "wind_gusts_10m": 2.7
     },
     "marine": {
-      "time": "2026-11-29T09:00",
+      "time": "2026-11-29T09:15",
       "interval": 900,
       "wave_height": 3.018,
       "wave_direction": 263,
@@ -531,22 +660,22 @@
   ],
   "family_conditions": {
     "weather": {
-      "time": "2026-11-29T09:00",
+      "time": "2026-11-29T09:15",
       "interval": 900,
       "temperature_2m": 62.4,
       "relative_humidity_2m": 71,
-      "apparent_temperature": 62.8,
+      "apparent_temperature": 62.4,
       "is_day": 1,
       "precipitation": 0.0,
       "weather_code": 3,
-      "cloud_cover": 88,
-      "surface_pressure": 1015.1,
-      "wind_speed_10m": 1.1,
-      "wind_direction_10m": 24,
-      "wind_gusts_10m": 2.0
+      "cloud_cover": 89,
+      "surface_pressure": 1015.2,
+      "wind_speed_10m": 2.2,
+      "wind_direction_10m": 32,
+      "wind_gusts_10m": 2.7
     },
     "marine": {
-      "time": "2026-11-29T09:00",
+      "time": "2026-11-29T09:15",
       "interval": 900,
       "wave_height": 3.018,
       "wave_direction": 263,
@@ -567,18 +696,18 @@
         "2026-12-03"
       ],
       "temperature_2m_max": [
-        71.2,
+        71.7,
         67.5,
-        65.6,
-        68.0,
-        68.6
+        63.9,
+        69.6,
+        67.3
       ],
       "temperature_2m_min": [
         52.6,
         60.5,
-        59.4,
-        59.2,
-        61.1
+        57.8,
+        58.7,
+        61.6
       ],
       "sunrise": [
         "2026-11-29T06:38",
@@ -595,11 +724,11 @@
         "2026-12-03T16:44"
       ],
       "uv_index_max": [
+        3.95,
+        2.85,
+        0.35,
         3.85,
-        3.55,
-        0.55,
-        3.9,
-        3.65
+        3.35
       ],
       "precipitation_probability_max": [
         10,
@@ -609,10 +738,10 @@
         55
       ],
       "weather_code": [
-        61,
-        63,
-        95,
         53,
+        63,
+        82,
+        61,
         51
       ]
     }
@@ -626,22 +755,22 @@
       "tz": "America/Los_Angeles",
       "day": "Day 2 (Nov 28)",
       "weather": {
-        "time": "2026-11-29T09:00",
+        "time": "2026-11-29T09:15",
         "interval": 900,
-        "temperature_2m": 60.4,
+        "temperature_2m": 61.0,
         "relative_humidity_2m": 81,
-        "apparent_temperature": 60.0,
+        "apparent_temperature": 61.2,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 3,
         "cloud_cover": 100,
-        "surface_pressure": 1011.8,
-        "wind_speed_10m": 4.1,
-        "wind_direction_10m": 90,
-        "wind_gusts_10m": 4.7
+        "surface_pressure": 1011.9,
+        "wind_speed_10m": 3.4,
+        "wind_direction_10m": 85,
+        "wind_gusts_10m": 4.0
       },
       "marine": {
-        "time": "2026-11-29T09:00",
+        "time": "2026-11-29T09:15",
         "interval": 900,
         "wave_height": 2.69,
         "wave_direction": 256,
@@ -662,18 +791,18 @@
           "2026-12-03"
         ],
         "temperature_2m_max": [
-          69.2,
-          64.7,
-          65.7,
-          65.9,
-          67.9
+          70.2,
+          65.1,
+          63.5,
+          69.5,
+          66.8
         ],
         "temperature_2m_min": [
           51.9,
           58.1,
-          58.1,
-          59.4,
-          61.4
+          58.0,
+          58.3,
+          62.0
         ],
         "sunrise": [
           "2026-11-29T06:38",
@@ -690,11 +819,11 @@
           "2026-12-03T16:44"
         ],
         "uv_index_max": [
-          3.9,
-          3.3,
-          0.5,
+          3.95,
+          3.35,
+          0.3,
           3.85,
-          3.65
+          3.2
         ],
         "precipitation_probability_max": [
           19,
@@ -706,8 +835,8 @@
         "weather_code": [
           53,
           65,
-          81,
-          53,
+          82,
+          61,
           51
         ]
       }
@@ -720,22 +849,22 @@
       "tz": "America/Los_Angeles",
       "day": "Day 3 & 10 (Nov 29 / Dec 6)",
       "weather": {
-        "time": "2026-11-29T09:00",
+        "time": "2026-11-29T09:15",
         "interval": 900,
         "temperature_2m": 62.4,
         "relative_humidity_2m": 71,
-        "apparent_temperature": 62.8,
+        "apparent_temperature": 62.4,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 3,
-        "cloud_cover": 88,
-        "surface_pressure": 1015.1,
-        "wind_speed_10m": 1.1,
-        "wind_direction_10m": 24,
-        "wind_gusts_10m": 2.0
+        "cloud_cover": 89,
+        "surface_pressure": 1015.2,
+        "wind_speed_10m": 2.2,
+        "wind_direction_10m": 32,
+        "wind_gusts_10m": 2.7
       },
       "marine": {
-        "time": "2026-11-29T09:00",
+        "time": "2026-11-29T09:15",
         "interval": 900,
         "wave_height": 3.018,
         "wave_direction": 263,
@@ -756,18 +885,18 @@
           "2026-12-03"
         ],
         "temperature_2m_max": [
-          71.2,
+          71.7,
           67.5,
-          65.6,
-          68.0,
-          68.6
+          63.9,
+          69.6,
+          67.3
         ],
         "temperature_2m_min": [
           52.6,
           60.5,
-          59.4,
-          59.2,
-          61.1
+          57.8,
+          58.7,
+          61.6
         ],
         "sunrise": [
           "2026-11-29T06:38",
@@ -784,11 +913,11 @@
           "2026-12-03T16:44"
         ],
         "uv_index_max": [
+          3.95,
+          2.85,
+          0.35,
           3.85,
-          3.55,
-          0.55,
-          3.9,
-          3.65
+          3.35
         ],
         "precipitation_probability_max": [
           10,
@@ -798,10 +927,10 @@
           55
         ],
         "weather_code": [
-          61,
-          63,
-          95,
           53,
+          63,
+          82,
+          61,
           51
         ]
       }
@@ -814,29 +943,29 @@
       "tz": "America/Mazatlan",
       "day": "Day 5 (Dec 1)",
       "weather": {
-        "time": "2026-11-29T10:00",
+        "time": "2026-11-29T10:15",
         "interval": 900,
-        "temperature_2m": 85.6,
+        "temperature_2m": 85.9,
         "relative_humidity_2m": 35,
-        "apparent_temperature": 85.3,
+        "apparent_temperature": 86.1,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 0,
         "surface_pressure": 1015.1,
-        "wind_speed_10m": 4.8,
-        "wind_direction_10m": 126,
-        "wind_gusts_10m": 12.3
+        "wind_speed_10m": 5.4,
+        "wind_direction_10m": 128,
+        "wind_gusts_10m": 13.4
       },
       "marine": {
-        "time": "2026-11-29T10:00",
+        "time": "2026-11-29T10:15",
         "interval": 900,
         "wave_height": 6.234,
         "wave_direction": 277,
         "wave_period": 14.15,
         "swell_wave_height": 5.446,
         "swell_wave_direction": 294,
-        "swell_wave_period": 12.05,
+        "swell_wave_period": 12.0,
         "sea_surface_temperature": 28.4,
         "sea_surface_temp_c": 28.4,
         "sea_surface_temp_f": 83.1
@@ -881,8 +1010,8 @@
           5.8,
           5.8,
           5.85,
-          5.75,
-          5.75
+          5.65,
+          5.7
         ],
         "precipitation_probability_max": [
           0,
@@ -908,22 +1037,22 @@
       "tz": "America/Mazatlan",
       "day": "Day 6 (Dec 2)",
       "weather": {
-        "time": "2026-11-29T10:00",
+        "time": "2026-11-29T10:15",
         "interval": 900,
-        "temperature_2m": 81.2,
-        "relative_humidity_2m": 60,
-        "apparent_temperature": 87.0,
+        "temperature_2m": 81.8,
+        "relative_humidity_2m": 59,
+        "apparent_temperature": 87.7,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 0,
         "surface_pressure": 1014.0,
-        "wind_speed_10m": 1.3,
-        "wind_direction_10m": 218,
-        "wind_gusts_10m": 8.5
+        "wind_speed_10m": 1.8,
+        "wind_direction_10m": 227,
+        "wind_gusts_10m": 9.2
       },
       "marine": {
-        "time": "2026-11-29T10:00",
+        "time": "2026-11-29T10:15",
         "interval": 900,
         "wave_height": 2.822,
         "wave_direction": 215,
@@ -972,10 +1101,10 @@
           "2026-12-03T17:19"
         ],
         "uv_index_max": [
-          5.6,
-          5.65,
           5.7,
           5.65,
+          5.7,
+          5.6,
           5.6
         ],
         "precipitation_probability_max": [
@@ -1002,26 +1131,26 @@
       "tz": "America/Mexico_City",
       "day": "Day 7 (Dec 3)",
       "weather": {
-        "time": "2026-11-29T11:00",
+        "time": "2026-11-29T11:15",
         "interval": 900,
-        "temperature_2m": 79.6,
-        "relative_humidity_2m": 60,
-        "apparent_temperature": 83.9,
+        "temperature_2m": 80.2,
+        "relative_humidity_2m": 59,
+        "apparent_temperature": 85.3,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 3,
-        "cloud_cover": 86,
-        "surface_pressure": 1013.0,
-        "wind_speed_10m": 3.4,
-        "wind_direction_10m": 46,
-        "wind_gusts_10m": 11.6
+        "cloud_cover": 90,
+        "surface_pressure": 1012.8,
+        "wind_speed_10m": 2.7,
+        "wind_direction_10m": 52,
+        "wind_gusts_10m": 11.4
       },
       "marine": {
-        "time": "2026-11-29T11:00",
+        "time": "2026-11-29T11:15",
         "interval": 900,
         "wave_height": 2.559,
         "wave_direction": 280,
-        "wave_period": 14.0,
+        "wave_period": 14.05,
         "swell_wave_height": 2.362,
         "swell_wave_direction": 284,
         "swell_wave_period": 11.9,
@@ -1096,11 +1225,11 @@
       "lat": 33.855,
       "lon": -118.633,
       "status": "live",
-      "observed_utc": "2026-11-29T16:26Z",
+      "observed_utc": "2026-11-29T16:56Z",
       "wave_m": 0.8,
       "wave_ft": 2.6,
-      "dominant_period_s": 11.0,
-      "mean_wave_dir": 260,
+      "dominant_period_s": 12.0,
+      "mean_wave_dir": 249,
       "water_temp_c": 22.5,
       "water_temp_f": 72.5
     },
@@ -1110,11 +1239,11 @@
       "lat": 33.618,
       "lon": -118.317,
       "status": "live",
-      "observed_utc": "2026-11-29T16:26Z",
+      "observed_utc": "2026-11-29T16:56Z",
       "wave_m": 0.9,
       "wave_ft": 3.0,
-      "dominant_period_s": 13.0,
-      "mean_wave_dir": 261,
+      "dominant_period_s": 11.0,
+      "mean_wave_dir": 274,
       "water_temp_c": 22.5,
       "water_temp_f": 72.5
     },
@@ -1124,7 +1253,7 @@
       "lat": 32.499,
       "lon": -118.052,
       "status": "live",
-      "observed_utc": "2026-11-29T16:40Z",
+      "observed_utc": "2026-11-29T16:50Z",
       "wave_m": null,
       "wave_ft": null,
       "dominant_period_s": null,
@@ -1138,11 +1267,11 @@
       "lat": 32.53,
       "lon": -117.431,
       "status": "live",
-      "observed_utc": "2026-11-29T16:26Z",
-      "wave_m": 1.3,
-      "wave_ft": 4.3,
-      "dominant_period_s": 13.0,
-      "mean_wave_dir": 263,
+      "observed_utc": "2026-11-29T16:56Z",
+      "wave_m": 1.2,
+      "wave_ft": 3.9,
+      "dominant_period_s": 14.0,
+      "mean_wave_dir": 280,
       "water_temp_c": 23.0,
       "water_temp_f": 73.4
     }
@@ -1154,8 +1283,8 @@
         "name": "Los Angeles Outer Harbor (San Pedro)",
         "lat": 33.72,
         "lon": -118.272,
-        "water_level_ft": 4.887,
-        "observed_utc": "2026-11-29 17:00",
+        "water_level_ft": 5.021,
+        "observed_utc": "2026-11-29 17:18",
         "status": "live"
       },
       {
@@ -1163,8 +1292,8 @@
         "name": "Santa Monica Pier (Near Hermosa)",
         "lat": 34.0083,
         "lon": -118.5,
-        "water_level_ft": 4.879,
-        "observed_utc": "2026-11-29 17:06",
+        "water_level_ft": 5.036,
+        "observed_utc": "2026-11-29 17:24",
         "status": "live"
       },
       {
@@ -1172,8 +1301,8 @@
         "name": "San Diego Bay",
         "lat": 32.7142,
         "lon": -117.1736,
-        "water_level_ft": 5.301,
-        "observed_utc": "2026-11-29 17:06",
+        "water_level_ft": 5.531,
+        "observed_utc": "2026-11-29 17:24",
         "status": "live"
       }
     ],
@@ -1284,12 +1413,12 @@
     "nhc_epac": [
       {
         "title": "Eastern North Pacific Tropical Weather Outlook",
-        "pubDate": "Sun, 29 Nov 2026 11:20:13 GMT",
+        "pubDate": "Sun, 29 Nov 2026 17:26:14 GMT",
         "link": "https://www.nhc.noaa.gov/gtwo.php?basin=epac"
       },
       {
         "title": "There are no tropical cyclones at this time.",
-        "pubDate": "Mon, 30 Nov 2026 23:20:13 GMT",
+        "pubDate": "Tue, 01 Dec 2026 05:26:14 GMT",
         "link": "https://www.nhc.noaa.gov/"
       }
     ],
@@ -1359,9 +1488,9 @@
   },
   "radar": {
     "host": "https://tilecache.rainviewer.com",
-    "path": "/v2/radar/bef2bea687ee",
-    "time": 1795972200,
-    "tile_url": "https://tilecache.rainviewer.com/v2/radar/bef2bea687ee/256/{z}/{x}/{y}/2/1_1.png"
+    "path": "/v2/radar/dff6cc42a375",
+    "time": 1795972800,
+    "tile_url": "https://tilecache.rainviewer.com/v2/radar/dff6cc42a375/256/{z}/{x}/{y}/2/1_1.png"
   },
   "predictive_path": [
     {
@@ -1458,9 +1587,9 @@
       "title": "At Sea \u2014 Northbound Pacific",
       "lat": 24.5,
       "lon": -112.5,
-      "temp_max_f": 72.2,
-      "temp_min_f": 70.5,
-      "wind_max_mph": 9.1,
+      "temp_max_f": 73.2,
+      "temp_min_f": 71.1,
+      "wind_max_mph": 7.3,
       "gust_max_mph": 8.1,
       "precip_prob": 6,
       "wave_max_ft": 8.858,
@@ -1473,9 +1602,9 @@
       "title": "At Sea \u2014 Approaching California",
       "lat": 29.5,
       "lon": -116.5,
-      "temp_max_f": 67.0,
-      "temp_min_f": 65.6,
-      "wind_max_mph": 18.0,
+      "temp_max_f": 66.5,
+      "temp_min_f": 65.0,
+      "wind_max_mph": 19.9,
       "gust_max_mph": 18.6,
       "precip_prob": 19,
       "wave_max_ft": 9.121,
@@ -1488,9 +1617,9 @@
       "title": "Disembarkation \u2014 Port of Los Angeles",
       "lat": 33.749,
       "lon": -118.2775,
-      "temp_max_f": 62.2,
-      "temp_min_f": 56.1,
-      "wind_max_mph": 18.0,
+      "temp_max_f": 64.2,
+      "temp_min_f": 56.5,
+      "wind_max_mph": 13.3,
       "gust_max_mph": 21.3,
       "precip_prob": 47,
       "wave_max_ft": 3.937,
@@ -1503,7 +1632,7 @@
       "level": "HIGH",
       "category": "OFFSHORE QUAKES",
       "title": "11 quakes M3.0+ near Hermosa/Manhattan Beach (Peak M5.01)",
-      "detail": "Closest cluster off South Bay coast; 38313 USGS DYFI crowdsourced felt reports logged. Zero tsunami threat."
+      "detail": "Closest cluster off South Bay coast; 38326 USGS DYFI crowdsourced felt reports logged. Zero tsunami threat."
     },
     {
       "level": "ELEVATED",
@@ -1514,7 +1643,7 @@
   ],
   "alerts": [],
   "earthquakes": {
-    "total_corridor": 132,
+    "total_corridor": 133,
     "max_mag": 5.01,
     "strongest": [
       {
@@ -1527,7 +1656,7 @@
         "lon": -118.4598,
         "depth_km": 12.8,
         "tsunami": 1,
-        "felt": 28776,
+        "felt": 28785,
         "cdi": 5.6,
         "mmi": 5.277,
         "pager_alert": "green",
@@ -1539,11 +1668,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 20.7,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -1569,11 +1698,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 21.2,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.5,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.6
       },
@@ -1599,11 +1728,11 @@
         "bearing_from_hotel": "W (273\u00b0)",
         "dist_port_km": 21.9,
         "dist_port_mi": 13.6,
-        "dist_route_km": 22.0,
-        "dist_route_mi": 13.7,
+        "dist_route_km": 22.2,
+        "dist_route_mi": 13.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.3
       },
@@ -1617,7 +1746,7 @@
         "lon": -118.4552,
         "depth_km": 12.3,
         "tsunami": 1,
-        "felt": 2359,
+        "felt": 2363,
         "cdi": 4.1,
         "mmi": 4.553,
         "pager_alert": "green",
@@ -1629,11 +1758,11 @@
         "bearing_from_hotel": "W (265\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 19.9,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.3
       },
@@ -1659,11 +1788,11 @@
         "bearing_from_hotel": "W (277\u00b0)",
         "dist_port_km": 23.8,
         "dist_port_mi": 14.8,
-        "dist_route_km": 23.8,
-        "dist_route_mi": 14.8,
+        "dist_route_km": 24.1,
+        "dist_route_mi": 15.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.2
       },
@@ -1689,11 +1818,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 20.9,
         "dist_port_mi": 13.0,
-        "dist_route_km": 20.9,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -1719,11 +1848,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 20.3,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.3,
-        "dist_route_mi": 12.6,
+        "dist_route_km": 20.6,
+        "dist_route_mi": 12.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.7
       },
@@ -1749,11 +1878,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 20.7,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -1779,11 +1908,11 @@
         "bearing_from_hotel": "W (275\u00b0)",
         "dist_port_km": 21.4,
         "dist_port_mi": 13.3,
-        "dist_route_km": 21.4,
-        "dist_route_mi": 13.3,
+        "dist_route_km": 21.7,
+        "dist_route_mi": 13.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.8
       },
@@ -1809,11 +1938,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 22.4,
         "dist_port_mi": 13.9,
-        "dist_route_km": 22.4,
-        "dist_route_mi": 13.9,
+        "dist_route_km": 22.7,
+        "dist_route_mi": 14.1,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.8
       },
@@ -1839,11 +1968,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.3,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.6,
+        "dist_route_mi": 12.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.7
       },
@@ -1869,11 +1998,11 @@
         "bearing_from_hotel": "E (80\u00b0)",
         "dist_port_km": 904.0,
         "dist_port_mi": 561.7,
-        "dist_route_km": 895.3,
-        "dist_route_mi": 556.3,
+        "dist_route_km": 883.5,
+        "dist_route_mi": 549.0,
         "closest_route_pt": [
-          32.03,
-          -117.565
+          31.817,
+          -117.317
         ],
         "dist_ship_km": 904.0
       },
@@ -1899,13 +2028,43 @@
         "bearing_from_hotel": "W (273\u00b0)",
         "dist_port_km": 20.4,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.7,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.8
+      },
+      {
+        "id": "ci41582824",
+        "mag": 2.97,
+        "place": "6 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795972788150,
+        "time_iso": "2026-11-29T17:19:48Z",
+        "lat": 33.848,
+        "lon": -118.4612,
+        "depth_km": 11.7,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582824",
+        "dist_family_km": 20.2,
+        "dist_hotel_km": 6.6,
+        "dist_hotel_mi": 4.1,
+        "bearing_from_hotel": "W (263\u00b0)",
+        "dist_port_km": 20.2,
+        "dist_port_mi": 12.6,
+        "dist_route_km": 20.5,
+        "dist_route_mi": 12.7,
+        "closest_route_pt": [
+          33.746,
+          -118.276
+        ],
+        "dist_ship_km": 20.6
       },
       {
         "id": "ci41581392",
@@ -1929,11 +2088,11 @@
         "bearing_from_hotel": "W (263\u00b0)",
         "dist_port_km": 21.7,
         "dist_port_mi": 13.5,
-        "dist_route_km": 21.7,
-        "dist_route_mi": 13.5,
+        "dist_route_km": 22.0,
+        "dist_route_mi": 13.7,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.1
       },
@@ -1959,11 +2118,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 19.9,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.3
       },
@@ -1989,11 +2148,11 @@
         "bearing_from_hotel": "NNE (17\u00b0)",
         "dist_port_km": 237.7,
         "dist_port_mi": 147.7,
-        "dist_route_km": 237.7,
-        "dist_route_mi": 147.7,
+        "dist_route_km": 238.0,
+        "dist_route_mi": 147.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 238.3
       },
@@ -2019,11 +2178,11 @@
         "bearing_from_hotel": "W (261\u00b0)",
         "dist_port_km": 20.0,
         "dist_port_mi": 12.4,
-        "dist_route_km": 20.0,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.3,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.4
       },
@@ -2049,11 +2208,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 23.1,
         "dist_port_mi": 14.4,
-        "dist_route_km": 23.1,
-        "dist_route_mi": 14.4,
+        "dist_route_km": 23.4,
+        "dist_route_mi": 14.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.5
       },
@@ -2079,43 +2238,13 @@
         "bearing_from_hotel": "E (95\u00b0)",
         "dist_port_km": 1362.5,
         "dist_port_mi": 846.6,
-        "dist_route_km": 1010.9,
-        "dist_route_mi": 628.1,
+        "dist_route_km": 1011.6,
+        "dist_route_mi": 628.6,
         "closest_route_pt": [
-          23.2,
-          -106.42
+          23.194,
+          -106.421
         ],
         "dist_ship_km": 1362.4
-      },
-      {
-        "id": "ci41581384",
-        "mag": 2.69,
-        "place": "8 km WSW of Hermosa Beach, CA",
-        "time_ms": 1795890693510,
-        "time_iso": "2026-11-28T18:31:33Z",
-        "lat": 33.8367,
-        "lon": -118.486,
-        "depth_km": 16.0,
-        "tsunami": 0,
-        "felt": 1,
-        "cdi": 0,
-        "mmi": null,
-        "pager_alert": null,
-        "shakealert": false,
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581384",
-        "dist_family_km": 21.6,
-        "dist_hotel_km": 9.0,
-        "dist_hotel_mi": 5.6,
-        "bearing_from_hotel": "WSW (257\u00b0)",
-        "dist_port_km": 21.6,
-        "dist_port_mi": 13.4,
-        "dist_route_km": 21.6,
-        "dist_route_mi": 13.4,
-        "closest_route_pt": [
-          33.749,
-          -118.277
-        ],
-        "dist_ship_km": 22.0
       }
     ],
     "nearest": [
@@ -2141,11 +2270,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 19.9,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.3
       },
@@ -2171,11 +2300,11 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 19.9,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.3
       },
@@ -2201,11 +2330,11 @@
         "bearing_from_hotel": "W (273\u00b0)",
         "dist_port_km": 20.4,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.7,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.8
       },
@@ -2219,7 +2348,7 @@
         "lon": -118.4552,
         "depth_km": 12.3,
         "tsunami": 1,
-        "felt": 2359,
+        "felt": 2363,
         "cdi": 4.1,
         "mmi": 4.553,
         "pager_alert": "green",
@@ -2231,11 +2360,11 @@
         "bearing_from_hotel": "W (265\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 19.9,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.3
       },
@@ -2261,11 +2390,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 20.0,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.4
       },
@@ -2291,11 +2420,11 @@
         "bearing_from_hotel": "W (261\u00b0)",
         "dist_port_km": 20.0,
         "dist_port_mi": 12.4,
-        "dist_route_km": 20.0,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.3,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.4
       },
@@ -2321,11 +2450,11 @@
         "bearing_from_hotel": "W (276\u00b0)",
         "dist_port_km": 21.0,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.3,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.4
       },
@@ -2351,11 +2480,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.3,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.6,
+        "dist_route_mi": 12.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.7
       },
@@ -2381,11 +2510,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.4,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.7,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.8
       },
@@ -2411,11 +2540,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 20.7,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -2429,7 +2558,7 @@
         "lon": -118.4598,
         "depth_km": 12.8,
         "tsunami": 1,
-        "felt": 28776,
+        "felt": 28785,
         "cdi": 5.6,
         "mmi": 5.277,
         "pager_alert": "green",
@@ -2441,11 +2570,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 20.7,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -2471,11 +2600,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.4,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.5,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.7,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.9
       },
@@ -2501,11 +2630,11 @@
         "bearing_from_hotel": "W (265\u00b0)",
         "dist_port_km": 20.3,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.6,
+        "dist_route_mi": 12.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.7
       },
@@ -2531,11 +2660,11 @@
         "bearing_from_hotel": "W (278\u00b0)",
         "dist_port_km": 21.2,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.5,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.6
       },
@@ -2561,11 +2690,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 20.3,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.3,
-        "dist_route_mi": 12.6,
+        "dist_route_km": 20.6,
+        "dist_route_mi": 12.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.7
       },
@@ -2591,13 +2720,43 @@
         "bearing_from_hotel": "WNW (282\u00b0)",
         "dist_port_km": 21.3,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.4,
-        "dist_route_mi": 13.3,
+        "dist_route_km": 21.6,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.8
+      },
+      {
+        "id": "ci41582824",
+        "mag": 2.97,
+        "place": "6 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795972788150,
+        "time_iso": "2026-11-29T17:19:48Z",
+        "lat": 33.848,
+        "lon": -118.4612,
+        "depth_km": 11.7,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582824",
+        "dist_family_km": 20.2,
+        "dist_hotel_km": 6.6,
+        "dist_hotel_mi": 4.1,
+        "bearing_from_hotel": "W (263\u00b0)",
+        "dist_port_km": 20.2,
+        "dist_port_mi": 12.6,
+        "dist_route_km": 20.5,
+        "dist_route_mi": 12.7,
+        "closest_route_pt": [
+          33.746,
+          -118.276
+        ],
+        "dist_ship_km": 20.6
       },
       {
         "id": "ci41582544",
@@ -2621,11 +2780,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 20.5,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.5,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.8,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.9
       },
@@ -2651,11 +2810,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.6,
         "dist_port_mi": 12.8,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 20.9,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.0
       },
@@ -2681,43 +2840,13 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 20.9,
         "dist_port_mi": 13.0,
-        "dist_route_km": 20.9,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
-      },
-      {
-        "id": "ci41582328",
-        "mag": 1.63,
-        "place": "6 km WSW of Hermosa Beach, CA",
-        "time_ms": 1795933008860,
-        "time_iso": "2026-11-29T06:16:48Z",
-        "lat": 33.8512,
-        "lon": -118.464,
-        "depth_km": 13.2,
-        "tsunami": 0,
-        "felt": null,
-        "cdi": null,
-        "mmi": null,
-        "pager_alert": null,
-        "shakealert": false,
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582328",
-        "dist_family_km": 20.6,
-        "dist_hotel_km": 6.8,
-        "dist_hotel_mi": 4.2,
-        "bearing_from_hotel": "W (266\u00b0)",
-        "dist_port_km": 20.6,
-        "dist_port_mi": 12.8,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
-        "closest_route_pt": [
-          33.749,
-          -118.277
-        ],
-        "dist_ship_km": 21.1
       }
     ],
     "geometry": {
@@ -2731,7 +2860,7 @@
         "lon": -118.4598,
         "depth_km": 12.8,
         "tsunami": 1,
-        "felt": 28776,
+        "felt": 28785,
         "cdi": 5.6,
         "mmi": 5.277,
         "pager_alert": "green",
@@ -2743,11 +2872,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 20.7,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -2762,13 +2891,43 @@
         "lon": -118.2775
       },
       "closest_route_pt": [
-        33.749,
-        -118.277
+        33.746,
+        -118.276
       ],
-      "within_15km_hotel": 115,
-      "within_30km_hotel": 115,
-      "within_50km_hotel": 117,
+      "within_15km_hotel": 117,
+      "within_30km_hotel": 117,
+      "within_50km_hotel": 119,
       "hotel_swarm_list": [
+        {
+          "id": "ci41582824",
+          "mag": 2.97,
+          "place": "6 km WSW of Hermosa Beach, CA",
+          "time_ms": 1795972788150,
+          "time_iso": "2026-11-29T17:19:48Z",
+          "lat": 33.848,
+          "lon": -118.4612,
+          "depth_km": 11.7,
+          "tsunami": 0,
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "pager_alert": null,
+          "shakealert": false,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582824",
+          "dist_family_km": 20.2,
+          "dist_hotel_km": 6.6,
+          "dist_hotel_mi": 4.1,
+          "bearing_from_hotel": "W (263\u00b0)",
+          "dist_port_km": 20.2,
+          "dist_port_mi": 12.6,
+          "dist_route_km": 20.5,
+          "dist_route_mi": 12.7,
+          "closest_route_pt": [
+            33.746,
+            -118.276
+          ],
+          "dist_ship_km": 20.6
+        },
         {
           "id": "ci41582808",
           "mag": 1.55,
@@ -2791,11 +2950,11 @@
           "bearing_from_hotel": "W (264\u00b0)",
           "dist_port_km": 19.9,
           "dist_port_mi": 12.4,
-          "dist_route_km": 20.0,
-          "dist_route_mi": 12.4,
+          "dist_route_km": 20.2,
+          "dist_route_mi": 12.6,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.4
         },
@@ -2821,11 +2980,11 @@
           "bearing_from_hotel": "W (278\u00b0)",
           "dist_port_km": 23.6,
           "dist_port_mi": 14.7,
-          "dist_route_km": 23.7,
-          "dist_route_mi": 14.7,
+          "dist_route_km": 23.9,
+          "dist_route_mi": 14.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 24.1
         },
@@ -2851,11 +3010,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 20.4,
           "dist_port_mi": 12.7,
-          "dist_route_km": 20.5,
-          "dist_route_mi": 12.7,
+          "dist_route_km": 20.7,
+          "dist_route_mi": 12.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.9
         },
@@ -2881,11 +3040,11 @@
           "bearing_from_hotel": "W (276\u00b0)",
           "dist_port_km": 22.5,
           "dist_port_mi": 14.0,
-          "dist_route_km": 22.5,
-          "dist_route_mi": 14.0,
+          "dist_route_km": 22.8,
+          "dist_route_mi": 14.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.9
         },
@@ -2911,11 +3070,11 @@
           "bearing_from_hotel": "W (270\u00b0)",
           "dist_port_km": 20.9,
           "dist_port_mi": 13.0,
-          "dist_route_km": 20.9,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.2,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.3
         },
@@ -2941,11 +3100,11 @@
           "bearing_from_hotel": "W (266\u00b0)",
           "dist_port_km": 20.5,
           "dist_port_mi": 12.7,
-          "dist_route_km": 20.5,
-          "dist_route_mi": 12.7,
+          "dist_route_km": 20.8,
+          "dist_route_mi": 12.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.9
         },
@@ -2971,11 +3130,11 @@
           "bearing_from_hotel": "W (264\u00b0)",
           "dist_port_km": 20.6,
           "dist_port_mi": 12.8,
-          "dist_route_km": 20.6,
-          "dist_route_mi": 12.8,
+          "dist_route_km": 20.9,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.0
         },
@@ -3001,11 +3160,11 @@
           "bearing_from_hotel": "W (269\u00b0)",
           "dist_port_km": 21.2,
           "dist_port_mi": 13.2,
-          "dist_route_km": 21.2,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.5,
+          "dist_route_mi": 13.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.6
         },
@@ -3031,11 +3190,11 @@
           "bearing_from_hotel": "W (264\u00b0)",
           "dist_port_km": 22.7,
           "dist_port_mi": 14.1,
-          "dist_route_km": 22.7,
-          "dist_route_mi": 14.1,
+          "dist_route_km": 22.9,
+          "dist_route_mi": 14.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.0
         },
@@ -3061,11 +3220,11 @@
           "bearing_from_hotel": "W (273\u00b0)",
           "dist_port_km": 20.4,
           "dist_port_mi": 12.7,
-          "dist_route_km": 20.4,
-          "dist_route_mi": 12.7,
+          "dist_route_km": 20.7,
+          "dist_route_mi": 12.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.8
         },
@@ -3091,11 +3250,11 @@
           "bearing_from_hotel": "W (271\u00b0)",
           "dist_port_km": 23.8,
           "dist_port_mi": 14.8,
-          "dist_route_km": 23.9,
-          "dist_route_mi": 14.9,
+          "dist_route_km": 24.1,
+          "dist_route_mi": 15.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 24.2
         },
@@ -3121,11 +3280,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 20.8,
           "dist_port_mi": 12.9,
-          "dist_route_km": 20.9,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.1,
+          "dist_route_mi": 13.1,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.2
         },
@@ -3151,11 +3310,11 @@
           "bearing_from_hotel": "W (270\u00b0)",
           "dist_port_km": 19.9,
           "dist_port_mi": 12.4,
-          "dist_route_km": 19.9,
-          "dist_route_mi": 12.4,
+          "dist_route_km": 20.2,
+          "dist_route_mi": 12.6,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.3
         },
@@ -3181,11 +3340,11 @@
           "bearing_from_hotel": "W (266\u00b0)",
           "dist_port_km": 20.6,
           "dist_port_mi": 12.8,
-          "dist_route_km": 20.7,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 20.9,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.1
         },
@@ -3211,11 +3370,11 @@
           "bearing_from_hotel": "W (269\u00b0)",
           "dist_port_km": 22.9,
           "dist_port_mi": 14.2,
-          "dist_route_km": 23.0,
-          "dist_route_mi": 14.3,
+          "dist_route_km": 23.2,
+          "dist_route_mi": 14.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.3
         },
@@ -3241,11 +3400,11 @@
           "bearing_from_hotel": "W (272\u00b0)",
           "dist_port_km": 24.3,
           "dist_port_mi": 15.1,
-          "dist_route_km": 24.4,
-          "dist_route_mi": 15.2,
+          "dist_route_km": 24.6,
+          "dist_route_mi": 15.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 24.7
         },
@@ -3271,11 +3430,11 @@
           "bearing_from_hotel": "W (276\u00b0)",
           "dist_port_km": 21.0,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.3,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.4
         },
@@ -3301,11 +3460,11 @@
           "bearing_from_hotel": "W (266\u00b0)",
           "dist_port_km": 21.1,
           "dist_port_mi": 13.1,
-          "dist_route_km": 21.1,
-          "dist_route_mi": 13.1,
+          "dist_route_km": 21.4,
+          "dist_route_mi": 13.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.5
         },
@@ -3331,11 +3490,11 @@
           "bearing_from_hotel": "W (266\u00b0)",
           "dist_port_km": 20.9,
           "dist_port_mi": 13.0,
-          "dist_route_km": 20.9,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.2,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.3
         },
@@ -3361,11 +3520,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 20.3,
           "dist_port_mi": 12.6,
-          "dist_route_km": 20.4,
-          "dist_route_mi": 12.7,
+          "dist_route_km": 20.6,
+          "dist_route_mi": 12.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.7
         },
@@ -3391,11 +3550,11 @@
           "bearing_from_hotel": "W (265\u00b0)",
           "dist_port_km": 20.3,
           "dist_port_mi": 12.6,
-          "dist_route_km": 20.4,
-          "dist_route_mi": 12.7,
+          "dist_route_km": 20.6,
+          "dist_route_mi": 12.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.7
         },
@@ -3421,11 +3580,11 @@
           "bearing_from_hotel": "WSW (258\u00b0)",
           "dist_port_km": 21.4,
           "dist_port_mi": 13.3,
-          "dist_route_km": 21.4,
-          "dist_route_mi": 13.3,
+          "dist_route_km": 21.7,
+          "dist_route_mi": 13.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.7
         },
@@ -3451,11 +3610,11 @@
           "bearing_from_hotel": "W (262\u00b0)",
           "dist_port_km": 20.9,
           "dist_port_mi": 13.0,
-          "dist_route_km": 20.9,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.2,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.3
         },
@@ -3481,11 +3640,11 @@
           "bearing_from_hotel": "W (261\u00b0)",
           "dist_port_km": 20.5,
           "dist_port_mi": 12.7,
-          "dist_route_km": 20.5,
-          "dist_route_mi": 12.7,
+          "dist_route_km": 20.8,
+          "dist_route_mi": 12.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.9
         },
@@ -3499,7 +3658,7 @@
           "lon": -118.4552,
           "depth_km": 12.3,
           "tsunami": 1,
-          "felt": 2359,
+          "felt": 2363,
           "cdi": 4.1,
           "mmi": 4.553,
           "pager_alert": "green",
@@ -3511,11 +3670,11 @@
           "bearing_from_hotel": "W (265\u00b0)",
           "dist_port_km": 19.9,
           "dist_port_mi": 12.4,
-          "dist_route_km": 19.9,
-          "dist_route_mi": 12.4,
+          "dist_route_km": 20.2,
+          "dist_route_mi": 12.6,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.3
         },
@@ -3541,11 +3700,11 @@
           "bearing_from_hotel": "WSW (257\u00b0)",
           "dist_port_km": 20.2,
           "dist_port_mi": 12.6,
-          "dist_route_km": 20.2,
-          "dist_route_mi": 12.6,
+          "dist_route_km": 20.5,
+          "dist_route_mi": 12.7,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.6
         },
@@ -3571,11 +3730,11 @@
           "bearing_from_hotel": "WSW (258\u00b0)",
           "dist_port_km": 20.1,
           "dist_port_mi": 12.5,
-          "dist_route_km": 20.2,
-          "dist_route_mi": 12.6,
+          "dist_route_km": 20.4,
+          "dist_route_mi": 12.7,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.5
         },
@@ -3601,11 +3760,11 @@
           "bearing_from_hotel": "W (268\u00b0)",
           "dist_port_km": 23.0,
           "dist_port_mi": 14.3,
-          "dist_route_km": 23.0,
-          "dist_route_mi": 14.3,
+          "dist_route_km": 23.3,
+          "dist_route_mi": 14.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.4
         },
@@ -3631,11 +3790,11 @@
           "bearing_from_hotel": "W (270\u00b0)",
           "dist_port_km": 21.8,
           "dist_port_mi": 13.5,
-          "dist_route_km": 21.8,
-          "dist_route_mi": 13.5,
+          "dist_route_km": 22.1,
+          "dist_route_mi": 13.7,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.2
         },
@@ -3661,11 +3820,11 @@
           "bearing_from_hotel": "W (269\u00b0)",
           "dist_port_km": 21.3,
           "dist_port_mi": 13.2,
-          "dist_route_km": 21.4,
-          "dist_route_mi": 13.3,
+          "dist_route_km": 21.6,
+          "dist_route_mi": 13.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.8
         },
@@ -3691,11 +3850,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 20.6,
           "dist_port_mi": 12.8,
-          "dist_route_km": 20.7,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 20.9,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.0
         },
@@ -3721,11 +3880,11 @@
           "bearing_from_hotel": "W (272\u00b0)",
           "dist_port_km": 21.9,
           "dist_port_mi": 13.6,
-          "dist_route_km": 22.0,
-          "dist_route_mi": 13.7,
+          "dist_route_km": 22.2,
+          "dist_route_mi": 13.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.3
         },
@@ -3751,11 +3910,11 @@
           "bearing_from_hotel": "W (269\u00b0)",
           "dist_port_km": 19.9,
           "dist_port_mi": 12.4,
-          "dist_route_km": 19.9,
-          "dist_route_mi": 12.4,
+          "dist_route_km": 20.2,
+          "dist_route_mi": 12.6,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.3
         },
@@ -3781,11 +3940,11 @@
           "bearing_from_hotel": "W (272\u00b0)",
           "dist_port_km": 22.8,
           "dist_port_mi": 14.2,
-          "dist_route_km": 22.9,
-          "dist_route_mi": 14.2,
+          "dist_route_km": 23.1,
+          "dist_route_mi": 14.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.2
         },
@@ -3811,11 +3970,11 @@
           "bearing_from_hotel": "W (274\u00b0)",
           "dist_port_km": 24.1,
           "dist_port_mi": 15.0,
-          "dist_route_km": 24.1,
-          "dist_route_mi": 15.0,
+          "dist_route_km": 24.4,
+          "dist_route_mi": 15.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 24.5
         },
@@ -3841,11 +4000,11 @@
           "bearing_from_hotel": "W (275\u00b0)",
           "dist_port_km": 21.4,
           "dist_port_mi": 13.3,
-          "dist_route_km": 21.4,
-          "dist_route_mi": 13.3,
+          "dist_route_km": 21.7,
+          "dist_route_mi": 13.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.8
         },
@@ -3871,11 +4030,11 @@
           "bearing_from_hotel": "W (261\u00b0)",
           "dist_port_km": 20.8,
           "dist_port_mi": 12.9,
-          "dist_route_km": 20.8,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 21.0,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.1
         },
@@ -3901,11 +4060,11 @@
           "bearing_from_hotel": "W (261\u00b0)",
           "dist_port_km": 21.0,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.3,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.4
         },
@@ -3931,11 +4090,11 @@
           "bearing_from_hotel": "WSW (255\u00b0)",
           "dist_port_km": 21.0,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.3,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.3
         },
@@ -3961,11 +4120,11 @@
           "bearing_from_hotel": "W (260\u00b0)",
           "dist_port_km": 21.3,
           "dist_port_mi": 13.2,
-          "dist_route_km": 21.3,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.6,
+          "dist_route_mi": 13.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.7
         },
@@ -3991,11 +4150,11 @@
           "bearing_from_hotel": "W (270\u00b0)",
           "dist_port_km": 21.9,
           "dist_port_mi": 13.6,
-          "dist_route_km": 21.9,
-          "dist_route_mi": 13.6,
+          "dist_route_km": 22.2,
+          "dist_route_mi": 13.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.3
         },
@@ -4021,11 +4180,11 @@
           "bearing_from_hotel": "W (270\u00b0)",
           "dist_port_km": 23.4,
           "dist_port_mi": 14.5,
-          "dist_route_km": 23.5,
-          "dist_route_mi": 14.6,
+          "dist_route_km": 23.7,
+          "dist_route_mi": 14.7,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.8
         },
@@ -4051,11 +4210,11 @@
           "bearing_from_hotel": "W (266\u00b0)",
           "dist_port_km": 21.0,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.3,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.4
         },
@@ -4081,11 +4240,11 @@
           "bearing_from_hotel": "W (277\u00b0)",
           "dist_port_km": 23.8,
           "dist_port_mi": 14.8,
-          "dist_route_km": 23.8,
-          "dist_route_mi": 14.8,
+          "dist_route_km": 24.1,
+          "dist_route_mi": 15.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 24.2
         },
@@ -4111,11 +4270,11 @@
           "bearing_from_hotel": "W (273\u00b0)",
           "dist_port_km": 21.9,
           "dist_port_mi": 13.6,
-          "dist_route_km": 22.0,
-          "dist_route_mi": 13.7,
+          "dist_route_km": 22.2,
+          "dist_route_mi": 13.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.3
         },
@@ -4141,11 +4300,11 @@
           "bearing_from_hotel": "W (270\u00b0)",
           "dist_port_km": 21.7,
           "dist_port_mi": 13.5,
-          "dist_route_km": 21.7,
-          "dist_route_mi": 13.5,
+          "dist_route_km": 22.0,
+          "dist_route_mi": 13.7,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.1
         },
@@ -4171,11 +4330,11 @@
           "bearing_from_hotel": "WSW (258\u00b0)",
           "dist_port_km": 20.6,
           "dist_port_mi": 12.8,
-          "dist_route_km": 20.7,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 20.9,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.0
         },
@@ -4201,11 +4360,11 @@
           "bearing_from_hotel": "W (272\u00b0)",
           "dist_port_km": 23.8,
           "dist_port_mi": 14.8,
-          "dist_route_km": 23.9,
-          "dist_route_mi": 14.9,
+          "dist_route_km": 24.1,
+          "dist_route_mi": 15.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 24.2
         },
@@ -4231,11 +4390,11 @@
           "bearing_from_hotel": "W (278\u00b0)",
           "dist_port_km": 21.2,
           "dist_port_mi": 13.2,
-          "dist_route_km": 21.2,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.5,
+          "dist_route_mi": 13.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.6
         },
@@ -4261,11 +4420,11 @@
           "bearing_from_hotel": "W (262\u00b0)",
           "dist_port_km": 20.8,
           "dist_port_mi": 12.9,
-          "dist_route_km": 20.8,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 21.1,
+          "dist_route_mi": 13.1,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.2
         },
@@ -4291,11 +4450,11 @@
           "bearing_from_hotel": "W (281\u00b0)",
           "dist_port_km": 24.0,
           "dist_port_mi": 14.9,
-          "dist_route_km": 24.1,
-          "dist_route_mi": 15.0,
+          "dist_route_km": 24.3,
+          "dist_route_mi": 15.1,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 24.4
         },
@@ -4321,11 +4480,11 @@
           "bearing_from_hotel": "W (260\u00b0)",
           "dist_port_km": 21.9,
           "dist_port_mi": 13.6,
-          "dist_route_km": 21.9,
-          "dist_route_mi": 13.6,
+          "dist_route_km": 22.2,
+          "dist_route_mi": 13.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.3
         },
@@ -4351,11 +4510,11 @@
           "bearing_from_hotel": "W (261\u00b0)",
           "dist_port_km": 20.0,
           "dist_port_mi": 12.4,
-          "dist_route_km": 20.0,
-          "dist_route_mi": 12.4,
+          "dist_route_km": 20.3,
+          "dist_route_mi": 12.6,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.4
         },
@@ -4381,11 +4540,11 @@
           "bearing_from_hotel": "W (268\u00b0)",
           "dist_port_km": 22.9,
           "dist_port_mi": 14.2,
-          "dist_route_km": 22.9,
-          "dist_route_mi": 14.2,
+          "dist_route_km": 23.2,
+          "dist_route_mi": 14.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.3
         },
@@ -4411,11 +4570,11 @@
           "bearing_from_hotel": "W (263\u00b0)",
           "dist_port_km": 21.3,
           "dist_port_mi": 13.2,
-          "dist_route_km": 21.3,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.6,
+          "dist_route_mi": 13.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.7
         },
@@ -4441,11 +4600,11 @@
           "bearing_from_hotel": "W (274\u00b0)",
           "dist_port_km": 21.8,
           "dist_port_mi": 13.5,
-          "dist_route_km": 21.8,
-          "dist_route_mi": 13.5,
+          "dist_route_km": 22.1,
+          "dist_route_mi": 13.7,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.2
         },
@@ -4471,11 +4630,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 21.9,
           "dist_port_mi": 13.6,
-          "dist_route_km": 22.0,
-          "dist_route_mi": 13.7,
+          "dist_route_km": 22.2,
+          "dist_route_mi": 13.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.3
         },
@@ -4501,11 +4660,11 @@
           "bearing_from_hotel": "W (265\u00b0)",
           "dist_port_km": 21.1,
           "dist_port_mi": 13.1,
-          "dist_route_km": 21.2,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.4,
+          "dist_route_mi": 13.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.5
         },
@@ -4531,11 +4690,11 @@
           "bearing_from_hotel": "W (269\u00b0)",
           "dist_port_km": 21.1,
           "dist_port_mi": 13.1,
-          "dist_route_km": 21.1,
-          "dist_route_mi": 13.1,
+          "dist_route_km": 21.4,
+          "dist_route_mi": 13.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.5
         },
@@ -4561,11 +4720,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 23.0,
           "dist_port_mi": 14.3,
-          "dist_route_km": 23.1,
-          "dist_route_mi": 14.4,
+          "dist_route_km": 23.3,
+          "dist_route_mi": 14.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.4
         },
@@ -4591,11 +4750,11 @@
           "bearing_from_hotel": "W (261\u00b0)",
           "dist_port_km": 21.1,
           "dist_port_mi": 13.1,
-          "dist_route_km": 21.2,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.4,
+          "dist_route_mi": 13.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.5
         },
@@ -4621,11 +4780,11 @@
           "bearing_from_hotel": "W (259\u00b0)",
           "dist_port_km": 21.0,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.2,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.3
         },
@@ -4651,11 +4810,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 21.0,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.3,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.4
         },
@@ -4681,11 +4840,11 @@
           "bearing_from_hotel": "W (268\u00b0)",
           "dist_port_km": 22.0,
           "dist_port_mi": 13.7,
-          "dist_route_km": 22.1,
-          "dist_route_mi": 13.7,
+          "dist_route_km": 22.3,
+          "dist_route_mi": 13.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.4
         },
@@ -4711,11 +4870,11 @@
           "bearing_from_hotel": "W (266\u00b0)",
           "dist_port_km": 22.0,
           "dist_port_mi": 13.7,
-          "dist_route_km": 22.0,
-          "dist_route_mi": 13.7,
+          "dist_route_km": 22.3,
+          "dist_route_mi": 13.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.4
         },
@@ -4741,11 +4900,11 @@
           "bearing_from_hotel": "W (273\u00b0)",
           "dist_port_km": 22.5,
           "dist_port_mi": 14.0,
-          "dist_route_km": 22.5,
-          "dist_route_mi": 14.0,
+          "dist_route_km": 22.8,
+          "dist_route_mi": 14.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.9
         },
@@ -4771,11 +4930,11 @@
           "bearing_from_hotel": "W (262\u00b0)",
           "dist_port_km": 21.6,
           "dist_port_mi": 13.4,
-          "dist_route_km": 21.6,
-          "dist_route_mi": 13.4,
+          "dist_route_km": 21.8,
+          "dist_route_mi": 13.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.9
         },
@@ -4801,11 +4960,11 @@
           "bearing_from_hotel": "WNW (284\u00b0)",
           "dist_port_km": 24.2,
           "dist_port_mi": 15.0,
-          "dist_route_km": 24.3,
-          "dist_route_mi": 15.1,
+          "dist_route_km": 24.6,
+          "dist_route_mi": 15.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 24.7
         },
@@ -4831,11 +4990,11 @@
           "bearing_from_hotel": "W (269\u00b0)",
           "dist_port_km": 21.1,
           "dist_port_mi": 13.1,
-          "dist_route_km": 21.2,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.4,
+          "dist_route_mi": 13.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.5
         },
@@ -4861,11 +5020,11 @@
           "bearing_from_hotel": "W (264\u00b0)",
           "dist_port_km": 20.7,
           "dist_port_mi": 12.9,
-          "dist_route_km": 20.7,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 21.0,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.1
         },
@@ -4891,11 +5050,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 20.4,
           "dist_port_mi": 12.7,
-          "dist_route_km": 20.4,
-          "dist_route_mi": 12.7,
+          "dist_route_km": 20.7,
+          "dist_route_mi": 12.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.8
         },
@@ -4921,11 +5080,11 @@
           "bearing_from_hotel": "W (260\u00b0)",
           "dist_port_km": 20.6,
           "dist_port_mi": 12.8,
-          "dist_route_km": 20.6,
-          "dist_route_mi": 12.8,
+          "dist_route_km": 20.9,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.0
         },
@@ -4951,11 +5110,11 @@
           "bearing_from_hotel": "W (260\u00b0)",
           "dist_port_km": 21.1,
           "dist_port_mi": 13.1,
-          "dist_route_km": 21.2,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.4,
+          "dist_route_mi": 13.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.5
         },
@@ -4981,11 +5140,11 @@
           "bearing_from_hotel": "W (264\u00b0)",
           "dist_port_km": 22.4,
           "dist_port_mi": 13.9,
-          "dist_route_km": 22.4,
-          "dist_route_mi": 13.9,
+          "dist_route_km": 22.7,
+          "dist_route_mi": 14.1,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.8
         },
@@ -5011,11 +5170,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 21.2,
           "dist_port_mi": 13.2,
-          "dist_route_km": 21.2,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.5,
+          "dist_route_mi": 13.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.6
         },
@@ -5041,11 +5200,11 @@
           "bearing_from_hotel": "W (263\u00b0)",
           "dist_port_km": 21.5,
           "dist_port_mi": 13.4,
-          "dist_route_km": 21.5,
-          "dist_route_mi": 13.4,
+          "dist_route_km": 21.8,
+          "dist_route_mi": 13.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.9
         },
@@ -5071,11 +5230,11 @@
           "bearing_from_hotel": "W (260\u00b0)",
           "dist_port_km": 21.0,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.3,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.4
         },
@@ -5101,11 +5260,11 @@
           "bearing_from_hotel": "W (263\u00b0)",
           "dist_port_km": 20.9,
           "dist_port_mi": 13.0,
-          "dist_route_km": 20.9,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.2,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.3
         },
@@ -5131,11 +5290,11 @@
           "bearing_from_hotel": "W (269\u00b0)",
           "dist_port_km": 20.9,
           "dist_port_mi": 13.0,
-          "dist_route_km": 20.9,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.2,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.3
         },
@@ -5161,11 +5320,11 @@
           "bearing_from_hotel": "W (266\u00b0)",
           "dist_port_km": 20.9,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.2,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.3
         },
@@ -5191,11 +5350,11 @@
           "bearing_from_hotel": "W (266\u00b0)",
           "dist_port_km": 21.0,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.3,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.4
         },
@@ -5221,11 +5380,11 @@
           "bearing_from_hotel": "W (266\u00b0)",
           "dist_port_km": 21.5,
           "dist_port_mi": 13.4,
-          "dist_route_km": 21.6,
-          "dist_route_mi": 13.4,
+          "dist_route_km": 21.8,
+          "dist_route_mi": 13.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.9
         },
@@ -5251,11 +5410,11 @@
           "bearing_from_hotel": "W (271\u00b0)",
           "dist_port_km": 22.9,
           "dist_port_mi": 14.2,
-          "dist_route_km": 23.0,
-          "dist_route_mi": 14.3,
+          "dist_route_km": 23.2,
+          "dist_route_mi": 14.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.3
         },
@@ -5281,11 +5440,11 @@
           "bearing_from_hotel": "W (264\u00b0)",
           "dist_port_km": 21.7,
           "dist_port_mi": 13.5,
-          "dist_route_km": 21.8,
-          "dist_route_mi": 13.5,
+          "dist_route_km": 22.0,
+          "dist_route_mi": 13.7,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.1
         },
@@ -5311,11 +5470,11 @@
           "bearing_from_hotel": "W (263\u00b0)",
           "dist_port_km": 21.7,
           "dist_port_mi": 13.5,
-          "dist_route_km": 21.7,
-          "dist_route_mi": 13.5,
+          "dist_route_km": 22.0,
+          "dist_route_mi": 13.7,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.1
         },
@@ -5341,11 +5500,11 @@
           "bearing_from_hotel": "WSW (257\u00b0)",
           "dist_port_km": 21.6,
           "dist_port_mi": 13.4,
-          "dist_route_km": 21.6,
-          "dist_route_mi": 13.4,
+          "dist_route_km": 21.9,
+          "dist_route_mi": 13.6,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.0
         },
@@ -5371,11 +5530,11 @@
           "bearing_from_hotel": "W (264\u00b0)",
           "dist_port_km": 20.3,
           "dist_port_mi": 12.6,
-          "dist_route_km": 20.3,
-          "dist_route_mi": 12.6,
+          "dist_route_km": 20.6,
+          "dist_route_mi": 12.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.7
         },
@@ -5401,11 +5560,11 @@
           "bearing_from_hotel": "W (272\u00b0)",
           "dist_port_km": 23.1,
           "dist_port_mi": 14.4,
-          "dist_route_km": 23.1,
-          "dist_route_mi": 14.4,
+          "dist_route_km": 23.4,
+          "dist_route_mi": 14.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.5
         },
@@ -5431,11 +5590,11 @@
           "bearing_from_hotel": "W (268\u00b0)",
           "dist_port_km": 23.6,
           "dist_port_mi": 14.7,
-          "dist_route_km": 23.6,
-          "dist_route_mi": 14.7,
+          "dist_route_km": 23.9,
+          "dist_route_mi": 14.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 24.0
         },
@@ -5461,11 +5620,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 20.8,
           "dist_port_mi": 12.9,
-          "dist_route_km": 20.8,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 21.1,
+          "dist_route_mi": 13.1,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.2
         },
@@ -5491,11 +5650,11 @@
           "bearing_from_hotel": "W (265\u00b0)",
           "dist_port_km": 22.4,
           "dist_port_mi": 13.9,
-          "dist_route_km": 22.4,
-          "dist_route_mi": 13.9,
+          "dist_route_km": 22.7,
+          "dist_route_mi": 14.1,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.8
         },
@@ -5521,11 +5680,11 @@
           "bearing_from_hotel": "W (268\u00b0)",
           "dist_port_km": 21.1,
           "dist_port_mi": 13.1,
-          "dist_route_km": 21.2,
-          "dist_route_mi": 13.2,
+          "dist_route_km": 21.4,
+          "dist_route_mi": 13.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.5
         },
@@ -5551,11 +5710,11 @@
           "bearing_from_hotel": "WNW (282\u00b0)",
           "dist_port_km": 21.3,
           "dist_port_mi": 13.2,
-          "dist_route_km": 21.4,
-          "dist_route_mi": 13.3,
+          "dist_route_km": 21.6,
+          "dist_route_mi": 13.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.8
         },
@@ -5581,11 +5740,11 @@
           "bearing_from_hotel": "W (270\u00b0)",
           "dist_port_km": 22.1,
           "dist_port_mi": 13.7,
-          "dist_route_km": 22.1,
-          "dist_route_mi": 13.7,
+          "dist_route_km": 22.4,
+          "dist_route_mi": 13.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.5
         },
@@ -5611,11 +5770,11 @@
           "bearing_from_hotel": "W (274\u00b0)",
           "dist_port_km": 21.9,
           "dist_port_mi": 13.6,
-          "dist_route_km": 21.9,
-          "dist_route_mi": 13.6,
+          "dist_route_km": 22.2,
+          "dist_route_mi": 13.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.3
         },
@@ -5641,11 +5800,11 @@
           "bearing_from_hotel": "W (260\u00b0)",
           "dist_port_km": 20.6,
           "dist_port_mi": 12.8,
-          "dist_route_km": 20.6,
-          "dist_route_mi": 12.8,
+          "dist_route_km": 20.9,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.0
         },
@@ -5671,11 +5830,11 @@
           "bearing_from_hotel": "W (272\u00b0)",
           "dist_port_km": 20.7,
           "dist_port_mi": 12.9,
-          "dist_route_km": 20.7,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 21.0,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.1
         },
@@ -5701,13 +5860,43 @@
           "bearing_from_hotel": "WNW (289\u00b0)",
           "dist_port_km": 22.1,
           "dist_port_mi": 13.7,
-          "dist_route_km": 22.1,
-          "dist_route_mi": 13.7,
+          "dist_route_km": 22.4,
+          "dist_route_mi": 13.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.5
+        },
+        {
+          "id": "ci41581256",
+          "mag": 2.16,
+          "place": "6 km WSW of Manhattan Beach, CA",
+          "time_ms": 1795888819870,
+          "time_iso": "2026-11-28T18:00:19Z",
+          "lat": 33.8628,
+          "lon": -118.4752,
+          "depth_km": 11.8,
+          "tsunami": 0,
+          "felt": 0,
+          "cdi": 1,
+          "mmi": null,
+          "pager_alert": null,
+          "shakealert": false,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581256",
+          "dist_family_km": 22.2,
+          "dist_hotel_km": 7.8,
+          "dist_hotel_mi": 4.8,
+          "bearing_from_hotel": "W (276\u00b0)",
+          "dist_port_km": 22.2,
+          "dist_port_mi": 13.8,
+          "dist_route_km": 22.5,
+          "dist_route_mi": 14.0,
+          "closest_route_pt": [
+            33.746,
+            -118.276
+          ],
+          "dist_ship_km": 22.6
         },
         {
           "id": "ci41581248",
@@ -5731,11 +5920,11 @@
           "bearing_from_hotel": "W (279\u00b0)",
           "dist_port_km": 23.0,
           "dist_port_mi": 14.3,
-          "dist_route_km": 23.0,
-          "dist_route_mi": 14.3,
+          "dist_route_km": 23.3,
+          "dist_route_mi": 14.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.4
         },
@@ -5761,11 +5950,11 @@
           "bearing_from_hotel": "W (268\u00b0)",
           "dist_port_km": 23.2,
           "dist_port_mi": 14.4,
-          "dist_route_km": 23.2,
-          "dist_route_mi": 14.4,
+          "dist_route_km": 23.5,
+          "dist_route_mi": 14.6,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.6
         },
@@ -5791,11 +5980,11 @@
           "bearing_from_hotel": "W (272\u00b0)",
           "dist_port_km": 22.6,
           "dist_port_mi": 14.0,
-          "dist_route_km": 22.6,
-          "dist_route_mi": 14.0,
+          "dist_route_km": 22.9,
+          "dist_route_mi": 14.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.0
         },
@@ -5821,11 +6010,11 @@
           "bearing_from_hotel": "WNW (287\u00b0)",
           "dist_port_km": 22.6,
           "dist_port_mi": 14.0,
-          "dist_route_km": 22.7,
-          "dist_route_mi": 14.1,
+          "dist_route_km": 22.9,
+          "dist_route_mi": 14.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.1
         },
@@ -5851,11 +6040,11 @@
           "bearing_from_hotel": "W (261\u00b0)",
           "dist_port_km": 20.3,
           "dist_port_mi": 12.6,
-          "dist_route_km": 20.4,
-          "dist_route_mi": 12.7,
+          "dist_route_km": 20.6,
+          "dist_route_mi": 12.8,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.7
         },
@@ -5881,11 +6070,11 @@
           "bearing_from_hotel": "W (267\u00b0)",
           "dist_port_km": 22.8,
           "dist_port_mi": 14.2,
-          "dist_route_km": 22.9,
-          "dist_route_mi": 14.2,
+          "dist_route_km": 23.1,
+          "dist_route_mi": 14.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.2
         },
@@ -5911,11 +6100,11 @@
           "bearing_from_hotel": "WSW (251\u00b0)",
           "dist_port_km": 19.6,
           "dist_port_mi": 12.2,
-          "dist_route_km": 19.6,
-          "dist_route_mi": 12.2,
+          "dist_route_km": 19.8,
+          "dist_route_mi": 12.3,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 19.9
         },
@@ -5941,11 +6130,11 @@
           "bearing_from_hotel": "W (268\u00b0)",
           "dist_port_km": 22.0,
           "dist_port_mi": 13.7,
-          "dist_route_km": 22.0,
-          "dist_route_mi": 13.7,
+          "dist_route_km": 22.3,
+          "dist_route_mi": 13.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.4
         },
@@ -5971,11 +6160,11 @@
           "bearing_from_hotel": "W (275\u00b0)",
           "dist_port_km": 22.1,
           "dist_port_mi": 13.7,
-          "dist_route_km": 22.2,
-          "dist_route_mi": 13.8,
+          "dist_route_km": 22.4,
+          "dist_route_mi": 13.9,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.6
         },
@@ -6001,11 +6190,11 @@
           "bearing_from_hotel": "W (264\u00b0)",
           "dist_port_km": 22.8,
           "dist_port_mi": 14.2,
-          "dist_route_km": 22.9,
-          "dist_route_mi": 14.2,
+          "dist_route_km": 23.1,
+          "dist_route_mi": 14.4,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.2
         },
@@ -6031,11 +6220,11 @@
           "bearing_from_hotel": "W (262\u00b0)",
           "dist_port_km": 23.2,
           "dist_port_mi": 14.4,
-          "dist_route_km": 23.2,
-          "dist_route_mi": 14.4,
+          "dist_route_km": 23.4,
+          "dist_route_mi": 14.5,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.5
         },
@@ -6061,11 +6250,11 @@
           "bearing_from_hotel": "WSW (253\u00b0)",
           "dist_port_km": 19.9,
           "dist_port_mi": 12.4,
-          "dist_route_km": 20.0,
-          "dist_route_mi": 12.4,
+          "dist_route_km": 20.2,
+          "dist_route_mi": 12.6,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 20.3
         },
@@ -6091,11 +6280,11 @@
           "bearing_from_hotel": "W (259\u00b0)",
           "dist_port_km": 20.7,
           "dist_port_mi": 12.9,
-          "dist_route_km": 20.7,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 21.0,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.1
         },
@@ -6121,11 +6310,11 @@
           "bearing_from_hotel": "W (259\u00b0)",
           "dist_port_km": 22.6,
           "dist_port_mi": 14.0,
-          "dist_route_km": 22.6,
-          "dist_route_mi": 14.0,
+          "dist_route_km": 22.9,
+          "dist_route_mi": 14.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 23.0
         },
@@ -6151,11 +6340,11 @@
           "bearing_from_hotel": "WSW (258\u00b0)",
           "dist_port_km": 20.9,
           "dist_port_mi": 13.0,
-          "dist_route_km": 21.0,
-          "dist_route_mi": 13.0,
+          "dist_route_km": 21.2,
+          "dist_route_mi": 13.2,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.3
         },
@@ -6169,7 +6358,7 @@
           "lon": -118.4598,
           "depth_km": 12.8,
           "tsunami": 1,
-          "felt": 28776,
+          "felt": 28785,
           "cdi": 5.6,
           "mmi": 5.277,
           "pager_alert": "green",
@@ -6181,11 +6370,11 @@
           "bearing_from_hotel": "W (272\u00b0)",
           "dist_port_km": 20.7,
           "dist_port_mi": 12.9,
-          "dist_route_km": 20.7,
-          "dist_route_mi": 12.9,
+          "dist_route_km": 21.0,
+          "dist_route_mi": 13.0,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 21.1
         },
@@ -6211,11 +6400,11 @@
           "bearing_from_hotel": "W (270\u00b0)",
           "dist_port_km": 22.4,
           "dist_port_mi": 13.9,
-          "dist_route_km": 22.4,
-          "dist_route_mi": 13.9,
+          "dist_route_km": 22.7,
+          "dist_route_mi": 14.1,
           "closest_route_pt": [
-            33.749,
-            -118.277
+            33.746,
+            -118.276
           ],
           "dist_ship_km": 22.8
         }
@@ -6239,11 +6428,41 @@
       },
       {
         "date": "2026-11-29",
-        "count": 12,
+        "count": 13,
         "max_mag": 2.99
       }
     ],
     "all": [
+      {
+        "id": "ci41582824",
+        "mag": 2.97,
+        "place": "6 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795972788150,
+        "time_iso": "2026-11-29T17:19:48Z",
+        "lat": 33.848,
+        "lon": -118.4612,
+        "depth_km": 11.7,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582824",
+        "dist_family_km": 20.2,
+        "dist_hotel_km": 6.6,
+        "dist_hotel_mi": 4.1,
+        "bearing_from_hotel": "W (263\u00b0)",
+        "dist_port_km": 20.2,
+        "dist_port_mi": 12.6,
+        "dist_route_km": 20.5,
+        "dist_route_mi": 12.7,
+        "closest_route_pt": [
+          33.746,
+          -118.276
+        ],
+        "dist_ship_km": 20.6
+      },
       {
         "id": "ci41582808",
         "mag": 1.55,
@@ -6266,11 +6485,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 20.0,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.4
       },
@@ -6296,11 +6515,11 @@
         "bearing_from_hotel": "E (97\u00b0)",
         "dist_port_km": 1310.3,
         "dist_port_mi": 814.2,
-        "dist_route_km": 954.1,
-        "dist_route_mi": 592.9,
+        "dist_route_km": 954.8,
+        "dist_route_mi": 593.3,
         "closest_route_pt": [
-          23.2,
-          -106.42
+          23.194,
+          -106.421
         ],
         "dist_ship_km": 1310.1
       },
@@ -6326,11 +6545,11 @@
         "bearing_from_hotel": "W (278\u00b0)",
         "dist_port_km": 23.6,
         "dist_port_mi": 14.7,
-        "dist_route_km": 23.7,
-        "dist_route_mi": 14.7,
+        "dist_route_km": 23.9,
+        "dist_route_mi": 14.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.1
       },
@@ -6356,11 +6575,11 @@
         "bearing_from_hotel": "ESE (107\u00b0)",
         "dist_port_km": 257.7,
         "dist_port_mi": 160.1,
-        "dist_route_km": 217.2,
-        "dist_route_mi": 135.0,
+        "dist_route_km": 206.4,
+        "dist_route_mi": 128.3,
         "closest_route_pt": [
-          32.2,
-          -117.65
+          32.353,
+          -117.613
         ],
         "dist_ship_km": 257.4
       },
@@ -6386,11 +6605,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.4,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.5,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.7,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.9
       },
@@ -6416,11 +6635,11 @@
         "bearing_from_hotel": "W (276\u00b0)",
         "dist_port_km": 22.5,
         "dist_port_mi": 14.0,
-        "dist_route_km": 22.5,
-        "dist_route_mi": 14.0,
+        "dist_route_km": 22.8,
+        "dist_route_mi": 14.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.9
       },
@@ -6446,11 +6665,11 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 20.9,
         "dist_port_mi": 13.0,
-        "dist_route_km": 20.9,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -6476,11 +6695,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 20.5,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.5,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.8,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.9
       },
@@ -6506,11 +6725,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 20.6,
         "dist_port_mi": 12.8,
-        "dist_route_km": 20.6,
-        "dist_route_mi": 12.8,
+        "dist_route_km": 20.9,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.0
       },
@@ -6536,11 +6755,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 21.2,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.5,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.6
       },
@@ -6566,11 +6785,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 22.7,
         "dist_port_mi": 14.1,
-        "dist_route_km": 22.7,
-        "dist_route_mi": 14.1,
+        "dist_route_km": 22.9,
+        "dist_route_mi": 14.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.0
       },
@@ -6596,11 +6815,11 @@
         "bearing_from_hotel": "W (273\u00b0)",
         "dist_port_km": 20.4,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.7,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.8
       },
@@ -6626,11 +6845,11 @@
         "bearing_from_hotel": "W (271\u00b0)",
         "dist_port_km": 23.8,
         "dist_port_mi": 14.8,
-        "dist_route_km": 23.9,
-        "dist_route_mi": 14.9,
+        "dist_route_km": 24.1,
+        "dist_route_mi": 15.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.2
       },
@@ -6656,11 +6875,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.8,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.9,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.1,
+        "dist_route_mi": 13.1,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.2
       },
@@ -6686,11 +6905,11 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 19.9,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.3
       },
@@ -6716,11 +6935,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 20.6,
         "dist_port_mi": 12.8,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 20.9,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -6746,11 +6965,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 22.9,
         "dist_port_mi": 14.2,
-        "dist_route_km": 23.0,
-        "dist_route_mi": 14.3,
+        "dist_route_km": 23.2,
+        "dist_route_mi": 14.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.3
       },
@@ -6776,11 +6995,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 24.3,
         "dist_port_mi": 15.1,
-        "dist_route_km": 24.4,
-        "dist_route_mi": 15.2,
+        "dist_route_km": 24.6,
+        "dist_route_mi": 15.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.7
       },
@@ -6806,11 +7025,11 @@
         "bearing_from_hotel": "W (276\u00b0)",
         "dist_port_km": 21.0,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.3,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.4
       },
@@ -6836,11 +7055,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 21.1,
         "dist_port_mi": 13.1,
-        "dist_route_km": 21.1,
-        "dist_route_mi": 13.1,
+        "dist_route_km": 21.4,
+        "dist_route_mi": 13.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.5
       },
@@ -6866,11 +7085,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 20.9,
         "dist_port_mi": 13.0,
-        "dist_route_km": 20.9,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -6896,11 +7115,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.3,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.6,
+        "dist_route_mi": 12.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.7
       },
@@ -6926,11 +7145,11 @@
         "bearing_from_hotel": "W (265\u00b0)",
         "dist_port_km": 20.3,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.6,
+        "dist_route_mi": 12.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.7
       },
@@ -6956,11 +7175,11 @@
         "bearing_from_hotel": "WSW (258\u00b0)",
         "dist_port_km": 21.4,
         "dist_port_mi": 13.3,
-        "dist_route_km": 21.4,
-        "dist_route_mi": 13.3,
+        "dist_route_km": 21.7,
+        "dist_route_mi": 13.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.7
       },
@@ -6986,11 +7205,11 @@
         "bearing_from_hotel": "W (262\u00b0)",
         "dist_port_km": 20.9,
         "dist_port_mi": 13.0,
-        "dist_route_km": 20.9,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -7016,11 +7235,11 @@
         "bearing_from_hotel": "W (261\u00b0)",
         "dist_port_km": 20.5,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.5,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.8,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.9
       },
@@ -7034,7 +7253,7 @@
         "lon": -118.4552,
         "depth_km": 12.3,
         "tsunami": 1,
-        "felt": 2359,
+        "felt": 2363,
         "cdi": 4.1,
         "mmi": 4.553,
         "pager_alert": "green",
@@ -7046,11 +7265,11 @@
         "bearing_from_hotel": "W (265\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 19.9,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.3
       },
@@ -7076,11 +7295,11 @@
         "bearing_from_hotel": "WSW (257\u00b0)",
         "dist_port_km": 20.2,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.2,
-        "dist_route_mi": 12.6,
+        "dist_route_km": 20.5,
+        "dist_route_mi": 12.7,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.6
       },
@@ -7088,11 +7307,11 @@
         "id": "ci41582096",
         "mag": 1.55,
         "place": "22 km NNE of Barstow, CA",
-        "time_ms": 1795918957420,
+        "time_ms": 1795918957440,
         "time_iso": "2026-11-29T02:22:37Z",
-        "lat": 35.0927,
-        "lon": -116.964,
-        "depth_km": 0.5,
+        "lat": 35.0932,
+        "lon": -116.965,
+        "depth_km": 0.8,
         "tsunami": 0,
         "felt": null,
         "cdi": null,
@@ -7106,11 +7325,11 @@
         "bearing_from_hotel": "NE (43\u00b0)",
         "dist_port_km": 191.9,
         "dist_port_mi": 119.2,
-        "dist_route_km": 191.9,
-        "dist_route_mi": 119.2,
+        "dist_route_km": 192.1,
+        "dist_route_mi": 119.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 192.3
       },
@@ -7136,11 +7355,11 @@
         "bearing_from_hotel": "WSW (258\u00b0)",
         "dist_port_km": 20.1,
         "dist_port_mi": 12.5,
-        "dist_route_km": 20.2,
-        "dist_route_mi": 12.6,
+        "dist_route_km": 20.4,
+        "dist_route_mi": 12.7,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.5
       },
@@ -7166,11 +7385,11 @@
         "bearing_from_hotel": "ESE (118\u00b0)",
         "dist_port_km": 265.7,
         "dist_port_mi": 165.1,
-        "dist_route_km": 182.8,
-        "dist_route_mi": 113.6,
+        "dist_route_km": 171.4,
+        "dist_route_mi": 106.5,
         "closest_route_pt": [
-          32.03,
-          -117.565
+          32.018,
+          -117.428
         ],
         "dist_ship_km": 265.4
       },
@@ -7196,11 +7415,11 @@
         "bearing_from_hotel": "W (268\u00b0)",
         "dist_port_km": 23.0,
         "dist_port_mi": 14.3,
-        "dist_route_km": 23.0,
-        "dist_route_mi": 14.3,
+        "dist_route_km": 23.3,
+        "dist_route_mi": 14.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.4
       },
@@ -7226,11 +7445,11 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 21.8,
         "dist_port_mi": 13.5,
-        "dist_route_km": 21.8,
-        "dist_route_mi": 13.5,
+        "dist_route_km": 22.1,
+        "dist_route_mi": 13.7,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.2
       },
@@ -7256,11 +7475,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 21.3,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.4,
-        "dist_route_mi": 13.3,
+        "dist_route_km": 21.6,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.8
       },
@@ -7286,11 +7505,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.6,
         "dist_port_mi": 12.8,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 20.9,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.0
       },
@@ -7316,11 +7535,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 21.9,
         "dist_port_mi": 13.6,
-        "dist_route_km": 22.0,
-        "dist_route_mi": 13.7,
+        "dist_route_km": 22.2,
+        "dist_route_mi": 13.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.3
       },
@@ -7346,11 +7565,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 19.9,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.3
       },
@@ -7376,11 +7595,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 22.8,
         "dist_port_mi": 14.2,
-        "dist_route_km": 22.9,
-        "dist_route_mi": 14.2,
+        "dist_route_km": 23.1,
+        "dist_route_mi": 14.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.2
       },
@@ -7406,11 +7625,11 @@
         "bearing_from_hotel": "W (274\u00b0)",
         "dist_port_km": 24.1,
         "dist_port_mi": 15.0,
-        "dist_route_km": 24.1,
-        "dist_route_mi": 15.0,
+        "dist_route_km": 24.4,
+        "dist_route_mi": 15.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.5
       },
@@ -7436,11 +7655,11 @@
         "bearing_from_hotel": "W (275\u00b0)",
         "dist_port_km": 21.4,
         "dist_port_mi": 13.3,
-        "dist_route_km": 21.4,
-        "dist_route_mi": 13.3,
+        "dist_route_km": 21.7,
+        "dist_route_mi": 13.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.8
       },
@@ -7466,11 +7685,11 @@
         "bearing_from_hotel": "W (261\u00b0)",
         "dist_port_km": 20.8,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.8,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -7496,11 +7715,11 @@
         "bearing_from_hotel": "W (261\u00b0)",
         "dist_port_km": 21.0,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.3,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.4
       },
@@ -7526,11 +7745,11 @@
         "bearing_from_hotel": "WSW (255\u00b0)",
         "dist_port_km": 21.0,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.3,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -7556,11 +7775,11 @@
         "bearing_from_hotel": "W (260\u00b0)",
         "dist_port_km": 21.3,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.3,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.6,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.7
       },
@@ -7586,11 +7805,11 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 21.9,
         "dist_port_mi": 13.6,
-        "dist_route_km": 21.9,
-        "dist_route_mi": 13.6,
+        "dist_route_km": 22.2,
+        "dist_route_mi": 13.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.3
       },
@@ -7616,11 +7835,11 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 23.4,
         "dist_port_mi": 14.5,
-        "dist_route_km": 23.5,
-        "dist_route_mi": 14.6,
+        "dist_route_km": 23.7,
+        "dist_route_mi": 14.7,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.8
       },
@@ -7646,11 +7865,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 21.0,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.3,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.4
       },
@@ -7676,11 +7895,11 @@
         "bearing_from_hotel": "W (277\u00b0)",
         "dist_port_km": 23.8,
         "dist_port_mi": 14.8,
-        "dist_route_km": 23.8,
-        "dist_route_mi": 14.8,
+        "dist_route_km": 24.1,
+        "dist_route_mi": 15.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.2
       },
@@ -7706,11 +7925,11 @@
         "bearing_from_hotel": "W (273\u00b0)",
         "dist_port_km": 21.9,
         "dist_port_mi": 13.6,
-        "dist_route_km": 22.0,
-        "dist_route_mi": 13.7,
+        "dist_route_km": 22.2,
+        "dist_route_mi": 13.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.3
       },
@@ -7736,11 +7955,11 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 21.7,
         "dist_port_mi": 13.5,
-        "dist_route_km": 21.7,
-        "dist_route_mi": 13.5,
+        "dist_route_km": 22.0,
+        "dist_route_mi": 13.7,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.1
       },
@@ -7766,11 +7985,11 @@
         "bearing_from_hotel": "WSW (258\u00b0)",
         "dist_port_km": 20.6,
         "dist_port_mi": 12.8,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 20.9,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.0
       },
@@ -7796,11 +8015,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 23.8,
         "dist_port_mi": 14.8,
-        "dist_route_km": 23.9,
-        "dist_route_mi": 14.9,
+        "dist_route_km": 24.1,
+        "dist_route_mi": 15.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.2
       },
@@ -7826,11 +8045,11 @@
         "bearing_from_hotel": "W (278\u00b0)",
         "dist_port_km": 21.2,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.5,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.6
       },
@@ -7856,11 +8075,11 @@
         "bearing_from_hotel": "W (262\u00b0)",
         "dist_port_km": 20.8,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.8,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.1,
+        "dist_route_mi": 13.1,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.2
       },
@@ -7886,11 +8105,11 @@
         "bearing_from_hotel": "W (281\u00b0)",
         "dist_port_km": 24.0,
         "dist_port_mi": 14.9,
-        "dist_route_km": 24.1,
-        "dist_route_mi": 15.0,
+        "dist_route_km": 24.3,
+        "dist_route_mi": 15.1,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.4
       },
@@ -7916,11 +8135,11 @@
         "bearing_from_hotel": "W (260\u00b0)",
         "dist_port_km": 21.9,
         "dist_port_mi": 13.6,
-        "dist_route_km": 21.9,
-        "dist_route_mi": 13.6,
+        "dist_route_km": 22.2,
+        "dist_route_mi": 13.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.3
       },
@@ -7946,11 +8165,11 @@
         "bearing_from_hotel": "W (261\u00b0)",
         "dist_port_km": 20.0,
         "dist_port_mi": 12.4,
-        "dist_route_km": 20.0,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.3,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.4
       },
@@ -7976,11 +8195,11 @@
         "bearing_from_hotel": "W (268\u00b0)",
         "dist_port_km": 22.9,
         "dist_port_mi": 14.2,
-        "dist_route_km": 22.9,
-        "dist_route_mi": 14.2,
+        "dist_route_km": 23.2,
+        "dist_route_mi": 14.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.3
       },
@@ -8006,11 +8225,11 @@
         "bearing_from_hotel": "W (263\u00b0)",
         "dist_port_km": 21.3,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.3,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.6,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.7
       },
@@ -8036,11 +8255,11 @@
         "bearing_from_hotel": "W (274\u00b0)",
         "dist_port_km": 21.8,
         "dist_port_mi": 13.5,
-        "dist_route_km": 21.8,
-        "dist_route_mi": 13.5,
+        "dist_route_km": 22.1,
+        "dist_route_mi": 13.7,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.2
       },
@@ -8066,11 +8285,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 21.9,
         "dist_port_mi": 13.6,
-        "dist_route_km": 22.0,
-        "dist_route_mi": 13.7,
+        "dist_route_km": 22.2,
+        "dist_route_mi": 13.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.3
       },
@@ -8096,11 +8315,11 @@
         "bearing_from_hotel": "W (265\u00b0)",
         "dist_port_km": 21.1,
         "dist_port_mi": 13.1,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.4,
+        "dist_route_mi": 13.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.5
       },
@@ -8126,11 +8345,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 21.1,
         "dist_port_mi": 13.1,
-        "dist_route_km": 21.1,
-        "dist_route_mi": 13.1,
+        "dist_route_km": 21.4,
+        "dist_route_mi": 13.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.5
       },
@@ -8156,11 +8375,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 23.0,
         "dist_port_mi": 14.3,
-        "dist_route_km": 23.1,
-        "dist_route_mi": 14.4,
+        "dist_route_km": 23.3,
+        "dist_route_mi": 14.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.4
       },
@@ -8186,11 +8405,11 @@
         "bearing_from_hotel": "W (261\u00b0)",
         "dist_port_km": 21.1,
         "dist_port_mi": 13.1,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.4,
+        "dist_route_mi": 13.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.5
       },
@@ -8216,11 +8435,11 @@
         "bearing_from_hotel": "W (259\u00b0)",
         "dist_port_km": 21.0,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -8246,11 +8465,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 21.0,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.3,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.4
       },
@@ -8276,11 +8495,11 @@
         "bearing_from_hotel": "W (268\u00b0)",
         "dist_port_km": 22.0,
         "dist_port_mi": 13.7,
-        "dist_route_km": 22.1,
-        "dist_route_mi": 13.7,
+        "dist_route_km": 22.3,
+        "dist_route_mi": 13.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.4
       },
@@ -8306,11 +8525,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 22.0,
         "dist_port_mi": 13.7,
-        "dist_route_km": 22.0,
-        "dist_route_mi": 13.7,
+        "dist_route_km": 22.3,
+        "dist_route_mi": 13.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.4
       },
@@ -8336,11 +8555,11 @@
         "bearing_from_hotel": "W (273\u00b0)",
         "dist_port_km": 22.5,
         "dist_port_mi": 14.0,
-        "dist_route_km": 22.5,
-        "dist_route_mi": 14.0,
+        "dist_route_km": 22.8,
+        "dist_route_mi": 14.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.9
       },
@@ -8366,11 +8585,11 @@
         "bearing_from_hotel": "W (262\u00b0)",
         "dist_port_km": 21.6,
         "dist_port_mi": 13.4,
-        "dist_route_km": 21.6,
-        "dist_route_mi": 13.4,
+        "dist_route_km": 21.8,
+        "dist_route_mi": 13.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.9
       },
@@ -8396,11 +8615,11 @@
         "bearing_from_hotel": "WNW (284\u00b0)",
         "dist_port_km": 24.2,
         "dist_port_mi": 15.0,
-        "dist_route_km": 24.3,
-        "dist_route_mi": 15.1,
+        "dist_route_km": 24.6,
+        "dist_route_mi": 15.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.7
       },
@@ -8426,11 +8645,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 21.1,
         "dist_port_mi": 13.1,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.4,
+        "dist_route_mi": 13.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.5
       },
@@ -8456,11 +8675,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 20.7,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -8486,11 +8705,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.4,
         "dist_port_mi": 12.7,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.7,
+        "dist_route_mi": 12.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.8
       },
@@ -8516,11 +8735,11 @@
         "bearing_from_hotel": "W (260\u00b0)",
         "dist_port_km": 20.6,
         "dist_port_mi": 12.8,
-        "dist_route_km": 20.6,
-        "dist_route_mi": 12.8,
+        "dist_route_km": 20.9,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.0
       },
@@ -8546,11 +8765,11 @@
         "bearing_from_hotel": "W (260\u00b0)",
         "dist_port_km": 21.1,
         "dist_port_mi": 13.1,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.4,
+        "dist_route_mi": 13.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.5
       },
@@ -8576,11 +8795,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 22.4,
         "dist_port_mi": 13.9,
-        "dist_route_km": 22.4,
-        "dist_route_mi": 13.9,
+        "dist_route_km": 22.7,
+        "dist_route_mi": 14.1,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.8
       },
@@ -8606,11 +8825,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 21.2,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.5,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.6
       },
@@ -8636,11 +8855,11 @@
         "bearing_from_hotel": "W (263\u00b0)",
         "dist_port_km": 21.5,
         "dist_port_mi": 13.4,
-        "dist_route_km": 21.5,
-        "dist_route_mi": 13.4,
+        "dist_route_km": 21.8,
+        "dist_route_mi": 13.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.9
       },
@@ -8666,11 +8885,11 @@
         "bearing_from_hotel": "W (260\u00b0)",
         "dist_port_km": 21.0,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.3,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.4
       },
@@ -8696,11 +8915,11 @@
         "bearing_from_hotel": "W (263\u00b0)",
         "dist_port_km": 20.9,
         "dist_port_mi": 13.0,
-        "dist_route_km": 20.9,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -8726,11 +8945,11 @@
         "bearing_from_hotel": "W (269\u00b0)",
         "dist_port_km": 20.9,
         "dist_port_mi": 13.0,
-        "dist_route_km": 20.9,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -8756,11 +8975,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 20.9,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -8786,11 +9005,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 21.0,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.3,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.4
       },
@@ -8816,11 +9035,11 @@
         "bearing_from_hotel": "NNE (21\u00b0)",
         "dist_port_km": 224.0,
         "dist_port_mi": 139.2,
-        "dist_route_km": 224.0,
-        "dist_route_mi": 139.2,
+        "dist_route_km": 224.2,
+        "dist_route_mi": 139.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 224.5
       },
@@ -8846,11 +9065,11 @@
         "bearing_from_hotel": "W (266\u00b0)",
         "dist_port_km": 21.5,
         "dist_port_mi": 13.4,
-        "dist_route_km": 21.6,
-        "dist_route_mi": 13.4,
+        "dist_route_km": 21.8,
+        "dist_route_mi": 13.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.9
       },
@@ -8876,11 +9095,11 @@
         "bearing_from_hotel": "W (271\u00b0)",
         "dist_port_km": 22.9,
         "dist_port_mi": 14.2,
-        "dist_route_km": 23.0,
-        "dist_route_mi": 14.3,
+        "dist_route_km": 23.2,
+        "dist_route_mi": 14.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.3
       },
@@ -8906,11 +9125,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 21.7,
         "dist_port_mi": 13.5,
-        "dist_route_km": 21.8,
-        "dist_route_mi": 13.5,
+        "dist_route_km": 22.0,
+        "dist_route_mi": 13.7,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.1
       },
@@ -8936,11 +9155,11 @@
         "bearing_from_hotel": "W (263\u00b0)",
         "dist_port_km": 21.7,
         "dist_port_mi": 13.5,
-        "dist_route_km": 21.7,
-        "dist_route_mi": 13.5,
+        "dist_route_km": 22.0,
+        "dist_route_mi": 13.7,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.1
       },
@@ -8966,11 +9185,11 @@
         "bearing_from_hotel": "WSW (257\u00b0)",
         "dist_port_km": 21.6,
         "dist_port_mi": 13.4,
-        "dist_route_km": 21.6,
-        "dist_route_mi": 13.4,
+        "dist_route_km": 21.9,
+        "dist_route_mi": 13.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.0
       },
@@ -8996,11 +9215,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 20.3,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.3,
-        "dist_route_mi": 12.6,
+        "dist_route_km": 20.6,
+        "dist_route_mi": 12.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.7
       },
@@ -9026,11 +9245,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 23.1,
         "dist_port_mi": 14.4,
-        "dist_route_km": 23.1,
-        "dist_route_mi": 14.4,
+        "dist_route_km": 23.4,
+        "dist_route_mi": 14.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.5
       },
@@ -9056,11 +9275,11 @@
         "bearing_from_hotel": "W (268\u00b0)",
         "dist_port_km": 23.6,
         "dist_port_mi": 14.7,
-        "dist_route_km": 23.6,
-        "dist_route_mi": 14.7,
+        "dist_route_km": 23.9,
+        "dist_route_mi": 14.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 24.0
       },
@@ -9086,11 +9305,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 20.8,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.8,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.1,
+        "dist_route_mi": 13.1,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.2
       },
@@ -9116,11 +9335,11 @@
         "bearing_from_hotel": "W (265\u00b0)",
         "dist_port_km": 22.4,
         "dist_port_mi": 13.9,
-        "dist_route_km": 22.4,
-        "dist_route_mi": 13.9,
+        "dist_route_km": 22.7,
+        "dist_route_mi": 14.1,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.8
       },
@@ -9146,11 +9365,11 @@
         "bearing_from_hotel": "W (268\u00b0)",
         "dist_port_km": 21.1,
         "dist_port_mi": 13.1,
-        "dist_route_km": 21.2,
-        "dist_route_mi": 13.2,
+        "dist_route_km": 21.4,
+        "dist_route_mi": 13.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.5
       },
@@ -9176,11 +9395,11 @@
         "bearing_from_hotel": "WNW (282\u00b0)",
         "dist_port_km": 21.3,
         "dist_port_mi": 13.2,
-        "dist_route_km": 21.4,
-        "dist_route_mi": 13.3,
+        "dist_route_km": 21.6,
+        "dist_route_mi": 13.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.8
       },
@@ -9206,11 +9425,11 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 22.1,
         "dist_port_mi": 13.7,
-        "dist_route_km": 22.1,
-        "dist_route_mi": 13.7,
+        "dist_route_km": 22.4,
+        "dist_route_mi": 13.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.5
       },
@@ -9236,11 +9455,11 @@
         "bearing_from_hotel": "W (274\u00b0)",
         "dist_port_km": 21.9,
         "dist_port_mi": 13.6,
-        "dist_route_km": 21.9,
-        "dist_route_mi": 13.6,
+        "dist_route_km": 22.2,
+        "dist_route_mi": 13.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.3
       },
@@ -9266,11 +9485,11 @@
         "bearing_from_hotel": "W (260\u00b0)",
         "dist_port_km": 20.6,
         "dist_port_mi": 12.8,
-        "dist_route_km": 20.6,
-        "dist_route_mi": 12.8,
+        "dist_route_km": 20.9,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.0
       },
@@ -9296,11 +9515,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 20.7,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -9326,23 +9545,23 @@
         "bearing_from_hotel": "WNW (289\u00b0)",
         "dist_port_km": 22.1,
         "dist_port_mi": 13.7,
-        "dist_route_km": 22.1,
-        "dist_route_mi": 13.7,
+        "dist_route_km": 22.4,
+        "dist_route_mi": 13.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.5
       },
       {
         "id": "ci41581256",
         "mag": 2.16,
-        "place": "13 km WSW of Avalon, CA",
-        "time_ms": 1795888810830,
-        "time_iso": "2026-11-28T18:00:10Z",
-        "lat": 33.3135,
-        "lon": -118.4663,
-        "depth_km": 18.7,
+        "place": "6 km WSW of Manhattan Beach, CA",
+        "time_ms": 1795888819870,
+        "time_iso": "2026-11-28T18:00:19Z",
+        "lat": 33.8628,
+        "lon": -118.4752,
+        "depth_km": 11.8,
         "tsunami": 0,
         "felt": 0,
         "cdi": 1,
@@ -9350,19 +9569,19 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581256",
-        "dist_family_km": 51.5,
-        "dist_hotel_km": 60.7,
-        "dist_hotel_mi": 37.7,
-        "bearing_from_hotel": "S (187\u00b0)",
-        "dist_port_km": 51.5,
-        "dist_port_mi": 32.0,
-        "dist_route_km": 2.1,
-        "dist_route_mi": 1.3,
+        "dist_family_km": 22.2,
+        "dist_hotel_km": 7.8,
+        "dist_hotel_mi": 4.8,
+        "bearing_from_hotel": "W (276\u00b0)",
+        "dist_port_km": 22.2,
+        "dist_port_mi": 13.8,
+        "dist_route_km": 22.5,
+        "dist_route_mi": 14.0,
         "closest_route_pt": [
-          33.3,
-          -118.45
+          33.746,
+          -118.276
         ],
-        "dist_ship_km": 51.0
+        "dist_ship_km": 22.6
       },
       {
         "id": "ci41581248",
@@ -9386,11 +9605,11 @@
         "bearing_from_hotel": "W (279\u00b0)",
         "dist_port_km": 23.0,
         "dist_port_mi": 14.3,
-        "dist_route_km": 23.0,
-        "dist_route_mi": 14.3,
+        "dist_route_km": 23.3,
+        "dist_route_mi": 14.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.4
       },
@@ -9416,11 +9635,11 @@
         "bearing_from_hotel": "W (268\u00b0)",
         "dist_port_km": 23.2,
         "dist_port_mi": 14.4,
-        "dist_route_km": 23.2,
-        "dist_route_mi": 14.4,
+        "dist_route_km": 23.5,
+        "dist_route_mi": 14.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.6
       },
@@ -9446,11 +9665,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 22.6,
         "dist_port_mi": 14.0,
-        "dist_route_km": 22.6,
-        "dist_route_mi": 14.0,
+        "dist_route_km": 22.9,
+        "dist_route_mi": 14.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.0
       },
@@ -9476,11 +9695,11 @@
         "bearing_from_hotel": "WNW (287\u00b0)",
         "dist_port_km": 22.6,
         "dist_port_mi": 14.0,
-        "dist_route_km": 22.7,
-        "dist_route_mi": 14.1,
+        "dist_route_km": 22.9,
+        "dist_route_mi": 14.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.1
       },
@@ -9506,11 +9725,11 @@
         "bearing_from_hotel": "W (261\u00b0)",
         "dist_port_km": 20.3,
         "dist_port_mi": 12.6,
-        "dist_route_km": 20.4,
-        "dist_route_mi": 12.7,
+        "dist_route_km": 20.6,
+        "dist_route_mi": 12.8,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.7
       },
@@ -9536,11 +9755,11 @@
         "bearing_from_hotel": "W (267\u00b0)",
         "dist_port_km": 22.8,
         "dist_port_mi": 14.2,
-        "dist_route_km": 22.9,
-        "dist_route_mi": 14.2,
+        "dist_route_km": 23.1,
+        "dist_route_mi": 14.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.2
       },
@@ -9566,11 +9785,11 @@
         "bearing_from_hotel": "WSW (251\u00b0)",
         "dist_port_km": 19.6,
         "dist_port_mi": 12.2,
-        "dist_route_km": 19.6,
-        "dist_route_mi": 12.2,
+        "dist_route_km": 19.8,
+        "dist_route_mi": 12.3,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 19.9
       },
@@ -9596,11 +9815,11 @@
         "bearing_from_hotel": "W (268\u00b0)",
         "dist_port_km": 22.0,
         "dist_port_mi": 13.7,
-        "dist_route_km": 22.0,
-        "dist_route_mi": 13.7,
+        "dist_route_km": 22.3,
+        "dist_route_mi": 13.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.4
       },
@@ -9626,11 +9845,11 @@
         "bearing_from_hotel": "W (275\u00b0)",
         "dist_port_km": 22.1,
         "dist_port_mi": 13.7,
-        "dist_route_km": 22.2,
-        "dist_route_mi": 13.8,
+        "dist_route_km": 22.4,
+        "dist_route_mi": 13.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.6
       },
@@ -9656,11 +9875,11 @@
         "bearing_from_hotel": "W (264\u00b0)",
         "dist_port_km": 22.8,
         "dist_port_mi": 14.2,
-        "dist_route_km": 22.9,
-        "dist_route_mi": 14.2,
+        "dist_route_km": 23.1,
+        "dist_route_mi": 14.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.2
       },
@@ -9686,11 +9905,11 @@
         "bearing_from_hotel": "W (262\u00b0)",
         "dist_port_km": 23.2,
         "dist_port_mi": 14.4,
-        "dist_route_km": 23.2,
-        "dist_route_mi": 14.4,
+        "dist_route_km": 23.4,
+        "dist_route_mi": 14.5,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.5
       },
@@ -9716,11 +9935,11 @@
         "bearing_from_hotel": "WSW (253\u00b0)",
         "dist_port_km": 19.9,
         "dist_port_mi": 12.4,
-        "dist_route_km": 20.0,
-        "dist_route_mi": 12.4,
+        "dist_route_km": 20.2,
+        "dist_route_mi": 12.6,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 20.3
       },
@@ -9746,11 +9965,11 @@
         "bearing_from_hotel": "W (259\u00b0)",
         "dist_port_km": 20.7,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -9776,11 +9995,11 @@
         "bearing_from_hotel": "W (259\u00b0)",
         "dist_port_km": 22.6,
         "dist_port_mi": 14.0,
-        "dist_route_km": 22.6,
-        "dist_route_mi": 14.0,
+        "dist_route_km": 22.9,
+        "dist_route_mi": 14.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 23.0
       },
@@ -9806,11 +10025,11 @@
         "bearing_from_hotel": "WSW (258\u00b0)",
         "dist_port_km": 20.9,
         "dist_port_mi": 13.0,
-        "dist_route_km": 21.0,
-        "dist_route_mi": 13.0,
+        "dist_route_km": 21.2,
+        "dist_route_mi": 13.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.3
       },
@@ -9824,7 +10043,7 @@
         "lon": -118.4598,
         "depth_km": 12.8,
         "tsunami": 1,
-        "felt": 28776,
+        "felt": 28785,
         "cdi": 5.6,
         "mmi": 5.277,
         "pager_alert": "green",
@@ -9836,11 +10055,11 @@
         "bearing_from_hotel": "W (272\u00b0)",
         "dist_port_km": 20.7,
         "dist_port_mi": 12.9,
-        "dist_route_km": 20.7,
-        "dist_route_mi": 12.9,
+        "dist_route_km": 21.0,
+        "dist_route_mi": 13.0,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 21.1
       },
@@ -9866,11 +10085,11 @@
         "bearing_from_hotel": "W (270\u00b0)",
         "dist_port_km": 22.4,
         "dist_port_mi": 13.9,
-        "dist_route_km": 22.4,
-        "dist_route_mi": 13.9,
+        "dist_route_km": 22.7,
+        "dist_route_mi": 14.1,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 22.8
       },
@@ -9896,11 +10115,11 @@
         "bearing_from_hotel": "ESE (118\u00b0)",
         "dist_port_km": 214.3,
         "dist_port_mi": 133.2,
-        "dist_route_km": 153.3,
-        "dist_route_mi": 95.3,
+        "dist_route_km": 142.5,
+        "dist_route_mi": 88.5,
         "closest_route_pt": [
-          32.2,
-          -117.65
+          32.353,
+          -117.613
         ],
         "dist_ship_km": 214.0
       },
@@ -9926,11 +10145,11 @@
         "bearing_from_hotel": "NNW (337\u00b0)",
         "dist_port_km": 173.8,
         "dist_port_mi": 108.0,
-        "dist_route_km": 173.8,
-        "dist_route_mi": 108.0,
+        "dist_route_km": 174.2,
+        "dist_route_mi": 108.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 174.4
       },
@@ -9956,11 +10175,11 @@
         "bearing_from_hotel": "N (356\u00b0)",
         "dist_port_km": 59.1,
         "dist_port_mi": 36.7,
-        "dist_route_km": 59.1,
-        "dist_route_mi": 36.7,
+        "dist_route_km": 59.4,
+        "dist_route_mi": 36.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 59.7
       },
@@ -9986,11 +10205,11 @@
         "bearing_from_hotel": "E (95\u00b0)",
         "dist_port_km": 1362.5,
         "dist_port_mi": 846.6,
-        "dist_route_km": 1010.9,
-        "dist_route_mi": 628.1,
+        "dist_route_km": 1011.6,
+        "dist_route_mi": 628.6,
         "closest_route_pt": [
-          23.2,
-          -106.42
+          23.194,
+          -106.421
         ],
         "dist_ship_km": 1362.4
       },
@@ -10016,11 +10235,11 @@
         "bearing_from_hotel": "N (3\u00b0)",
         "dist_port_km": 56.2,
         "dist_port_mi": 34.9,
-        "dist_route_km": 56.2,
-        "dist_route_mi": 34.9,
+        "dist_route_km": 56.6,
+        "dist_route_mi": 35.2,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 56.8
       },
@@ -10046,11 +10265,11 @@
         "bearing_from_hotel": "NW (312\u00b0)",
         "dist_port_km": 147.9,
         "dist_port_mi": 91.9,
-        "dist_route_km": 148.0,
-        "dist_route_mi": 92.0,
+        "dist_route_km": 148.3,
+        "dist_route_mi": 92.1,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 148.4
       },
@@ -10076,11 +10295,11 @@
         "bearing_from_hotel": "E (80\u00b0)",
         "dist_port_km": 904.0,
         "dist_port_mi": 561.7,
-        "dist_route_km": 895.3,
-        "dist_route_mi": 556.3,
+        "dist_route_km": 883.5,
+        "dist_route_mi": 549.0,
         "closest_route_pt": [
-          32.03,
-          -117.565
+          31.817,
+          -117.317
         ],
         "dist_ship_km": 904.0
       },
@@ -10106,11 +10325,11 @@
         "bearing_from_hotel": "NW (312\u00b0)",
         "dist_port_km": 138.0,
         "dist_port_mi": 85.7,
-        "dist_route_km": 138.0,
-        "dist_route_mi": 85.7,
+        "dist_route_km": 138.3,
+        "dist_route_mi": 85.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 138.5
       },
@@ -10136,11 +10355,11 @@
         "bearing_from_hotel": "NNE (17\u00b0)",
         "dist_port_km": 237.7,
         "dist_port_mi": 147.7,
-        "dist_route_km": 237.7,
-        "dist_route_mi": 147.7,
+        "dist_route_km": 238.0,
+        "dist_route_mi": 147.9,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.746,
+          -118.276
         ],
         "dist_ship_km": 238.3
       },
@@ -10166,11 +10385,11 @@
         "bearing_from_hotel": "E (94\u00b0)",
         "dist_port_km": 1411.9,
         "dist_port_mi": 877.3,
-        "dist_route_km": 1028.4,
-        "dist_route_mi": 639.0,
+        "dist_route_km": 1029.1,
+        "dist_route_mi": 639.5,
         "closest_route_pt": [
-          23.2,
-          -106.42
+          23.194,
+          -106.421
         ],
         "dist_ship_km": 1411.8
       },
@@ -10196,11 +10415,11 @@
         "bearing_from_hotel": "E (80\u00b0)",
         "dist_port_km": 128.6,
         "dist_port_mi": 79.9,
-        "dist_route_km": 128.6,
-        "dist_route_mi": 79.9,
+        "dist_route_km": 127.8,
+        "dist_route_mi": 79.4,
         "closest_route_pt": [
-          33.749,
-          -118.277
+          33.705,
+          -118.252
         ],
         "dist_ship_km": 128.7
       }
@@ -10447,6 +10666,14 @@
         {
           "collected_at": "2026-11-29T17:11:57Z",
           "seen_at": "2026-11-29T17:09:24Z",
+          "lat": 33.74369,
+          "lon": -118.27647,
+          "sog": 0.0,
+          "heading": 206.0
+        },
+        {
+          "collected_at": "2026-11-29T17:29:45Z",
+          "seen_at": "2026-11-29T17:27:24Z",
           "lat": 33.74369,
           "lon": -118.27647,
           "sog": 0.0,
@@ -10733,6 +10960,16 @@
           "wind_mph": 1.1,
           "pressure_hpa": 1015.1,
           "quake_count": 132
+        },
+        {
+          "collected_at": "2026-11-29T17:29:45Z",
+          "trip_day": 3,
+          "temp_f": 62.4,
+          "wave_ft": 3.018,
+          "swell_period_s": 9.25,
+          "wind_mph": 2.2,
+          "pressure_hpa": 1015.2,
+          "quake_count": 133
         }
       ]
     }
