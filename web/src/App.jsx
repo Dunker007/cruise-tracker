@@ -692,8 +692,8 @@ export default function App() {
               <strong>Now:</strong> {activeDay.location}
               <span className="loc-est">
                 {here.target === 'ship'
-                  ? 'Aboard Norwegian Encore · live AIS position'
-                  : 'Location estimated from the shared itinerary'}
+                  ? 'Aboard Norwegian Encore · live AIS (Automatic Identification System) ship radio position'
+                  : 'Location estimated from the shared itinerary · Ship tracked via AIS (Automatic Identification System)'}
               </span>
             </div>
           )}
@@ -822,7 +822,9 @@ export default function App() {
               )}
               <strong>{activeDay.location}</strong>
               <span className="glance-where">
-                · {here.target === 'ship' ? 'Aboard Norwegian Encore (live AIS)' : here.shipSubline}
+                · {here.target === 'ship'
+                  ? 'Aboard Norwegian Encore · live AIS (Automatic Identification System)'
+                  : `${here.shipSubline} · AIS (Automatic Identification System)`}
               </span>
             </div>
             <p className="glance-headline">{band}</p>
@@ -1942,7 +1944,7 @@ export default function App() {
           const totalPos =
             (data.history?.inbound?.ais_track?.length || 0) + (data.history?.ais_track?.length || 0);
           return (
-            <details className="card sensor-drawer curious-drawer" style={{ marginBottom: 16 }} open={activeDay.day < 3 ? true : undefined}>
+            <details className="card sensor-drawer curious-drawer" style={{ marginBottom: 16 }} open>
               <summary className="sensor-summary">
                 <span className="card-title">
                   <Anchor size={15} /> For the curious · Ocean buoys, ship trends &amp; offshore quakes
@@ -1960,7 +1962,7 @@ export default function App() {
                   ) : null}
                   <span className="ext-pill">{totalPos} ship readings</span>
                   <span className="ext-pill">{data.earthquakes.total_corridor} USGS quakes</span>
-                  <span className="sensor-toggle-hint">Open</span>
+                  <span className="sensor-toggle-hint">Details</span>
                 </span>
               </summary>
 

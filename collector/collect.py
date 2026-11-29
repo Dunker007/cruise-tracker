@@ -189,26 +189,65 @@ BUOYS = [
     {"id": "46232", "name": "Point Loma South", "lat": 32.530, "lon": -117.431},
 ]
 
-# Approximate nautical cruise track waypoints (LA -> Cabo -> Mazatlan -> PV -> LA)
+# Navigable maritime shipping track (San Pedro -> Angels Gate -> Gulf of Santa Catalina TSS
+# -> Baja Pacific shipping lane -> Cabo -> Mazatlán -> Bahía de Banderas / PV -> northbound lane -> San Pedro)
 ROUTE_WAYPOINTS = [
-    [33.749, -118.277],
-    [33.30, -118.45],
-    [32.20, -117.65],
-    [30.50, -116.80],
-    [28.50, -116.00],
-    [26.50, -114.60],
-    [24.50, -112.50],
-    [22.88, -109.91],  # Cabo
-    [22.85, -108.20],
-    [23.20, -106.42],  # Mazatlan
-    [21.90, -105.90],
-    [20.65, -105.24],  # Puerto Vallarta
-    [21.60, -107.20],
-    [23.20, -110.60],
-    [26.00, -114.20],
-    [29.50, -116.50],
-    [32.40, -117.80],
-    [33.749, -118.277],
+    # Outbound: World Cruise Center Berth 91–93 -> Main Channel -> Angels Gate -> Gulf of Santa Catalina southbound TSS
+    [33.7460, -118.2760],
+    [33.7365, -118.2750],
+    [33.7200, -118.2680],
+    [33.7050, -118.2520],  # Angels Gate
+    [33.6550, -118.2530],  # Precautionary Area (south of Pt. Fermin)
+    [33.5200, -118.2350],  # Southbound TSS lane (east of Catalina)
+    [33.3400, -118.1750],  # Abreast Avalon / East End Catalina
+    [32.9500, -117.9500],  # Gulf of Santa Catalina
+    [32.4200, -117.6500],  # Off San Diego (west of Coronado Islands)
+    # Baja California southbound shipping corridor (clear seaward of all islands & headlands)
+    [31.7500, -117.2800],  # Off Punta Banda / Ensenada
+    [30.3500, -116.5500],  # Off San Quintín
+    [28.9500, -115.9800],
+    [28.1500, -115.7800],  # West of Islas San Benito & Isla Cedros
+    [27.4500, -115.2000],  # Clear SW of Punta Eugenia
+    [26.1000, -113.6500],
+    [24.5500, -112.3500],  # Clear SW of Cabo San Lázaro & Isla Santa Margarita
+    [23.4500, -110.6500],  # Off Todos Santos
+    [22.8350, -110.0300],  # Rounding Cabo Falso
+    [22.8400, -109.9100],  # Rounding El Arco / Land's End
+    [22.8800, -109.9040],  # Cabo San Lucas anchorage
+    # Cabo -> Mazatlán across mouth of Sea of Cortez
+    [22.8450, -109.8850],
+    [22.9200, -108.9000],
+    [23.0800, -107.4000],
+    [23.1680, -106.4550],  # Mazatlán harbor approach (south of El Faro)
+    [23.1940, -106.4210],  # Mazatlán cruise terminal
+    # Mazatlán -> Puerto Vallarta (east of Islas Marías, rounding Punta Mita into Bahía de Banderas)
+    [23.1680, -106.4550],
+    [22.3500, -106.1500],
+    [21.4500, -105.8500],  # Nayarit channel east of Islas Marías
+    [20.7800, -105.7000],  # Clearing NW of Punta Mita
+    [20.6350, -105.6300],  # Bahía de Banderas entrance (clear of Islas Marietas)
+    [20.6480, -105.3800],
+    [20.6534, -105.2420],  # Puerto Vallarta Terminal Marítima
+    # Northbound return: PV -> open Pacific SW of Islas Marías & Cabo -> Baja northbound lane -> LA
+    [20.6480, -105.3800],
+    [20.5800, -105.7800],  # Clear west of Punta Mita
+    [21.2500, -107.1000],  # Seaward SW of Islas Marías
+    [22.6500, -109.9500],  # Passing ~12 nm SW of Cabo Falso
+    [23.5000, -110.9500],
+    [24.5500, -112.5500],  # Seaward of Cabo San Lázaro
+    [26.2000, -114.0500],
+    [27.5500, -115.4500],  # Seaward of Punta Eugenia
+    [28.3000, -115.9500],  # West of San Benito & Cedros (matches Encore AIS corridor)
+    [29.4300, -116.3600],
+    [30.9800, -117.0300],
+    [31.8900, -117.4300],
+    [32.6000, -117.7400],
+    [33.2500, -118.0800],  # Northbound Gulf of Santa Catalina TSS lane
+    [33.5600, -118.1950],
+    [33.6600, -118.2350],  # Precautionary Area
+    [33.7050, -118.2520],  # Angels Gate
+    [33.7220, -118.2680],
+    [33.7460, -118.2760],  # World Cruise Center Berth 91–93
 ]
 
 UA = "LuxRig-CruiseTracker/1.0 (DLX Studios; cruise.dlxstudios.ai)"

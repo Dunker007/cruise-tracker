@@ -167,12 +167,69 @@ export default function TacticalMap({
 
     grp.clearLayers();
 
-    // 1. Route polyline
-    if (layers.route && data.trip?.route_waypoints?.length) {
-      L.polyline(data.trip.route_waypoints, {
+    // 1. Route polyline (use detailed navigable track if snapshot still holds older coarse 18-pt array)
+    const rawRoute = data.trip?.route_waypoints || [];
+    const routePts =
+      rawRoute.length > 25
+        ? rawRoute
+        : [
+            [33.746, -118.276],
+            [33.7365, -118.275],
+            [33.72, -118.268],
+            [33.705, -118.252],
+            [33.655, -118.253],
+            [33.52, -118.235],
+            [33.34, -118.175],
+            [32.95, -117.95],
+            [32.42, -117.65],
+            [31.75, -117.28],
+            [30.35, -116.55],
+            [28.95, -115.98],
+            [28.15, -115.78],
+            [27.45, -115.2],
+            [26.1, -113.65],
+            [24.55, -112.35],
+            [23.45, -110.65],
+            [22.835, -110.03],
+            [22.84, -109.91],
+            [22.88, -109.904],
+            [22.845, -109.885],
+            [22.92, -108.9],
+            [23.08, -107.4],
+            [23.168, -106.455],
+            [23.194, -106.421],
+            [23.168, -106.455],
+            [22.35, -106.15],
+            [21.45, -105.85],
+            [20.78, -105.7],
+            [20.635, -105.63],
+            [20.648, -105.38],
+            [20.6534, -105.242],
+            [20.648, -105.38],
+            [20.58, -105.78],
+            [21.25, -107.1],
+            [22.65, -109.95],
+            [23.5, -110.95],
+            [24.55, -112.55],
+            [26.2, -114.05],
+            [27.55, -115.45],
+            [28.3, -115.95],
+            [29.43, -116.36],
+            [30.98, -117.03],
+            [31.89, -117.43],
+            [32.6, -117.74],
+            [33.25, -118.08],
+            [33.56, -118.195],
+            [33.66, -118.235],
+            [33.705, -118.252],
+            [33.722, -118.268],
+            [33.746, -118.276],
+          ];
+    if (layers.route && routePts.length) {
+      L.polyline(routePts, {
         color: '#38bdf8',
         weight: 2.2,
-        opacity: 0.65,
+        opacity: 0.72,
         dashArray: '6 7',
       }).addTo(grp);
     }
@@ -577,7 +634,13 @@ export default function TacticalMap({
       const nearChannel = Math.abs(lat - 33.65) < 0.28 && Math.abs(lon - -118.3) < 0.35;
       fly([lat, lon], nearHarbor ? 13 : nearChannel ? 11 : 7);
     } else if (focusTarget.type === 'route') {
-      fly([27.3, -112.2], 5);
+      map.flyToBounds(
+        [
+          [20.2, -119.2],
+          [34.2, -104.8],
+        ],
+        { padding: [26, 26], duration: reduce ? 0 : 0.9 }
+      );
     }
   }, [focusTarget?.t, focusTarget?.type]);
 
