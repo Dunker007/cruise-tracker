@@ -124,10 +124,11 @@ Do not `git add -A`. Do not delete the database, the quake archive, or the camer
 - `web/src/App.jsx` — page order and header
 - `web/src/components/BubbleBoard.jsx` — Today, Tonight, Tomorrow
 - `web/src/styles.css` — `.story-grid` areas `today tonight` / `tomorrow news`
-- `web/src/components/TacticalMap.jsx` — map, quake-zone ring, hotel label
+- `web/src/components/TacticalMap.jsx` — map, quake-zone ring, `"You are here"` label, local GPS Trip Pic pins
+- `web/src/components/TripPics.jsx` & `web/src/photoMeta.js` — device-local IndexedDB photos, EXIF time/GPS reader, full-screen Lightbox
 - `web/src/quake.js` — `quakeZone()`, USGS merge
 - `web/src/nearby.js` — date-keyed port and walk notes
-- `web/src/hourBand.js` — the sentence under the header
+- `web/src/hourBand.js` — header hour line, `embarkState()`, `youAreHereState()`
 - `collector/collect.py` — live feeds and `--publish`
 - `netlify.toml` — publish `docs`, no build
 

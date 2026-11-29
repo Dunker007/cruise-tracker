@@ -121,13 +121,15 @@ function readJpeg(bytes) {
       const start = o + 4;
       if (
         bytes[start] === 0x45 &&
+        bytes[start] === 0x45 &&
         bytes[start + 1] === 0x78 &&
         bytes[start + 2] === 0x69 &&
         bytes[start + 3] === 0x66 &&
         bytes[start + 4] === 0 &&
         bytes[start + 5] === 0
       ) {
-        return parseTiff(view, start + 6);
+        const parsed = parseTiff(view, start + 6);
+        if (parsed) return parsed;
       }
     }
     o += 2 + len;
@@ -164,7 +166,13 @@ export async function readPhotoMeta(file) {
     return { taken: scanned, offset: jpeg?.offset || null, lat: jpeg?.lat ?? null, lon: jpeg?.lon ?? null, timeSource: 'camera' };
   }
   const taken = phoneStamp(file.lastModified);
-  return { taken, offset: null, lat: null, lon: null, timeSource: taken ? 'phone' : 'none' };
+  return {
+    taken,
+    offset: jpeg?.offset || null,
+    lat: jpeg?.lat ?? null,
+    lon: jpeg?.lon ?? null,
+    timeSource: taken ? 'phone' : 'none',
+  };
 }
 
 export function clockLabel(taken) {

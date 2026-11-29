@@ -23,7 +23,7 @@ import TacticalMap from './components/TacticalMap.jsx';
 import TelemetryCharts from './components/TelemetryCharts.jsx';
 import SwarmBoard from './components/SwarmBoard.jsx';
 import BubbleBoard from './components/BubbleBoard.jsx';
-import { DayPics, useTripPics } from './components/TripPics.jsx';
+import { DayPics, PicLightbox, useTripPics } from './components/TripPics.jsx';
 import { hourLine, itineraryClock, portIdForDay, youAreHereState } from './hourBand.js';
 import { applyUsgsFeatures, swarmPulse, ageLabel, quakeZone, USGS_CORRIDOR_URL, USGS_LOCAL_URL } from './quake.js';
 
@@ -118,7 +118,15 @@ export default function App() {
   const [wxTarget, setWxTarget] = useState('family'); // 'family' | 'ship'
   const [quakeSort, setQuakeSort] = useState('latest');
   const [selectedQuakeId, setSelectedQuakeId] = useState(null);
-  const [layers, setLayers] = useState({ route: true, quakes: true, buoys: true, swell: true, radar: true, nautical: true });
+  const [layers, setLayers] = useState({
+    route: true,
+    quakes: true,
+    buoys: true,
+    swell: true,
+    radar: true,
+    nautical: true,
+    pics: true,
+  });
   const [basemap, setBasemap] = useState('street');
   const [focusTarget, setFocusTarget] = useState(null);
   const [activeCamId, setActiveCamId] = useState('encore-bow');
@@ -414,6 +422,13 @@ export default function App() {
     setFocusTarget({ type: 'quake', id: q.id, lat: q.lat, lon: q.lon, t: Date.now() });
   }
 
+  function focusPic(pic) {
+    if (!pic || !Number.isFinite(pic.lat) || !Number.isFinite(pic.lon)) return;
+    setLayers((l) => ({ ...l, pics: true }));
+    setFocusTarget({ type: 'pic', id: pic.id, lat: pic.lat, lon: pic.lon, t: Date.now() });
+    document.querySelector('.hero-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   return (
     <div className="app-shell">
       {/* Active Weather / Marine Alerts */}
@@ -565,6 +580,14 @@ export default function App() {
               >
                 Nautical
               </button>
+              {tripPics.gpsPics.length > 0 && (
+                <button
+                  className={`mini-btn ${layers.pics ? 'on' : ''}`}
+                  onClick={() => setLayers((l) => ({ ...l, pics: !l.pics }))}
+                >
+                  Trip Pics ({tripPics.gpsPics.length})
+                </button>
+              )}
               <button
                 className={`mini-btn ${basemap === 'hybrid' ? 'on' : ''}`}
                 onClick={() => setBasemap('hybrid')}
@@ -603,7 +626,15 @@ export default function App() {
               </button>
             </div>
           </div>
-          <TacticalMap data={data} layers={layers} focusTarget={focusTarget} basemap={basemap} here={here} />
+          <TacticalMap
+            data={data}
+            layers={layers}
+            focusTarget={focusTarget}
+            basemap={basemap}
+            here={here}
+            gpsPics={tripPics.gpsPics}
+            onOpenPic={tripPics.openPic}
+          />
         </div>
 
         {/* Vertical Map Icon Legend Rail */}
@@ -638,6 +669,26 @@ export default function App() {
               </span>
               <div>You are here<small>{here.sub}</small></div>
             </div>
+            {tripPics.gpsPics.length > 0 ? (
+              <div className="legend-item">
+                <span className="leg-swatch">
+                  <span
+                    style={{
+                      width: 14,
+                      height: 14,
+                      borderRadius: '50%',
+                      background: 'rgba(251,191,36,0.22)',
+                      border: '1.5px solid #fbbf24',
+                      display: 'inline-block',
+                    }}
+                  />
+                </span>
+                <div>
+                  Trip Pic ({tripPics.gpsPics.length})
+                  <small>On this phone · tap pin</small>
+                </div>
+              </div>
+            ) : null}
             <div className="legend-item">
               <span className="leg-swatch">
                 <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#0ea5e9', border: '2px solid #38bdf8' }} />
@@ -834,7 +885,12 @@ export default function App() {
                 </div>
                 <div className="day-title">{d.title}</div>
                 <div className="day-sub">{d.port_time}</div>
-                <DayPics pics={dayPics} onRemove={tripPics.removePic} />
+                <DayPics
+                  pics={dayPics}
+                  onRemove={tripPics.removePic}
+                  onOpen={tripPics.openPic}
+                  onFocusMap={focusPic}
+                />
               </div>
             );
           })}
@@ -845,6 +901,8 @@ export default function App() {
             <DayPics
               pics={tripPics.pics.filter((p) => !(data.trip.itinerary || []).some((d) => d.date === p.dateKey))}
               onRemove={tripPics.removePic}
+              onOpen={tripPics.openPic}
+              onFocusMap={focusPic}
             />
           </div>
         )}
@@ -1561,6 +1619,16 @@ export default function App() {
 
         <TelemetryCharts data={data} part="quakes" />
       </section>
+
+      <PicLightbox
+        pics={tripPics.pics}
+        activePicId={tripPics.activePicId}
+        itinerary={data.trip.itinerary}
+        onClose={tripPics.closePic}
+        onStep={tripPics.stepPic}
+        onRemove={tripPics.removePic}
+        onFocusMap={focusPic}
+      />
 
       <footer className="footer-note">
         DLX Studios (Dunker + Lux) · Target Host: <strong>cruise.dlxstudios.ai</strong> · Last Collector Run:{' '}

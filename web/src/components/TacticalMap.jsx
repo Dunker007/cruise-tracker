@@ -1,8 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import { quakeZone } from '../quake.js';
+import { clockLabel } from '../photoMeta.js';
 
-export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybrid', here = null }) {
+export default function TacticalMap({
+  data,
+  layers,
+  focusTarget,
+  basemap = 'hybrid',
+  here = null,
+  gpsPics = [],
+  onOpenPic = null,
+}) {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
   const baseLayerRef = useRef(null);
@@ -439,7 +448,63 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       }
       shipMarker.addTo(grp);
     }
-  }, [data, layers, focusTarget?.type, focusTarget?.id, here?.target, here?.portId, here?.sub]);
+
+    // 7. Personal GPS-tagged Trip Pics (stored locally in browser IndexedDB)
+    if (layers.pics !== false && gpsPics?.length) {
+      const days = data.trip?.itinerary || [];
+      gpsPics.forEach((pic) => {
+        if (!Number.isFinite(pic.lat) || !Number.isFinite(pic.lon)) return;
+        const selected = focusTarget?.type === 'pic' && focusTarget.id === pic.id;
+        const pinIcon = L.divIcon({
+          className: 'trip-pic-pin',
+          html: `<div class="trip-pic-badge${selected ? ' selected' : ''}" title="Trip photo">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+              <circle cx="12" cy="13" r="3"/>
+            </svg>
+          </div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+        });
+        const picMarker = L.marker([pic.lat, pic.lon], { icon: pinIcon, zIndexOffset: selected ? 900 : 400 });
+
+        const wrap = document.createElement('div');
+        wrap.className = 'pic-map-popup';
+        if (pic.url) {
+          const img = document.createElement('img');
+          img.src = pic.url;
+          img.alt = pic.name || 'Trip photo';
+          img.className = 'pic-map-thumb';
+          if (onOpenPic) img.addEventListener('click', () => onOpenPic(pic.id));
+          wrap.appendChild(img);
+        }
+        const matched = days.find((d) => d.date === pic.dateKey);
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = matched ? `Day ${matched.day} · ${clockLabel(pic.taken)}` : `${pic.dateKey || 'Trip Pic'} · ${clockLabel(pic.taken)}`;
+        wrap.appendChild(titleEl);
+
+        const subEl = document.createElement('div');
+        subEl.className = 'pic-map-sub';
+        subEl.textContent = `${Math.abs(pic.lat).toFixed(4)}°${pic.lat >= 0 ? 'N' : 'S'}, ${Math.abs(pic.lon).toFixed(4)}°${pic.lon >= 0 ? 'E' : 'W'} · on this device`;
+        wrap.appendChild(subEl);
+
+        if (onOpenPic) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pic-map-open';
+          btn.textContent = 'Open full photo';
+          btn.addEventListener('click', () => onOpenPic(pic.id));
+          wrap.appendChild(btn);
+        }
+
+        picMarker.bindPopup(wrap, { maxWidth: 220 });
+        picMarker.addTo(grp);
+        if (selected) {
+          setTimeout(() => picMarker.openPopup(), 250);
+        }
+      });
+    }
+  }, [data, layers, focusTarget?.type, focusTarget?.id, here?.target, here?.portId, here?.sub, gpsPics, onOpenPic]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -470,6 +535,8 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       }
     } else if (focusTarget.type === 'quake' && focusTarget.lat != null) {
       map.flyTo([focusTarget.lat, focusTarget.lon], 12, { duration: 0.8 });
+    } else if (focusTarget.type === 'pic' && focusTarget.lat != null) {
+      map.flyTo([focusTarget.lat, focusTarget.lon], 15, { duration: 0.85 });
     } else if (focusTarget.type === 'place' && focusTarget.lat != null) {
       map.flyTo([focusTarget.lat, focusTarget.lon], 13, { duration: 0.9 });
     } else if (focusTarget.type === 'ship' && data.ship?.ais?.lat) {
