@@ -101,7 +101,7 @@ To change the page:
 6. Delete an old `docs/assets/index-*` file only after `docs/index.html` no longer names it. If the CSS hash did not change, leave that CSS file in place.
 7. Commit the changed files under `web/src`, `docs/index.html`, and those asset files by name. Push `main`.
 
-`.github/workflows/collector.yml` (`7,22,37,52 * * * *`) runs `collect.py --publish --if-stale 11` in GitHub Actions through 7 Dec 2026 (hydrating prior inbound + cruise history from `docs/` via `hydrate_from_published`, and skipping if `LuxRig`’s `DLX-CruiseTracker-Collector` already published within 11 minutes). During Day 3 sail-away (`15:00 PST` until Encore clears Angels Gate `lat <= 33.700°N` into open water, ceiling `17:30 PST`), `DLX-CruiseTracker-SailAwayBurst` runs `collect.py --burst-tick --publish` once per minute with SHA-256 bow-cam deduplication and AIS delta gating, then hands seamlessly back to the 15-minute task. The repo on `LuxRig` is `C:\Repos\cruise-tracker`.
+`.github/workflows/collector.yml` (`7,22,37,52 * * * *`) runs `collect.py --publish --if-stale 11` in GitHub Actions through 7 Dec 2026 (hydrating prior inbound + cruise history from `docs/` via `hydrate_from_published`, and skipping if `LuxRig`’s `DLX-CruiseTracker-Collector` already published within 11 minutes). During Day 3 sail-away (`15:00 PST` until Encore clears Angels Gate `lat <= 33.700°N` into open water, ceiling `17:30 PST`), `DLX-CruiseTracker-Collector` automatically relays 1-minute burst checks across each 15-minute slot (`_maybe_relay_sail_away_burst`) with SHA-256 bow-cam deduplication and AIS delta gating, then drops right back to 15 minutes on its own. The repo on `LuxRig` is `C:\Repos\cruise-tracker`.
 
 ## Do not commit
 

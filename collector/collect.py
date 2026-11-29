@@ -1118,7 +1118,44 @@ def git_sync():
             _git("rebase", "--abort")
 
 
+def _maybe_relay_sail_away_burst(start_epoch: float):
+    """During the Day 3 sail-away window, let LuxRig's existing 15-min task relay 1-min ticks automatically."""
+    slot_deadline = start_epoch + 13 * 60 + 50  # Exit 70s before the next 15-min scheduled run
+    burst_start_s = datetime.datetime.fromisoformat(SAIL_AWAY_BURST_START_UTC.replace("Z", "+00:00")).timestamp()
+    burst_end_s = datetime.datetime.fromisoformat(SAIL_AWAY_BURST_END_UTC.replace("Z", "+00:00")).timestamp()
+
+    if slot_deadline <= burst_start_s or time.time() >= burst_end_s or SAIL_AWAY_DONE_PATH.exists():
+        return
+
+    print("[SAIL-AWAY RELAY] Armed 1-minute burst checks for this 15-minute collector slot.")
+    while not SAIL_AWAY_DONE_PATH.exists():
+        now_s = time.time()
+        target_s = max(burst_start_s + 2.0, math.floor(now_s / 60.0) * 60.0 + 62.0)
+        if target_s > slot_deadline or target_s > burst_end_s:
+            break
+        sleep_s = target_s - time.time()
+        if sleep_s > 0:
+            time.sleep(sleep_s)
+        if SAIL_AWAY_DONE_PATH.exists():
+            break
+        if not _acquire_lock():
+            continue
+        try:
+            t_utc = datetime.datetime.now(datetime.timezone.utc)
+            _run_locked(
+                t_utc,
+                t_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                t_utc.strftime("%Y%m%d_%H%M%S"),
+                burst_tick=True,
+            )
+        except Exception as e:
+            print(f"[BURST WARN] {e}")
+        finally:
+            _release_lock()
+
+
 def run():
+    start_epoch = time.time()
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     now_tag = now_utc.strftime("%Y%m%d_%H%M%S")
@@ -1143,6 +1180,14 @@ def run():
         _run_locked(now_utc, now_iso, now_tag, burst_tick)
     finally:
         _release_lock()
+
+    if (
+        "--publish" in sys.argv
+        and not burst_tick
+        and "--if-stale" not in sys.argv
+        and not os.environ.get("GITHUB_ACTIONS")
+    ):
+        _maybe_relay_sail_away_burst(start_epoch)
 
 
 def _run_locked(now_utc: datetime.datetime, now_iso: str, now_tag: str, burst_tick: bool):
