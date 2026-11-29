@@ -820,10 +820,11 @@ a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 88%;
   display: block;
 }
 .hero-bow-cam img {
-  object-position: left top;
+  object-position: center 88%;
 }
 .cam-overlay {
   position: absolute;
@@ -834,13 +835,21 @@ a:hover {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  background: rgba(4, 9, 18, 0.78);
+  background: rgba(4, 9, 18, 0.76);
   backdrop-filter: blur(6px);
   padding: 5px 9px;
   border-radius: 6px;
   font-family: var(--mono);
   font-size: 11px;
   pointer-events: none;
+}
+.hero-bow-cam .cam-overlay {
+  bottom: auto;
+  top: 8px;
+}
+.app-shell.is-glance .hero-bow-cam .cam-overlay {
+  top: auto;
+  bottom: 8px;
 }
 .cam-caption-bar {
   display: flex;
@@ -2043,7 +2052,7 @@ input:focus-visible,
     font-size: 14.5px;
   }
   .app-shell.is-full .hero-grid {
-    height: min(640px, calc(100dvh - 210px));
+    height: min(700px, calc(100dvh - 190px));
     grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   }
   .app-shell.is-full .hero-grid > .card {
