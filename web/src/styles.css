@@ -126,10 +126,17 @@ a:hover {
   color: var(--amber);
   letter-spacing: 0.08em;
 }
+.brand-line {
+  margin: 6px 0 0;
+  max-width: 46rem;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--text);
+}
 .brand-sub {
   font-size: 13px;
   color: var(--muted);
-  margin-top: 3px;
+  margin-top: 6px;
 }
 .loc-est {
   display: block;

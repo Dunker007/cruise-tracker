@@ -417,6 +417,9 @@ export default function App() {
             <span className={`status-dot${pulse.active ? ' alert' : ''}`} />
             Heather &amp; Dan
           </h1>
+          <p className="brand-line">
+            H&amp;D&apos;s live and projected stats, for the port stop and the day they choose.
+          </p>
           <div className="brand-sub">
             <strong>Now:</strong> {activeDay.location}
             <span className="loc-est">Location estimated from the shared itinerary</span>
