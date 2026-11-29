@@ -98,7 +98,7 @@ To change the page, from `C:\Repos\Cruise Tracker\cruise-tracker`:
 5. Delete an old `docs/assets/index-*` file only after `docs/index.html` no longer names it. If the CSS hash did not change, leave that CSS file in place.
 6. Commit the changed files under `web/src`, `docs/index.html`, and those asset files by name. Push `main`.
 
-The scheduled task `DLX-CruiseTracker-Collector` already runs `collect.py --publish` every 15 minutes through 7 Dec 2026. Do not start a second one. Do not change that task’s path unless you have read the task itself. The repo on this machine is `C:\Repos\Cruise Tracker\cruise-tracker`, not `C:\Repos\cruise-tracker`.
+`.github/workflows/collector.yml` runs `collect.py --publish --if-stale 11` in GitHub Actions every 15 minutes through 7 Dec 2026 (hydrating prior history from `docs/` via `hydrate_from_published`, and skipping if `LuxRig`’s `DLX-CruiseTracker-Collector` already published within 11 minutes). Do not start extra collector loops. The repo on `LuxRig` is `C:\Repos\Cruise Tracker\cruise-tracker`, not `C:\Repos\cruise-tracker`.
 
 ## Do not commit
 
