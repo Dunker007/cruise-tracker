@@ -318,8 +318,8 @@ export default function App() {
     return (
       <div className="app-shell">
         <div className="card">
-          <div className="card-title">Telemetry Offline</div>
-          <p>Could not load voyage telemetry ({error}). Run collector/collect.py first.</p>
+          <div className="card-title">Readings offline</div>
+          <p>Could not load the voyage ({error}). Run collector/collect.py first.</p>
         </div>
       </div>
     );
@@ -329,7 +329,7 @@ export default function App() {
     return (
       <div className="app-shell">
         <div className="card">
-          <div className="card-title">Acquiring Satellite &amp; AIS Telemetry...</div>
+          <div className="card-title">Loading the ship, weather, and map...</div>
         </div>
       </div>
     );
@@ -431,7 +431,7 @@ export default function App() {
             const cd = fmtCountdown(now);
             return (
               <div className="clock-box" style={{ borderColor: 'rgba(16,185,129,0.45)' }}>
-                <span className="lbl" style={{ color: '#6ee7b7' }}>T-MINUS · {cd.label}</span>
+                <span className="lbl" style={{ color: '#6ee7b7' }}>UNTIL · {cd.label}</span>
                 <span className="val" style={{ color: '#10b981' }}>{cd.text}</span>
               </div>
             );
@@ -670,7 +670,7 @@ export default function App() {
             </div>
           </div>
           <div className="card-meta" style={{ fontSize: 10, textAlign: 'center', borderTop: '1px solid var(--border)', paddingTop: 6 }}>
-            Click any icon for live telemetry
+            Click any icon for details
           </div>
         </aside>
 
@@ -765,10 +765,10 @@ export default function App() {
       <section className="card voyage-log" style={{ marginBottom: 16 }}>
         <div className="card-head">
           <div className="card-title">
-            <Ship size={15} /> 10-Day Voyage Mission Log (Nov 27 – Dec 6, 2026)
+            <Ship size={15} /> 10-Day Voyage (Nov 27 – Dec 6, 2026)
           </div>
           <span className="card-meta">
-            {data.history?.snapshots?.length || 1} telemetry snapshots · {data.history?.ais_track?.length || 1} AIS fixes archived
+            {data.history?.snapshots?.length || 1} saved hours · {data.history?.ais_track?.length || 1} ship positions kept
           </span>
         </div>
         <p className="trip-pic-note">
@@ -808,7 +808,7 @@ export default function App() {
         <div className="card story-news">
           <div className="card-head">
             <div className="card-title">
-              <Newspaper size={15} /> Happening Now — Local Intel
+              <Newspaper size={15} /> Happening Now
             </div>
             <span className="card-meta">{activeDay.location}</span>
           </div>
@@ -1219,7 +1219,7 @@ export default function App() {
         <section className="card" style={{ marginBottom: 16 }}>
           <div className="card-head">
             <div className="card-title">
-              <AlertTriangle size={15} /> Unusual Activity &amp; Hazard Watch (Auto-Triaged)
+              <AlertTriangle size={15} /> Unusual activity and hazards
             </div>
             <span className="card-meta">USGS DYFI/ShakeAlert · NWS · NHC · PTWC · Sea State</span>
           </div>
