@@ -740,7 +740,7 @@ export default function App() {
       <BubbleBoard data={data} pulse={pulse} onShow={showBubble} />
 
       {/* Local intel. The quake catalog sits further down. */}
-      <section style={{ marginBottom: 16 }}>
+      <section className="intel-row">
         <div className="card">
           <div className="card-head">
             <div className="card-title">
