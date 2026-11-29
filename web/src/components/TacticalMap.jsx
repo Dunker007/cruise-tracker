@@ -204,15 +204,18 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       const wave = pt.marine?.wave_height != null ? `${pt.marine.wave_height.toFixed(1)} ft` : '—';
       marker.bindPopup(
         `<strong>${pt.name}</strong><br/>${pt.day}<br/>Temp: ${temp} · Waves: ${wave}` +
-          (isHotel ? '<br/><em>Location estimated from the shared itinerary</em>' : '')
+          (isHotel ? '<br/><em>* estimated location based on itinerary</em>' : '')
       );
       if (isHotel) {
-        marker.bindTooltip('Estimated from the itinerary', {
-          permanent: true,
-          direction: 'right',
-          offset: [10, -4],
-          className: 'itin-tip',
-        });
+        marker.bindTooltip(
+          '<strong>You are here</strong><span>* estimated location based on itinerary</span>',
+          {
+            permanent: true,
+            direction: 'right',
+            offset: [10, -4],
+            className: 'itin-tip',
+          }
+        );
       }
       marker.addTo(grp);
     });

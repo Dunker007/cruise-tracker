@@ -604,7 +604,7 @@ export default function App() {
               <span className="leg-swatch">
                 <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#f59e0b', border: '2px solid #fde68a' }} />
               </span>
-              <div>Family Hotel<small>Estimated from the itinerary</small></div>
+              <div>You are here<small>* estimated location based on itinerary</small></div>
             </div>
             <div className="legend-item">
               <span className="leg-swatch">
