@@ -1,9 +1,11 @@
 # CURSOR HANDOFF — Norwegian Encore 10-Day Voyage Telemetry (`cruise.dlxstudios.ai`)
 
+> **Stale on deploy.** Read `README.md` first. The live site is https://cruise.dlxstudios.ai on Netlify project `cruise-tracker-565`, publishing `docs/` with no build. Do not point `cruise` at `dunker007.github.io`, do not add `docs/CNAME` for that, and do not `git add -A`. The repo path is `C:\Repos\Cruise Tracker\cruise-tracker`.
+
 **Created by:** DLX Studios (Chris "Dunker" + Lux)  
-**Repo:** `C:\Repos\cruise-tracker` (`https://github.com/Dunker007/cruise-tracker`)  
-**Live Preview:** `https://dunker007.github.io/cruise-tracker/` *(Target custom domain: `cruise.dlxstudios.ai`)*  
-**Local Preview:** `http://127.0.0.1:5178/` *(loopback-only — never bind `0.0.0.0`)*  
+**Repo:** `C:\Repos\Cruise Tracker\cruise-tracker` (`https://github.com/Dunker007/cruise-tracker`)  
+**Live site:** `https://cruise.dlxstudios.ai`  
+**Local preview:** `http://127.0.0.1:5178/` *(loopback only — never bind `0.0.0.0`)*
 
 ---
 
