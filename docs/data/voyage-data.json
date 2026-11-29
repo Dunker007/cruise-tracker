@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T23:00:02Z",
+  "generated_at": "2026-11-29T23:01:02Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Voyage",
@@ -368,27 +368,31 @@
       "lat": 33.74368,
       "lon": -118.27646,
       "sog": 0,
-      "cog": 24.4,
+      "cog": 20.6,
       "heading": 206,
       "destination": "MX CSL",
       "eta": "12-01 17:15",
-      "seen": "2026-11-29T22:57:25Z",
-      "source": "aishub",
+      "seen": "2026-11-29T23:00:25Z",
+      "source": "aisstream",
       "status": "live"
     },
     "bridge_cam": {
       "status": "ok",
       "new_frame": true,
-      "sha256": "5c8e75e979c8",
-      "bytes": 74380,
+      "sha256": "19b582035cba",
+      "bytes": 79468,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261129_230002"
+      "captured_at": "20261129_230102"
     },
-    "cam_frame_count": 1,
+    "cam_frame_count": 2,
     "cam_timelapse": [
       {
         "file": "./cam/frames/encore_20261129_230002.jpg",
         "label": "2026-11-29 23:00 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261129_230102.jpg",
+        "label": "2026-11-29 23:01 UTC"
       }
     ],
     "cam_timelapse_inbound": [
