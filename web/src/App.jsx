@@ -410,7 +410,7 @@ export default function App() {
       <header className="cmd-header">
         <div className="brand-block">
           <div className="brand-kicker">
-            CRUISE.DLXSTUDIOS.AI // HEATHER &amp; DAN
+            CRUISE.DLXSTUDIOS.AI
             {STAGE_LABEL[stage] ? <span className="stage-tag">{STAGE_LABEL[stage]}</span> : null}
           </div>
           <h1>
