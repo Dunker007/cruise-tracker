@@ -1213,7 +1213,7 @@ def run():
                 "day": "Along the way (Nov 29 dusk · Dec 6 pre-dawn)",
                 "type": "external",
                 "page_url": "https://catalinaexpress.com/live-webcam/",
-                "alt_url": "https://www.lovecatalina.com/webcams/",
+                "alt_url": "https://www.youtube.com/watch?v=aeF-NdGAgB0",
                 "notes": "Encore passes Catalina around dusk tonight, about 10 to 20 miles out, and again before dawn on the way home. The ship will be a far-off light at best; this is more about the view she is sailing past.",
             },
             {

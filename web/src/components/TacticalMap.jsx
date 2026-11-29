@@ -11,6 +11,8 @@ export default function TacticalMap({
   here = null,
   gpsPics = [],
   onOpenPic = null,
+  followShip = false,
+  onUserPan = null,
 }) {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
@@ -19,6 +21,8 @@ export default function TacticalMap({
   const seamarkLayerRef = useRef(null);
   const layerGroupRef = useRef(null);
   const radarLayerRef = useRef(null);
+  const onUserPanRef = useRef(onUserPan);
+  onUserPanRef.current = onUserPan;
 
   useEffect(() => {
     if (!mapElRef.current || mapRef.current) return;
@@ -31,6 +35,11 @@ export default function TacticalMap({
       scrollWheelZoom: true,
     });
 
+    const handleDrag = () => {
+      onUserPanRef.current?.();
+    };
+    map.on('dragstart', handleDrag);
+
     layerGroupRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
 
@@ -38,6 +47,7 @@ export default function TacticalMap({
     watch.observe(mapElRef.current);
 
     return () => {
+      map.off('dragstart', handleDrag);
       watch.disconnect();
       map.remove();
       mapRef.current = null;
@@ -413,12 +423,12 @@ export default function TacticalMap({
           weight: selected ? 3 : isHigh ? 2.5 : 1.3,
         });
         qMarker.bindPopup(
-          `<strong>M ${q.mag.toFixed(2)} Earthquake</strong><br/>${q.place}<br/>` +
-            (q.felt ? `DYFI Felt Reports: <strong>${q.felt}</strong><br/>` : '') +
+          `<strong>M ${q.mag.toFixed(1)} earthquake</strong><br/>${q.place}<br/>` +
+            (q.felt ? `Felt reports: <strong>${q.felt}</strong><br/>` : '') +
             `Hotel: <strong>${q.dist_hotel_mi ?? '—'} mi</strong> (${q.bearing_from_hotel || ''})<br/>` +
             `Port of LA: <strong>${q.dist_port_mi ?? '—'} mi</strong> · Route: <strong>${q.dist_route_mi ?? '—'} mi</strong><br/>` +
             `Depth: ${q.depth_km} km · ${q.time_iso}<br/>` +
-            (q.url ? `<a href="${q.url}" target="_blank" rel="noreferrer">USGS Details ↗</a>` : '')
+            (q.url ? `<a href="${q.url}" target="_blank" rel="noreferrer">USGS page ↗</a>` : '')
         );
         qMarker.addTo(grp);
       });
@@ -440,11 +450,11 @@ export default function TacticalMap({
       });
       const shipMarker = L.marker([ais.lat, ais.lon], { icon: shipIcon });
       shipMarker.bindPopup(
-        `<strong>NORWEGIAN ENCORE (Live AIS)</strong><br/>` +
-          `Pos: ${ais.lat.toFixed(4)}°N, ${ais.lon.toFixed(4)}°W<br/>` +
-          `Speed: ${ais.sog ?? '—'} kn · Hdg: ${hdg}°<br/>` +
-          `Dest: ${ais.destination ?? '—'} · ETA: ${ais.eta ?? '—'}<br/>` +
-          `Seen: ${ais.seen ?? '—'}`
+        `<strong>Norwegian Encore</strong><br/>` +
+          `Position: ${ais.lat.toFixed(4)}°N, ${Math.abs(ais.lon).toFixed(4)}°W<br/>` +
+          `Speed: ${ais.sog ?? '—'} kn · Heading: ${Math.round(hdg)}°<br/>` +
+          `Bound for: ${ais.destination ?? '—'}${ais.eta ? ` · ETA ${ais.eta}` : ''}<br/>` +
+          `Last report: ${ais.seen ?? '—'}`
       );
       if (here?.target === 'ship') {
         shipMarker.bindTooltip(
@@ -517,7 +527,7 @@ export default function TacticalMap({
     }
   }, [data, layers, focusTarget?.type, focusTarget?.id, here?.target, here?.portId, here?.sub, gpsPics, onOpenPic]);
 
-  // Fly only when a new focus request arrives (focusTarget.t). Data refreshes must never move the map.
+  // Fly only when a new focus request arrives (focusTarget.t). Data refreshes must never move the map unless followShip is on.
   const dataForFlyRef = useRef(data);
   dataForFlyRef.current = data;
   const hereForFlyRef = useRef(here);
@@ -559,12 +569,28 @@ export default function TacticalMap({
       fly([focusTarget.lat, focusTarget.lon], 15, 0.85);
     } else if (focusTarget.type === 'place' && focusTarget.lat != null) {
       fly([focusTarget.lat, focusTarget.lon], 13);
-    } else if (focusTarget.type === 'ship' && data.ship?.ais?.lat) {
-      fly([data.ship.ais.lat, data.ship.ais.lon], 7);
+    } else if (focusTarget.type === 'ship' && data.ship?.ais?.lat != null) {
+      const { lat, lon } = data.ship.ais;
+      const nearHarbor = Math.abs(lat - 33.742) < 0.075 && Math.abs(lon - -118.272) < 0.075;
+      const nearChannel = Math.abs(lat - 33.65) < 0.28 && Math.abs(lon - -118.3) < 0.35;
+      fly([lat, lon], nearHarbor ? 13 : nearChannel ? 11 : 7);
     } else if (focusTarget.type === 'route') {
       fly([27.3, -112.2], 5);
     }
   }, [focusTarget?.t, focusTarget?.type]);
+
+  // Keep Encore centered gently as new AIS positions arrive while Follow Ship is active.
+  const aisLat = data?.ship?.ais?.lat;
+  const aisLon = data?.ship?.ais?.lon;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !followShip || aisLat == null || aisLon == null) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const center = map.getCenter();
+    const moved = Math.abs(center.lat - aisLat) > 0.002 || Math.abs(center.lng - aisLon) > 0.002;
+    if (!moved) return;
+    map.panTo([aisLat, aisLon], { animate: !reduce, duration: 0.8 });
+  }, [followShip, aisLat, aisLon]);
 
   return <div ref={mapElRef} className="map-wrap" />;
 }

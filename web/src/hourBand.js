@@ -133,12 +133,90 @@ export function embarkState(ais, wallMinutes = 0) {
   const hasAis = ais?.lat != null && ais?.lon != null;
   const nmToPort = hasAis ? haversineNm(ais.lat, ais.lon, PORT.lat, PORT.lon) : null;
   const sog = Number(ais?.sog ?? 0);
-  const alongside = nmToPort != null && nmToPort <= 1.2 && sog < 1.5;
+  const alongside = nmToPort != null && nmToPort <= 0.45 && sog < 1.5;
+  // Never declare departed from wall-clock time alone; require live AIS movement or distance from berth.
   const departed =
     nmToPort != null
-      ? wallMinutes >= 13 * 60 && !alongside && (nmToPort > 1.2 || sog >= 2.5)
-      : wallMinutes >= 16 * 60;
+      ? wallMinutes >= 13 * 60 && !alongside && (nmToPort > 0.45 || sog >= 1.8)
+      : false;
   return { hasAis, nmToPort, sog, alongside, departed };
+}
+
+export function sailAwayWindow({ active, ais, now = new Date(), days = [] }) {
+  if (!active) {
+    return { active: false, stage: 'idle', preferredCamId: 'encore-bow', rotationIds: ['encore-bow'] };
+  }
+  const clock = itineraryClock(days, active);
+  const wall = wallParts(now, clock.tz);
+  const mins = wall.minutes;
+
+  if (active.phase === 'embarkation') {
+    const eb = embarkState(ais, mins);
+    const inWatchClock = mins >= 15 * 60 + 30 && mins < 17 * 60;
+    if (eb.departed) {
+      if (eb.nmToPort != null && eb.nmToPort <= 2.8) {
+        return {
+          active: true,
+          stage: 'channel',
+          preferredCamId: 'port-la-main',
+          rotationIds: ['port-la-main', 'encore-bow'],
+        };
+      }
+      if (eb.nmToPort != null && eb.nmToPort <= 6.0) {
+        return {
+          active: true,
+          stage: 'gate',
+          preferredCamId: 'encore-bow',
+          rotationIds: ['encore-bow', 'port-la-main'],
+        };
+      }
+      return {
+        active: false,
+        stage: 'clear',
+        preferredCamId: 'encore-bow',
+        rotationIds: ['encore-bow'],
+      };
+    }
+    if (inWatchClock) {
+      return {
+        active: true,
+        stage: 'standby',
+        preferredCamId: 'port-la-main',
+        rotationIds: ['port-la-main', 'encore-bow'],
+      };
+    }
+    return {
+      active: false,
+      stage: 'idle',
+      preferredCamId: 'encore-bow',
+      rotationIds: ['encore-bow', 'port-la-main'],
+    };
+  }
+
+  if (active.phase === 'disembarkation') {
+    return {
+      active: mins >= 6 * 60 && mins <= 9 * 60,
+      stage: 'idle',
+      preferredCamId: 'port-la-main',
+      rotationIds: ['port-la-main', 'encore-bow'],
+    };
+  }
+
+  if (active.day === 5) {
+    return {
+      active: false,
+      stage: 'idle',
+      preferredCamId: 'cabo-medano',
+      rotationIds: ['cabo-medano', 'encore-bow'],
+    };
+  }
+
+  return {
+    active: false,
+    stage: 'idle',
+    preferredCamId: 'encore-bow',
+    rotationIds: ['encore-bow'],
+  };
 }
 
 export function portIdForDay(day) {
@@ -195,6 +273,10 @@ export function youAreHereState(data, now = new Date()) {
   if (active.phase === 'embarkation') {
     const eb = embarkState(ais, wall.minutes);
     if (eb.departed && hasAis) {
+      const distTxt =
+        eb.nmToPort < 2.5
+          ? 'moving down the Main Channel'
+          : `${Math.max(1, Math.round(eb.nmToPort))} nm out from San Pedro`;
       return {
         target: 'ship',
         portId: null,
@@ -203,16 +285,16 @@ export function youAreHereState(data, now = new Date()) {
         label: 'Heather & Dan',
         sub: '* aboard Norwegian Encore · live AIS',
         defaultPortId: 'la',
-        defaultCamId: 'port-la-main',
-        initialFocus: { type: 'ship' },
-        shipSubline: `Heather and Dan aboard · ${Math.max(1, Math.round(eb.nmToPort))} nm out from San Pedro`,
+        defaultCamId: eb.nmToPort <= 2.8 ? 'port-la-main' : 'encore-bow',
+        initialFocus: eb.nmToPort <= 3.5 ? { type: 'embark' } : { type: 'ship' },
+        shipSubline: `Heather and Dan aboard · ${distTxt}`,
       };
     }
     const shipSubline = eb.alongside
       ? 'Alongside at Berth 91–93 · Sails 4:00 PM PST'
       : eb.nmToPort != null
         ? `${Math.round(eb.nmToPort)} nautical miles to San Pedro berth`
-        : 'Inbound to World Cruise Center';
+        : 'World Cruise Center · San Pedro';
     return {
       target: 'port',
       portId: 'la',
@@ -350,20 +432,35 @@ export function hourLine({ now, days, active, daily, alerts, pulse, ais, current
   if (active.phase === 'embarkation') {
     const gate = gateLine(current);
     const eb = embarkState(ais, mins);
-    const light = sun?.setMin > 16 * 60 ? ` Sail-away at 4:00 PM is still daylight, sunset ${sun.setLabel}.` : '';
+    const setTxt = sun?.setLabel || '4:44 PM';
+    const light = sun?.setMin > 16 * 60 ? ` Sail-away at 4:00 PM is in daylight; sunset is ${setTxt}.` : '';
     if (eb.departed) {
-      const spd = eb.sog >= 1 ? ` Making ${eb.sog} kn outbound.` : '';
-      return `Underway from San Pedro.${spd} ${sun && mins >= sun.setMin ? `Sunset was ${sun.setLabel}.` : light}`.trim();
+      const spd = eb.sog >= 0.8 ? ` at ${eb.sog.toFixed(1)} kn` : '';
+      if (eb.nmToPort != null && eb.nmToPort <= 1.6) {
+        return `Sailing now — Encore is moving down the Main Channel past the Vincent Thomas Bridge and USS Iowa${spd}. Sunset is ${setTxt}.`;
+      }
+      if (eb.nmToPort != null && eb.nmToPort <= 3.5) {
+        return `Heading out through Angels Gate into the San Pedro Channel${spd}. ${sun && mins >= sun.setMin ? `Sunset was ${setTxt}.` : `Sunset over the water is ${setTxt}.`}`;
+      }
+      if (sun && mins < sun.setMin) {
+        return `Clear of Los Angeles Harbor${spd}, bound south toward Cabo San Lucas — sunset over the Pacific at ${setTxt}.`;
+      }
+      return `Underway south past Catalina Island${spd} on the first night at sea.`;
     }
     if (eb.alongside) {
+      if (mins >= 16 * 60 + 5) {
+        return `Past 4:00 PM and still alongside at Berth 91–93 on the latest ship report — watching the Main Channel camera for pushback. Sunset is ${setTxt}.`;
+      }
+      if (mins >= 15 * 60 + 30) {
+        return `Sail-away watch — Encore is at Berth 91–93 preparing for her 4:00 PM departure down the Main Channel. Sunset is ${setTxt}.`;
+      }
+      if (mins >= 15 * 60) {
+        return `All aboard at the World Cruise Center. Encore casts off at 4:00 PM in daylight; sunset is ${setTxt}.`;
+      }
       const who =
         mins < 12 * 60
           ? ' Heather and Dan board later today; everyone is aboard by 3:00 PM.'
-          : mins < 15 * 60
-            ? ' Boarding is under way; everyone is aboard by 3:00 PM.'
-            : mins < 16 * 60
-              ? ' Everyone is aboard.'
-              : '';
+          : ' Boarding is under way; everyone is aboard by 3:00 PM.';
       return `Encore is alongside at the World Cruise Center.${who}${light} ${gate}`.trim();
     }
     if (eb.hasAis) {

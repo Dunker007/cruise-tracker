@@ -80,12 +80,12 @@ a:hover {
   background: linear-gradient(135deg, rgba(14, 24, 45, 0.96), rgba(9, 17, 34, 0.96));
   border: 1px solid var(--border-strong);
   border-radius: 14px;
-  padding: 16px 20px;
-  margin-bottom: 16px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  column-gap: 18px;
+  align-items: center;
+  column-gap: 16px;
   row-gap: 10px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
@@ -98,7 +98,7 @@ a:hover {
   flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .hour-band { grid-column: 1 / -1; grid-row: 2; }
 .header-actions {
@@ -125,7 +125,7 @@ a:hover {
   color: var(--cyan);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .stage-tag {
   margin-left: 8px;
@@ -133,16 +133,16 @@ a:hover {
   letter-spacing: 0.08em;
 }
 .brand-line {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   max-width: 46rem;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.35;
-  color: var(--text);
+  color: var(--muted);
 }
 .brand-sub {
   font-size: 13px;
   color: var(--muted);
-  margin-top: 6px;
+  margin-top: 5px;
 }
 .loc-est {
   display: block;
@@ -155,8 +155,8 @@ a:hover {
 .hour-band {
   margin: 2px 0 0;
   max-width: none;
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 15px;
+  line-height: 1.38;
   color: var(--text);
 }
 .story-pair {
@@ -184,7 +184,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 .leaflet-tooltip.itin-tip {
   background: rgba(5, 10, 20, 0.92);
@@ -221,30 +221,40 @@ a:hover {
   background: var(--green);
   box-shadow: 0 0 10px var(--green);
   display: inline-block;
-  animation: pulse 2s infinite;
+  animation: pulse 2.4s infinite;
 }
 .status-dot.alert {
   background: var(--red);
   box-shadow: 0 0 12px var(--red);
 }
-.mode-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
 @keyframes pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.88); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 1s linear infinite;
 }
 
 .clock-box {
-  background: rgba(5, 10, 20, 0.7);
+  background: rgba(5, 10, 20, 0.72);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   font-family: var(--mono);
   font-size: 11px;
+}
+.countdown-box {
+  border-color: rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.07);
+}
+.countdown-box .lbl {
+  color: #6ee7b7;
+}
+.countdown-box .val {
+  color: #34d399;
 }
 
 .fresh-pill {
@@ -253,7 +263,7 @@ a:hover {
   justify-content: center;
   gap: 2px;
   position: relative;
-  padding: 6px 10px 6px 22px;
+  padding: 5px 10px 5px 22px;
   border-radius: 8px;
   border: 1px solid rgba(16, 185, 129, 0.4);
   background: rgba(16, 185, 129, 0.08);
@@ -261,7 +271,7 @@ a:hover {
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
-.fresh-pill .lbl { color: var(--muted); font-size: 10px; letter-spacing: 0.06em; }
+.fresh-pill .lbl { color: var(--muted); font-size: 10px; letter-spacing: 0.03em; }
 .fresh-pill .val { color: #a7f3d0; font-weight: 700; font-size: 13px; white-space: nowrap; }
 .fresh-pill .fresh-dot {
   position: absolute;
@@ -284,13 +294,13 @@ a:hover {
 .tl-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   min-width: 0;
 }
 .tl-controls input[type='range'] {
   flex: 1;
-  min-width: 90px;
+  min-width: 84px;
   accent-color: #38bdf8;
 }
 .tl-controls .mini-btn:disabled {
@@ -315,28 +325,30 @@ a:hover {
   font-family: var(--mono);
   font-weight: 700;
   font-size: 12px;
-  padding: 8px 12px;
+  padding: 7px 11px;
   border-radius: 8px;
+  white-space: nowrap;
 }
 
 .btn {
-  background: rgba(56, 189, 248, 0.14);
+  background: rgba(56, 189, 248, 0.12);
   border: 1px solid var(--border-strong);
   color: var(--text);
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 8px 12px;
+  padding: 7px 12px;
   border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: all 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn:hover {
-  background: rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.24);
   border-color: var(--cyan);
+  text-decoration: none;
 }
 .btn.active {
   background: var(--cyan);
@@ -347,29 +359,244 @@ a:hover {
   opacity: 0.55;
   cursor: wait;
 }
+.icon-btn {
+  padding: 7px 9px;
+}
+
+.view-switch {
+  display: inline-flex;
+  background: rgba(5, 10, 20, 0.72);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+.view-switch .view-btn {
+  border: 0;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.view-switch .view-btn.active {
+  background: var(--cyan);
+  color: #04101f;
+}
+
+/* Popover Menus (Layers & More options) */
+.pop-menu {
+  position: relative;
+  display: inline-block;
+}
+.pop-menu > summary {
+  list-style: none;
+  user-select: none;
+}
+.pop-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.pop-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1200;
+  min-width: 215px;
+  background: #0b1528;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58);
+}
+.pop-panel.right {
+  left: auto;
+  right: 0;
+}
+.pop-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 7px 10px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pop-item:hover {
+  background: rgba(56, 189, 248, 0.14);
+}
+.pop-item.on {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #e0f2fe;
+}
+.pop-item.on::after {
+  content: '✓';
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+/* Glance 3-Second Story & Weather Ribbon */
+.glance-ribbon {
+  background: linear-gradient(135deg, rgba(13, 25, 48, 0.96), rgba(9, 18, 36, 0.96));
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 11px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+.glance-story {
+  min-width: 0;
+}
+.glance-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.glance-eyebrow strong {
+  color: var(--text);
+  font-weight: 650;
+}
+.now-tag,
+.sail-tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.now-tag {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--cyan);
+}
+.sail-tag {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+.glance-headline {
+  font-size: clamp(16px, 1.3vw, 21px);
+  font-weight: 500;
+  line-height: 1.32;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+.glance-metrics {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.glance-stat {
+  background: rgba(5, 10, 20, 0.62);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 13px;
+  min-width: 136px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.glance-stat .g-lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.glance-stat .g-val {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(20px, 1.65vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f8fafc;
+  margin-top: 2px;
+}
+.glance-stat .g-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+}
 
 /* Layout Grids */
 .hero-grid {
   display: grid;
-  grid-template-columns: 45% 176px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   gap: 14px;
   margin-bottom: 16px;
   align-items: stretch;
 }
-.legend-rail {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 13px 12px;
+.map-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
+}
+.map-legend-pop {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 1050;
+}
+.map-legend-pop > summary {
+  list-style: none;
+  user-select: none;
+}
+.map-legend-pop > summary::-webkit-details-marker {
+  display: none;
+}
+.legend-toggle {
+  background: rgba(8, 15, 30, 0.9);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.legend-popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  width: min(320px, calc(100vw - 48px));
+  background: rgba(8, 15, 30, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 10px 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
 }
 .legend-list {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
 }
 .legend-item {
   display: flex;
@@ -511,7 +738,7 @@ a:hover {
 
 /* Map */
 .map-wrap {
-  height: 490px;
+  height: 480px;
   width: 100%;
   border-radius: 10px;
   overflow: hidden;
@@ -521,14 +748,17 @@ a:hover {
 .map-controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
-.mini-btn {
+.mini-btn,
+.mini-select {
   background: rgba(15, 29, 54, 0.9);
   border: 1px solid var(--border);
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 550;
   line-height: 1;
   min-height: 30px;
   padding: 6px 10px;
@@ -539,13 +769,23 @@ a:hover {
   gap: 4px;
   box-sizing: border-box;
 }
-.mini-btn.on, .mini-btn:hover {
+.mini-select {
+  color: var(--text);
+  padding-right: 8px;
+}
+.mini-select option {
+  background: #0b1528;
+  color: var(--text);
+}
+.mini-btn.on,
+.mini-btn:hover,
+.mini-select:hover {
   color: var(--text);
   border-color: var(--cyan);
   background: rgba(56, 189, 248, 0.16);
 }
 
-/* Bridge Cam */
+/* Bridge & Harbor Cams */
 .cam-frame {
   position: relative;
   border-radius: 10px;
@@ -554,6 +794,28 @@ a:hover {
   background: #040811;
   aspect-ratio: 16 / 10;
 }
+.hero-cam-stage {
+  position: relative;
+}
+.cam-pane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.35s ease;
+}
+.cam-pane.is-shown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+.cam-pane.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
 .cam-frame img {
   width: 100%;
   height: 100%;
@@ -561,7 +823,7 @@ a:hover {
   display: block;
 }
 .hero-bow-cam img {
-  object-position: center top;
+  object-position: left top;
 }
 .cam-overlay {
   position: absolute;
@@ -571,12 +833,46 @@ a:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   background: rgba(4, 9, 18, 0.78);
   backdrop-filter: blur(6px);
   padding: 5px 9px;
   border-radius: 6px;
   font-family: var(--mono);
   font-size: 11px;
+  pointer-events: none;
+}
+.cam-caption-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 30px;
+}
+.cam-caption-bar > span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cam-caption-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.cam-external-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  gap: 10px;
 }
 .live-tag {
   color: var(--green);
@@ -1508,48 +1804,253 @@ a:hover {
 .tile-ocean {
   filter: brightness(0.75) contrast(1.18) saturate(1.15);
 }
+.leaflet-container .leaflet-control-attribution {
+  background: rgba(5, 10, 20, 0.76) !important;
+  color: var(--muted) !important;
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-top-left-radius: 6px;
+  max-width: 66%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.leaflet-container .leaflet-control-attribution a {
+  color: #7dd3fc !important;
+}
 
-/* Galaxy Z Fold8: cover 1248×1972 (10:16), main 2448×1848 (4:3).
-   Samsung does not offer flex mode on this phone. The hinge is the center split.
-   16:9 is the home PC / HDTV frame. Cuts match readStage() in App.jsx. */
+/* Global Keyboard Focus & Reduced Motion */
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+input:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
 
-@media (min-width: 1280px) and (min-aspect-ratio: 14/9) and (max-aspect-ratio: 12/5) {
-  .app-shell {
-    max-width: none;
-    padding: 10px 16px 28px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  .alert-banner {
-    flex-wrap: nowrap;
-    padding: 6px 12px;
-    margin-bottom: 8px;
+}
+
+/* Glance Mode: Zero-scroll one-screen TV / Living Room / Fold Open Landscape */
+.app-shell.is-glance {
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.app-shell.is-glance .below-fold {
+  display: none;
+}
+.app-shell.is-glance .alert-banner {
+  flex-wrap: nowrap;
+  padding: 6px 12px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.app-shell.is-glance .alert-banner span:not(.alert-pill) {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-shell.is-glance .cmd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 8px 14px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.app-shell.is-glance .brand-block {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.app-shell.is-glance .brand-block h1,
+.app-shell.is-glance .brand-kicker {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-shell.is-glance .brand-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+.app-shell.is-glance .header-clocks,
+.app-shell.is-glance .header-actions {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.app-shell.is-glance .hero-grid {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  margin-bottom: 0;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 12px;
+}
+.app-shell.is-glance .hero-grid > .card {
+  min-height: 0;
+  height: 100%;
+  padding: 11px 13px;
+  gap: 8px;
+}
+.app-shell.is-glance .hero-grid .map-wrap,
+.app-shell.is-glance .hero-grid .cam-frame {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+/* Compact Glance tuning for <= 1260px (including Galaxy Z Fold8 4:3 at 1024×768) */
+@media (max-width: 1260px) {
+  .app-shell.is-glance {
+    padding: 8px 10px;
+    gap: 7px;
   }
-  .alert-banner span:not(.alert-pill) {
-    min-width: 0;
-    white-space: nowrap;
+  .app-shell.is-glance .cmd-header {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .app-shell.is-glance .brand-line,
+  .app-shell.is-glance .clock-home,
+  .app-shell.is-glance .stage-tag {
+    display: none;
+  }
+  .app-shell.is-glance .brand-block h1 {
+    font-size: 16.5px;
+    gap: 6px;
+  }
+  .app-shell.is-glance .brand-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    margin-bottom: 1px;
+  }
+  .app-shell.is-glance .header-clocks,
+  .app-shell.is-glance .header-actions {
+    gap: 5px;
+  }
+  .app-shell.is-glance .clock-box,
+  .app-shell.is-glance .fresh-pill {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-right: 8px;
+  }
+  .app-shell.is-glance .clock-box .val,
+  .app-shell.is-glance .fresh-pill .val {
+    font-size: 11.5px;
+  }
+  .app-shell.is-glance .day-badge {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+  .app-shell.is-glance .btn {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+  .app-shell.is-glance .glance-ribbon {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+  .app-shell.is-glance .glance-where {
+    display: none;
+  }
+  .app-shell.is-glance .glance-headline {
+    font-size: 14.5px;
+    line-height: 1.28;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
-  .cmd-header {
-    padding: 10px 16px;
-    margin-bottom: 10px;
+  .app-shell.is-glance .glance-metrics {
+    gap: 7px;
   }
-  .clock-box .val {
-    font-size: 15px;
+  .app-shell.is-glance .glance-stat {
+    min-width: 108px;
+    padding: 5px 9px;
   }
-  .hero-grid {
-    height: calc(100dvh - 214px);
-    grid-template-columns: 45% 168px minmax(0, 1fr);
-    margin-bottom: 12px;
+  .app-shell.is-glance .glance-stat .g-val {
+    font-size: 19px;
   }
-  .hero-grid > .card,
-  .legend-rail {
+  .app-shell.is-glance .glance-stat .g-sub {
+    font-size: 10px;
+  }
+  .app-shell.is-glance .hero-grid {
+    gap: 9px;
+  }
+  .app-shell.is-glance .hero-grid > .card {
+    padding: 9px 10px;
+    gap: 6px;
+  }
+  .app-shell.is-glance .hero-grid .card-head {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .app-shell.is-glance .hero-grid .card-title {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .app-shell.is-glance .hero-grid .map-controls {
+    flex-wrap: nowrap;
+    min-width: 0;
+    gap: 4px;
+  }
+  .app-shell.is-glance .hero-grid .mini-btn,
+  .app-shell.is-glance .hero-grid .mini-select {
+    padding: 5px 7px;
+    font-size: 10.5px;
+    min-height: 27px;
+    white-space: nowrap;
+  }
+  .app-shell.is-glance .vital-cell {
+    padding: 6px 8px;
+  }
+  .app-shell.is-glance .vital-cell .v {
+    font-size: 12.5px;
+  }
+}
+
+/* 16:9 Widescreen / HDTV Full-page refinements */
+@media (min-width: 1280px) and (min-aspect-ratio: 14/9) and (max-aspect-ratio: 12/5) {
+  .app-shell.is-full {
+    max-width: none;
+    padding: 12px 18px 32px;
+  }
+  .app-shell.is-glance .clock-box .val,
+  .app-shell.is-glance .fresh-pill .val {
+    font-size: 14.5px;
+  }
+  .app-shell.is-full .hero-grid {
+    height: min(640px, calc(100dvh - 210px));
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  }
+  .app-shell.is-full .hero-grid > .card {
     min-height: 0;
   }
-  .legend-rail {
-    overflow: auto;
-  }
-  .hero-grid .map-wrap,
-  .hero-grid .cam-frame {
+  .app-shell.is-full .hero-grid .map-wrap,
+  .app-shell.is-full .hero-grid .cam-frame {
     flex: 1;
     height: auto;
     min-height: 0;
@@ -1557,88 +2058,22 @@ a:hover {
   }
 }
 
+/* Galaxy Z Fold8 Open Landscape (4:3, 780–1180px): keep Full-view .story-grid quad synchronized with desktop */
 @media (min-width: 780px) and (max-width: 1180px) and (min-aspect-ratio: 5/4) and (max-aspect-ratio: 7/4) {
-  .app-shell {
+  .app-shell.is-full {
     max-width: none;
-    padding: 8px 10px 20px;
+    padding: 10px 12px 24px;
   }
-  .cmd-header {
-    flex-wrap: nowrap;
-    padding: 8px 12px;
-    margin-bottom: 8px;
-    gap: 10px;
-  }
-  .brand-block {
-    min-width: 0;
-    flex: 1;
-  }
-  .brand-sub,
-  .loc-est {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .cmd-header { align-items: center; }
-  .header-clocks {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
-    min-width: 0;
-  }
-  .header-actions {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
-  }
-  .header-clocks > *,
-  .header-actions > *,
-  .hero-grid .map-controls > * {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-  .hero-grid .card-head {
-    flex-wrap: nowrap;
-    min-width: 0;
-  }
-  .hero-grid .card-title {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .hero-grid .map-controls {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    min-width: 0;
-    flex: 1;
-  }
-  .hero-grid {
-    position: relative;
-    height: calc(100dvh - 132px);
+  .app-shell.is-full .hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: min(580px, calc(100dvh - 140px));
     gap: 10px;
-    margin-bottom: 10px;
   }
-  .hero-grid > .card {
+  .app-shell.is-full .hero-grid > .card {
     min-height: 0;
-    min-width: 0;
   }
-  .hero-grid > .legend-rail {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    width: calc(50% - 36px);
-    max-height: 38%;
-    z-index: 500;
-    overflow: auto;
-    padding: 8px;
-    background: rgba(8, 14, 28, 0.9);
-  }
-  .hero-grid .legend-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 8px;
-  }
-  .hero-grid .map-wrap,
-  .hero-grid .cam-frame {
+  .app-shell.is-full .hero-grid .map-wrap,
+  .app-shell.is-full .hero-grid .cam-frame {
     flex: 1;
     height: auto;
     min-height: 0;
@@ -1655,95 +2090,52 @@ a:hover {
       "today tonight"
       "tomorrow news";
   }
-  .bubble-grid {
-    grid-template-columns: 1fr;
-  }
-  html[data-hold="portrait"] .app-shell {
-    display: flex;
-    flex-direction: column;
-  }
-  html[data-hold="portrait"] .app-shell > * { order: 6; }
-  html[data-hold="portrait"] .alert-banner { order: 0; }
-  html[data-hold="portrait"] .cmd-header { order: 1; }
-  html[data-hold="portrait"] .hero-grid {
-    display: contents;
+  html[data-hold='portrait'] .app-shell.is-full .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
   }
-  html[data-hold="portrait"] .hero-grid > .card:first-child {
-    order: 2;
-    height: max(320px, calc(100dvh - 290px));
-    max-height: none;
-    overflow: hidden;
+  html[data-hold='portrait'] .app-shell.is-full .hero-grid .map-wrap {
+    height: 320px;
   }
-  html[data-hold="portrait"] .hero-grid > .card:first-child .map-wrap {
-    flex: 1;
-    min-height: 240px;
+  html[data-hold='portrait'] .app-shell.is-full .hero-grid .cam-frame {
+    aspect-ratio: 16 / 10;
   }
-  html[data-hold="portrait"] .voyage-log { order: 3; }
-  html[data-hold="portrait"] .story-grid { order: 4; }
-  html[data-hold="portrait"] .hero-grid > .legend-rail {
-    order: 5;
-    position: static;
-    width: auto;
-    max-height: none;
-    left: auto;
-    bottom: auto;
-  }
-  html[data-hold="portrait"] .hero-grid > .card:last-child { order: 6; }
 }
 
+/* Galaxy Z Fold8 Open Portrait (3:4) */
 @media (min-width: 620px) and (max-width: 860px) and (min-aspect-ratio: 5/8) and (max-aspect-ratio: 6/7) {
-  .app-shell {
+  .app-shell.is-full {
     max-width: none;
-    padding: 8px 12px 28px;
-    display: flex;
-    flex-direction: column;
+    padding: 10px 12px 28px;
   }
-  .app-shell > * { order: 6; }
-  .alert-banner { order: 0; }
-  .cmd-header { order: 1; }
-  .hero-grid { display: contents; }
-  .hero-grid > .card:first-child {
-    order: 2;
-    max-height: calc(50dvh - 270px);
-    overflow: hidden;
+  .app-shell.is-full .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .voyage-log { order: 3; }
-  .story-grid { order: 4; }
-  .legend-rail { order: 5; }
-  .hero-grid > .card:last-child { order: 6; }
-  .hero-grid .card-head { flex-wrap: nowrap; }
-  .hero-grid .map-controls {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-  .hero-grid .map-wrap {
-    height: auto;
-    flex: 1;
-    min-height: 180px;
+  .app-shell.is-full .hero-grid .map-wrap {
+    height: 320px;
   }
   .mini-btn,
+  .mini-select,
   .btn {
     min-height: 36px;
   }
 }
 
-@media (max-width: 540px) and (max-aspect-ratio: 9/10) {
+/* Phone & Galaxy Z Fold8 Cover (10:16, <= 540px): clean vertical Read flow, zero horizontal overflow */
+@media (max-width: 540px) and (max-aspect-ratio: 9/10), (max-width: 600px) {
+  .app-shell.is-glance {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
   .app-shell {
     padding: 8px 10px 32px;
-    display: flex;
-    flex-direction: column;
   }
-  .app-shell > * { order: 6; }
-  .alert-banner { order: 0; }
-  .cmd-header { order: 1; padding: 12px; align-items: stretch; }
-  .hero-grid { display: contents; }
-  .hero-grid > .card:first-child { order: 2; }
-  .voyage-log { order: 3; }
-  .story-grid { order: 4; }
-  .legend-rail { order: 5; }
-  .hero-grid > .card:last-child { order: 6; }
-  .cmd-header { grid-template-columns: 1fr; }
+  .cmd-header {
+    padding: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
   .brand-block,
   .header-clocks,
   .hour-band,
@@ -1768,19 +2160,33 @@ a:hover {
   .bubble-lead {
     display: none;
   }
-  .hero-grid .card-head { flex-direction: column; align-items: stretch; gap: 8px; }
-  .hero-grid .card-head > * { min-width: 0; max-width: 100%; width: 100%; }
-  .hero-grid .card-title { flex-wrap: wrap; }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-grid .card-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .hero-grid .card-head > * {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .hero-grid .card-title {
+    flex-wrap: wrap;
+  }
   .hero-grid .map-controls {
     flex-wrap: nowrap;
     overflow-x: auto;
   }
   .hero-grid .map-wrap {
-    height: min(42dvh, 300px);
+    height: min(40dvh, 280px);
   }
   .mini-btn,
+  .mini-select,
   .btn {
-    min-height: 40px;
+    min-height: 38px;
   }
   .kpi-val {
     font-size: 20px;
@@ -1797,14 +2203,22 @@ a:hover {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .app-shell {
+  .app-shell,
+  .app-shell.is-glance {
     max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     padding: 0 !important;
     display: block !important;
   }
+  .below-fold {
+    display: block !important;
+  }
   .header-actions,
+  .glance-ribbon,
   .map-controls,
-  .legend-rail,
+  .map-legend-pop,
   .cam-wall-section,
   .story-news,
   .sensor-drawer:not([open]),
@@ -1815,6 +2229,7 @@ a:hover {
   .link-row,
   input[type='range'],
   .mini-btn,
+  .mini-select,
   .btn {
     display: none !important;
   }
@@ -1831,7 +2246,7 @@ a:hover {
   }
   .hero-grid .cam-frame {
     aspect-ratio: 16 / 10 !important;
-    height: auto !important;
+    height: 240px !important;
   }
   .story-grid {
     display: grid !important;
