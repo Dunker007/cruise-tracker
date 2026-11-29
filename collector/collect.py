@@ -1338,7 +1338,9 @@ def run():
         },
     }
 
-    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    json_text = json.dumps(payload, indent=2)
+    OUT_JSON.write_text(json_text, encoding="utf-8")
+    latest_bytes = WEB_CAM_LATEST.read_bytes() if WEB_CAM_LATEST.exists() else None
     print(
         f"[OK] {now_iso} | Day {active_day['day']}/10 | "
         f"AIS: {ais.get('lat')},{ais.get('lon')} ({ais.get('sog')} kn) | "
@@ -1348,10 +1350,10 @@ def run():
     )
 
     if "--publish" in sys.argv:
-        publish_live_data(now_iso)
+        publish_live_data(now_iso, json_text, latest_bytes)
 
 
-def publish_live_data(now_iso: str):
+def publish_live_data(now_iso: str, json_text: str, latest_bytes: bytes | None):
     """Safely mirror latest data JSON + bow-cam frames into docs/ and push to GitHub Pages."""
     docs_data = ROOT / "docs" / "data"
     docs_cam = ROOT / "docs" / "cam"
@@ -1364,9 +1366,11 @@ def publish_live_data(now_iso: str):
     except Exception as e:
         print(f"[PULL WARN] {e}")
 
-    shutil.copy2(OUT_JSON, docs_data / "voyage-data.json")
-    if WEB_CAM_LATEST.exists():
-        shutil.copy2(WEB_CAM_LATEST, docs_cam / "latest.jpg")
+    OUT_JSON.write_text(json_text, encoding="utf-8")
+    (docs_data / "voyage-data.json").write_text(json_text, encoding="utf-8")
+    if latest_bytes is not None:
+        WEB_CAM_LATEST.write_bytes(latest_bytes)
+        (docs_cam / "latest.jpg").write_bytes(latest_bytes)
     for f in WEB_CAM_FRAMES.glob("encore_*.jpg"):
         dst = docs_frames / f.name
         if not dst.exists():
