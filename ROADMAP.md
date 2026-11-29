@@ -12,7 +12,7 @@ The widescreen page has the 45% map, the legend between the map and the bow cam,
 
 Saturday night is still the hotel day. Do not flip the page to the ship because UTC has already turned over.
 
-- Keep the collector running. It is the only thing that should commit `docs/data` and `docs/cam`.
+- Keep the collector running. It is the only job that should commit `docs/data` and `docs/cam`. A page change must not include those paths.
 - If an NWS alert expires, the page should already hide it. Do not hand-edit the JSON to fake that.
 - Do not add Cabo, Mazatlán, or Puerto Vallarta screens while they are still at the hotel.
 

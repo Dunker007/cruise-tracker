@@ -2,18 +2,35 @@
 
 This is the entry note for any agent opening `Dunker007/cruise-tracker`. The page follows Heather and Dan on the Norwegian Encore, 27 Nov–6 Dec 2026. The live site is already public.
 
+## Stop
+
+If the command you are about to run is one of these, do not run it.
+
+- `git add -A` or `git add .`
+- `cp -r web/dist docs` or any copy of `web/dist/data` or `web/dist/cam` onto `docs/`
+- Deleting a file in `docs/assets/` that `docs/index.html` still references
+- Creating `docs/CNAME`, or pointing DNS for `cruise` at `dunker007.github.io`
+- `netlify init`, or creating any new Netlify site
+- A Vite server on `0.0.0.0`
+- Deleting `data/voyage.db`, `data/quakes_archive.json`, or `data/cam_archive/`
+- Hand-editing `voyage-data.json`
+- Starting a second collector
+- Choosing “today” from this PC’s clock. This PC is Central. The collector picks the day.
+
+The old copy-paste deploy has been removed from `CURSOR_HANDOFF.md`. If it reappears, do not run it. Use this file.
+
 ## Where things stand
 
 - Live site: https://cruise.dlxstudios.ai
 - Netlify project: `cruise-tracker-565` (site id `762d6562-3cf2-4aaa-a72b-9c8f39a9aea9`, team `dlxstudios`)
 - Admin: https://app.netlify.com/projects/cruise-tracker-565
 - Also served at https://cruise-tracker-565.netlify.app
-- GitHub Pages still builds from `main` at https://dunker007.github.io/cruise-tracker/ — that is not the custom domain
+- GitHub Pages serves the same `docs/` folder at https://dunker007.github.io/cruise-tracker/ — that is not the custom domain, and it does not build the app
 - Local preview: http://127.0.0.1:5178 only. Never bind `0.0.0.0`
 - Repo on this machine: `C:\Repos\Cruise Tracker\cruise-tracker`
 - Remote: https://github.com/Dunker007/cruise-tracker
 
-`CURSOR_HANDOFF.md` is an older note. Its domain recipe (CNAME to `dunker007.github.io`) and its `git add -A` deploy recipe are wrong. Use this file, `ROADMAP.md`, and `SESSION-2026-11-28.md`.
+`CURSOR_HANDOFF.md` is an older note. Sections 5 and 8 of that file now point here. If they ever contain a copy command or a DNS change again, do not run them. Use this file, `ROADMAP.md`, and `SESSION-2026-11-28.md`.
 
 ## What the page is
 
@@ -27,9 +44,9 @@ Do not put `// HEATHER & DAN` back on the kicker. Do not put military wording ba
 
 ## How a day is chosen
 
-The active day is computed in `America/Los_Angeles`. UTC already being the next date does not flip the page. Saturday night Pacific stays on the Hermosa hotel until Sunday morning Pacific.
+The collector picks the day, in `collector/collect.py` `get_active_day`. It subtracts 8 hours from UTC and matches that date to the itinerary. The page displays `data.trip.active_day`. It does not recompute the day. November and December 2026 are Pacific Standard Time, so UTC-8 matches Los Angeles. Do not “fix” this with the browser timezone or with `America/Chicago`.
 
-Clocks: Los Angeles, Hermosa, and San Pedro are `America/Los_Angeles`. Cabo and Mazatlán are `America/Phoenix`. Puerto Vallarta is `America/Mexico_City`. Sea days keep the previous port’s zone. Home is `America/Chicago`.
+Clocks shown on the page: Los Angeles, Hermosa, and San Pedro are `America/Los_Angeles`. Cabo and Mazatlán are `America/Phoenix`. Puerto Vallarta is `America/Mexico_City`. Sea days keep the previous port’s zone. Home is `America/Chicago`.
 
 ## Ship
 
@@ -45,35 +62,41 @@ Port notes live in `web/src/nearby.js` and only show when that date is the live 
 
 Widescreen hero: the map is a fixed 45% column, the legend is a fixed rail between the map and the bow cam, and the cam takes the rest. RainViewer radar stays at `maxNativeZoom: 7`. Esri Ocean stays at `maxNativeZoom: 10`.
 
-Under the hero, the 10-Day Voyage block sits directly above the Heather & Dan group. On a wide screen that group is a quad, clockwise from the upper left in reading order:
+Under the hero, the 10-Day Voyage block sits directly above the Heather & Dan group. The quad is CSS grid areas, not source order. Wide layout:
 
-1. Today
-2. Tonight
-3. Tomorrow
-4. Happening Now
+```
+lead      lead
+today     tonight
+tomorrow  news
+```
 
-Top row is Today then Tonight. Bottom row is Tomorrow then Happening Now. On a narrow screen they stack in that same order: Today, Tonight, Tomorrow, Happening Now.
+That is Today then Tonight on top, Tomorrow then Happening Now below. Below 1180px the same areas stack: lead, Today, Tonight, Tomorrow, Happening Now. A later fold rule (780–1180px, landscape tablet) puts the quad back. Change both rules together or the columns will fight.
 
-The yellow hotel dot says **You are here**, with `* estimated location based on itinerary` underneath. The offshore quake cluster has a red ring labeled **Quake zone** and the count of USGS events inside it since 27 Nov, magnitude 1.5 and up. The **Quakes** button counts the whole voyage corridor, which is a larger number than the ring.
+The yellow hotel dot says **You are here**, with `* estimated location based on itinerary` underneath. The red ring is `quakeZone()` in `web/src/quake.js`: every loaded quake within 20 km of the hotel, circle fitted around those points plus 0.7 km. The USGS local feed is magnitude 1.5 and up since 27 Nov, so that is what the count means after a live merge. Do not hardcode the count. The **Quakes** button is `total_corridor`, the whole voyage list, and it will be a larger number than the ring.
 
 Expired NWS alerts are hidden. An alert with an `expires` time in the past is dropped from the banner, from Today’s sights, and from the hazard list.
 
 ## Deploy
 
-Netlify publishes the `docs/` folder. There is no build command. `netlify.toml` sets `skip_processing = true`. A push to `main` updates both Netlify and GitHub Pages.
+Netlify publishes the `docs/` folder as static files. There is no build command. `netlify.toml` sets `skip_processing = true`. A push to `main` updates Netlify and also the GitHub Pages copy of the same `docs/` folder. Neither host runs Vite. Hashed files in `docs/assets/` must stay committed. Do not gitignore them.
 
-GitHub Pages and Netlify do not run Vite. Hashed files in `docs/assets/` must stay committed. Do not gitignore them.
+Two copies of the voyage file exist on purpose:
 
-To change the page:
+- `web/public/data/voyage-data.json` and `web/public/cam/` are what http://127.0.0.1:5178 reads.
+- `docs/data/voyage-data.json` and `docs/cam/` are what https://cruise.dlxstudios.ai reads.
+
+The collector writes the public copy first. `--publish` then copies that into `docs/` and commits only `docs/data/voyage-data.json` and `docs/cam`. If you edit one copy and not the other, local and live will disagree. Do not leave unrelated files staged while the collector runs. Its commit includes whatever is already staged.
+
+To change the page, from `C:\Repos\Cruise Tracker\cruise-tracker`:
 
 1. Edit `web/src`. Check it at http://127.0.0.1:5178.
-2. From `web/`, run `npm run build`.
-3. Copy `web/dist/index.html` and the new hashed CSS and JS into `docs/` and `docs/assets/`.
-4. Delete the previous `docs/assets/index-*` hashes that the new `index.html` no longer names.
-5. Do not copy `web/dist/data` or `web/dist/cam` over `docs/`. That would freeze the live feed.
-6. Commit only the UI files and those docs assets. Push `main`.
+2. Run `npm run build` in `web/`.
+3. Copy only `web/dist/index.html` to `docs/index.html`.
+4. Copy only the new `web/dist/assets/index-*` CSS and JS into `docs/assets/`.
+5. Delete an old `docs/assets/index-*` file only after `docs/index.html` no longer names it. If the CSS hash did not change, leave that CSS file in place.
+6. Commit the changed files under `web/src`, `docs/index.html`, and those asset files by name. Push `main`.
 
-The collector is separate. `python collector/collect.py` refreshes local data. `python collector/collect.py --publish` copies `docs/data/voyage-data.json` and `docs/cam`, commits only those paths, and pushes `main`. The scheduled task `DLX-CruiseTracker-Collector` does that every 15 minutes through 7 Dec 2026. Do not start a second collector.
+The scheduled task `DLX-CruiseTracker-Collector` already runs `collect.py --publish` every 15 minutes through 7 Dec 2026. Do not start a second one. Do not change that task’s path unless you have read the task itself. The repo on this machine is `C:\Repos\Cruise Tracker\cruise-tracker`, not `C:\Repos\cruise-tracker`.
 
 ## Do not commit
 

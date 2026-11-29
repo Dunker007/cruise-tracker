@@ -82,23 +82,10 @@ C:\Repos\cruise-tracker\
 ---
 
 ## 5. Build, Run & Deploy Commands
-```bash
-# Run one manual telemetry capture (local only)
-python C:/Repos/cruise-tracker/collector/collect.py
 
-# Run one capture + auto-push data/cam to live GitHub Pages
-python C:/Repos/cruise-tracker/collector/collect.py --publish
+Do not use the commands that used to be in this section. They pointed at the wrong folder, copied the whole `dist` tree over the live feed, and ran `git add -A`.
 
-# Rebuild frontend & deploy UI changes to GitHub Pages
-npm --prefix C:/Repos/cruise-tracker/web run build
-cp -r C:/Repos/cruise-tracker/web/dist/* C:/Repos/cruise-tracker/docs/
-git -C C:/Repos/cruise-tracker add -A
-git -C C:/Repos/cruise-tracker commit -m "feat: <description>"
-git -C C:/Repos/cruise-tracker push origin main
-
-# Local dev / preview (STRICTLY loopback-only)
-npm --prefix C:/Repos/cruise-tracker/web run dev      # http://127.0.0.1:5178
-```
+Follow the Deploy section in `README.md`. The repo is `C:\Repos\Cruise Tracker\cruise-tracker`. The dev server is `npm run dev` inside `web\`, which is already bound to `127.0.0.1:5178`.
 
 ---
 
@@ -125,6 +112,6 @@ npm --prefix C:/Repos/cruise-tracker/web run dev      # http://127.0.0.1:5178
 
 ## 8. Ready Next Steps (Backlog)
 1. **Stateroom Side-of-Ship Visibility:** Once Chris supplies Heather & Dan's cabin number/deck, compute Port vs. Starboard & Forward/Mid/Aft visibility for tomorrow's 4:00 PM PST San Pedro sail-away (`Port of LA Cam 1` & `Caltrans Vincent Thomas Bridge West Tower`) and Cabo Bay Cam.
-2. **Custom Domain (`cruise.dlxstudios.ai`):** Add `docs/CNAME` containing `cruise.dlxstudios.ai` + point DNS CNAME `cruise` → `dunker007.github.io`.
+2. **Custom domain is done.** https://cruise.dlxstudios.ai already points at Netlify. Do not add `docs/CNAME`. Do not point `cruise` at `dunker007.github.io`.
 3. **Curated Public Deck/Port Photo Queue:** Build a local-only scanner (`collector/curate_media.py`) for public `r/NCL` / YouTube `"Norwegian Encore"` posts (stripping user PII) with a manual approval step before rendering in a public "Voyage Gallery" card.
 4. **Heather & Dan Read-Only FB Links:** Add read-only bookmark links if Chris provides them (never scrape private content or auto-publish).
