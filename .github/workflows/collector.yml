@@ -1,0 +1,40 @@
+name: Voyage Telemetry Collector
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voyage-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || github.run_started_at < '2026-12-08T08:00:00Z'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 5
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collect and publish live voyage snapshot
+        run: |
+          git config user.name "Dunker007"
+          git config user.email "60152421+Dunker007@users.noreply.github.com"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 collector/collect.py --publish
+          else
+            python3 collector/collect.py --publish --if-stale 11
+          fi

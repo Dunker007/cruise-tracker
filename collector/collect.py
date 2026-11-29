@@ -313,7 +313,69 @@ def init_db():
         )
     """)
     conn.commit()
+    hydrate_from_published(conn)
     return conn
+
+
+def hydrate_from_published(conn: sqlite3.Connection):
+    """Backfill any snapshots, AIS points, quakes, or cam frames present in docs/ but missing from local SQLite/archive."""
+    docs_frames = ROOT / "docs" / "cam" / "frames"
+    if docs_frames.exists():
+        for f in sorted(docs_frames.glob("encore_*.jpg")):
+            dst = CAM_DIR / f.name
+            if not dst.exists():
+                shutil.copy2(f, dst)
+
+    pub_json = ROOT / "docs" / "data" / "voyage-data.json"
+    if not pub_json.exists():
+        return
+    try:
+        pub = json.loads(pub_json.read_text(encoding="utf-8"))
+    except Exception:
+        return
+
+    c = conn.cursor()
+    existing_ais = {r[0] for r in c.execute("SELECT collected_at FROM ais_track").fetchall()}
+    for pt in pub.get("history", {}).get("ais_track", []):
+        cat = pt.get("collected_at")
+        if cat and cat not in existing_ais and pt.get("lat") is not None and pt.get("lon") is not None:
+            c.execute(
+                """INSERT INTO ais_track (collected_at, seen_at, lat, lon, sog, cog, heading, destination, eta, source)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (cat, pt.get("seen_at"), pt["lat"], pt["lon"], pt.get("sog"), None, pt.get("heading"), None, None, "published-sync"),
+            )
+            existing_ais.add(cat)
+
+    existing_snaps = {r[0] for r in c.execute("SELECT collected_at FROM snapshots").fetchall()}
+    for sn in pub.get("history", {}).get("snapshots", []):
+        cat = sn.get("collected_at")
+        if cat and cat not in existing_snaps:
+            c.execute(
+                """INSERT INTO snapshots (collected_at, trip_day, family_lat, family_lon, ship_lat, ship_lon,
+                   temp_f, wave_ft, swell_period_s, wind_mph, pressure_hpa, quake_count, alert_count, payload_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    cat, sn.get("trip_day"), None, None, None, None,
+                    sn.get("temp_f"), sn.get("wave_ft"), sn.get("swell_period_s"),
+                    sn.get("wind_mph"), sn.get("pressure_hpa"), sn.get("quake_count"), 0, None,
+                ),
+            )
+            existing_snaps.add(cat)
+
+    for q in pub.get("earthquakes", {}).get("all", []):
+        if q.get("id"):
+            c.execute(
+                """INSERT INTO earthquakes (usgs_id, mag, place, event_time_ms, lat, lon, depth_km, url, tsunami, first_seen)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(usgs_id) DO UPDATE SET
+                     mag=excluded.mag, place=excluded.place, depth_km=excluded.depth_km, tsunami=excluded.tsunami""",
+                (
+                    q["id"], q.get("mag"), q.get("place"), q.get("time_ms"),
+                    q.get("lat"), q.get("lon"), q.get("depth_km"), q.get("url"),
+                    q.get("tsunami", 0), pub.get("generated_at", ""),
+                ),
+            )
+    conn.commit()
 
 
 def get_active_day(now_utc: datetime.datetime):
@@ -871,6 +933,21 @@ def fetch_happening_now(query: str):
 
 def run():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
+    if "--if-stale" in sys.argv:
+        idx = sys.argv.index("--if-stale")
+        min_age_m = float(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) else 12.0
+        pub_json = ROOT / "docs" / "data" / "voyage-data.json"
+        if pub_json.exists():
+            try:
+                gen = json.loads(pub_json.read_text(encoding="utf-8")).get("generated_at", "")
+                if gen:
+                    gen_dt = datetime.datetime.fromisoformat(gen.replace("Z", "+00:00"))
+                    age_m = (now_utc - gen_dt).total_seconds() / 60.0
+                    if age_m < min_age_m:
+                        print(f"[SKIP] Published snapshot is {age_m:.1f}m old (< {min_age_m}m threshold).")
+                        return
+            except Exception:
+                pass
     now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     now_tag = now_utc.strftime("%Y%m%d_%H%M%S")
 
