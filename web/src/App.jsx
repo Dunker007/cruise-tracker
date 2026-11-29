@@ -1418,7 +1418,7 @@ export default function App() {
           <section className="card cam-wall-section" style={{ marginBottom: 16 }}>
             <div className="card-head">
               <div className="card-title">
-                <Camera size={15} /> Live Ship, Hotel Area &amp; Port Camera Wall ({data.cameras.length} Feeds)
+                <Camera size={15} /> Cameras along the way ({data.cameras.length})
               </div>
               <div className="map-controls">
                 {data.cameras.map((cam) => (
@@ -1427,7 +1427,7 @@ export default function App() {
                     className={`mini-btn ${currentCam.id === cam.id ? 'on' : ''}`}
                     onClick={() => setActiveCamId(cam.id)}
                   >
-                    {cam.name.split('·')[0].trim()}
+                    {cam.short || cam.name.split('·')[0].trim()}
                   </button>
                 ))}
               </div>
@@ -1474,11 +1474,11 @@ export default function App() {
                     <div style={{ fontSize: 12, color: '#8da2bf', maxWidth: 420 }}>{currentCam.notes}</div>
                     <div className="link-row" style={{ justifyContent: 'center' }}>
                       <a className="btn active" href={currentCam.page_url} target="_blank" rel="noreferrer">
-                        Open Official Live Stream <ExternalLink size={12} />
+                        Open the live camera <ExternalLink size={12} />
                       </a>
                       {currentCam.alt_url && (
                         <a className="btn" href={currentCam.alt_url} target="_blank" rel="noreferrer">
-                          Backup Feed <ExternalLink size={12} />
+                          Other view <ExternalLink size={12} />
                         </a>
                       )}
                     </div>
