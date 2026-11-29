@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, BarChart3, Gauge, Waves } from 'lucide-react';
+import { Activity, BarChart3 } from 'lucide-react';
 
 function Sparkline({ points, color = '#38bdf8', unit = '', label = '' }) {
   const valid = (points || []).filter((p) => p.v != null && Number.isFinite(p.v));
@@ -57,22 +57,70 @@ function Sparkline({ points, color = '#38bdf8', unit = '', label = '' }) {
   );
 }
 
-export default function TelemetryCharts({ data }) {
+function QuakeDays({ dailyQuakes }) {
+  if (!dailyQuakes.length) return null;
+  const maxDailyCount = Math.max(1, ...dailyQuakes.map((d) => d.count));
+  return (
+    <div className="card">
+      <div className="kpi-label" style={{ marginBottom: 8 }}>
+        <Activity size={12} /> Quakes by day
+      </div>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
+        {dailyQuakes.map((d) => {
+          const pct = Math.max(14, Math.round((d.count / maxDailyCount) * 84));
+          const isHigh = d.max_mag >= 4.0;
+          return (
+            <div
+              key={d.date}
+              style={{
+                minWidth: 110,
+                background: 'rgba(5,10,20,0.6)',
+                border: '1px solid rgba(56,189,248,0.18)',
+                borderRadius: 8,
+                padding: '8px 10px',
+                fontFamily: 'var(--mono)',
+                fontSize: 11,
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                <span>{d.date.slice(5)}</span>
+                <span style={{ color: isHigh ? '#fca5a5' : '#38bdf8', fontWeight: 700 }}>
+                  M{d.max_mag.toFixed(1)}
+                </span>
+              </div>
+              <div
+                style={{
+                  height: 8,
+                  width: `${pct}%`,
+                  borderRadius: 4,
+                  background: isHigh ? '#ef4444' : '#38bdf8',
+                }}
+              />
+              <div style={{ color: 'var(--muted)', marginTop: 5 }}>{d.count} that day</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default function TelemetryCharts({ data, part = 'story' }) {
   const snaps = data?.history?.snapshots || [];
   const aisTrack = data?.history?.ais_track || [];
   const dailyQuakes = data?.earthquakes?.daily || [];
   const kpRecent = data?.space_weather?.recent || [];
 
-  const maxDailyCount = Math.max(1, ...dailyQuakes.map((d) => d.count));
+  if (part === 'quakes') return <QuakeDays dailyQuakes={dailyQuakes} />;
 
   return (
     <section className="card" style={{ marginBottom: 16 }}>
       <div className="card-head">
         <div className="card-title">
-          <BarChart3 size={15} /> Live Telemetry Trends &amp; SQLite History Analytics
+          <BarChart3 size={15} /> Since we started watching
         </div>
         <span className="card-meta">
-          {snaps.length} snapshots · {aisTrack.length} AIS fixes · Auto-updating every 15 min
+          {snaps.length} saved hours · {aisTrack.length} ship positions
         </span>
       </div>
 
@@ -84,74 +132,42 @@ export default function TelemetryCharts({ data }) {
         }}
       >
         <Sparkline
-          label="Ship Speed (AIS SOG)"
+          label="Ship speed"
           unit="kn"
           color="#10b981"
           points={aisTrack.map((p) => ({ v: p.sog }))}
         />
         <Sparkline
-          label="Wave Height (Marine)"
+          label="Wave height"
           unit="ft"
           color="#38bdf8"
           points={snaps.map((s) => ({ v: s.wave_ft }))}
         />
-        <Sparkline
-          label="Barometric Pressure"
-          unit="hPa"
-          color="#a78bfa"
-          points={snaps.map((s) => ({ v: s.pressure_hpa }))}
-        />
-        <Sparkline
-          label="NOAA Geomagnetic Kp"
-          unit="Kp"
-          color="#f59e0b"
-          points={kpRecent.map((k) => ({ v: k.kp }))}
-        />
       </div>
-
-      {dailyQuakes.length > 0 && (
-        <div style={{ marginTop: 6 }}>
-          <div className="kpi-label" style={{ marginBottom: 8 }}>
-            <Activity size={12} /> Quakes by day (count and peak magnitude)
-          </div>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
-            {dailyQuakes.map((d) => {
-              const pct = Math.max(14, Math.round((d.count / maxDailyCount) * 84));
-              const isHigh = d.max_mag >= 4.0;
-              return (
-                <div
-                  key={d.date}
-                  style={{
-                    minWidth: 110,
-                    background: 'rgba(5,10,20,0.6)',
-                    border: '1px solid rgba(56,189,248,0.18)',
-                    borderRadius: 8,
-                    padding: '8px 10px',
-                    fontFamily: 'var(--mono)',
-                    fontSize: 11,
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                    <span>{d.date.slice(5)}</span>
-                    <span style={{ color: isHigh ? '#fca5a5' : '#38bdf8', fontWeight: 700 }}>
-                      M{d.max_mag.toFixed(1)}
-                    </span>
-                  </div>
-                  <div
-                    style={{
-                      height: 8,
-                      width: `${pct}%`,
-                      borderRadius: 4,
-                      background: isHigh ? '#ef4444' : '#38bdf8',
-                    }}
-                  />
-                  <div style={{ color: 'var(--muted)', marginTop: 5 }}>{d.count} quakes</div>
-                </div>
-              );
-            })}
-          </div>
+      <details className="saved-readings">
+        <summary>Saved readings</summary>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+            gap: 12,
+            marginTop: 8,
+          }}
+        >
+          <Sparkline
+            label="Air pressure"
+            unit="hPa"
+            color="#a78bfa"
+            points={snaps.map((s) => ({ v: s.pressure_hpa }))}
+          />
+          <Sparkline
+            label="Geomagnetic Kp"
+            unit="Kp"
+            color="#f59e0b"
+            points={kpRecent.map((k) => ({ v: k.kp }))}
+          />
         </div>
-      )}
+      </details>
     </section>
   );
 }

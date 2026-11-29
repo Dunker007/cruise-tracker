@@ -1,4 +1,5 @@
 import { MapPin } from 'lucide-react';
+import { nearbyFor } from '../nearby';
 
 const PORT = { lat: 33.749, lon: -118.2775 };
 const SKY = {
@@ -163,11 +164,11 @@ function conditionsFor(day, forecast, live, senses) {
   if (live?.marine) {
     const sea = live.marine;
     lines.push(
-      `Waves ${sea.wave_height?.toFixed(1) ?? '—'} ft from the ${compass(sea.wave_direction) || '—'}, swell ${sea.swell_wave_height?.toFixed(1) ?? '—'} ft. Water ${sea.sea_surface_temp_f ?? '—'}°F.`
+      `Waves about ${sea.wave_height?.toFixed(0) ?? '—'} ft. Water ${sea.sea_surface_temp_f ?? '—'}°F.`
     );
   }
   if (day?.phase === 'pre-cruise' && senses?.air) {
-    lines.push(`Air is US AQI ${senses.air.us_aqi} (${senses.air.category})${senses.air.pm2_5 != null ? `, PM2.5 ${senses.air.pm2_5}` : ''}.`);
+    lines.push(`Air quality is ${String(senses.air.category || '').toLowerCase()}${senses.air.us_aqi != null ? ` (${senses.air.us_aqi})` : ''}.`);
   }
   const beach = senses?.tide?.beach;
   if (day?.phase === 'pre-cruise' && beach?.next_high) {
@@ -194,6 +195,33 @@ function conditionsFor(day, forecast, live, senses) {
     );
   }
   return lines;
+}
+
+function Nearby({ day }) {
+  const pack = nearbyFor(day?.date);
+  if (!pack) return null;
+  return (
+    <article className="bubble-day nearby">
+      <div className="card-title">{pack.kicker}</div>
+      <p className="nearby-note">{pack.note}</p>
+      {pack.items.length > 0 && (
+        <ul className="nearby-list">
+          {pack.items.map((item) => (
+            <li key={item.title}>
+              <div className="k">{item.tag}</div>
+              <div className="nearby-title">{item.title}</div>
+              <p>{item.detail}</p>
+              {item.href && (
+                <a href={item.href} target="_blank" rel="noreferrer">
+                  {item.link || 'Details'}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
 }
 
 function BubbleDay({ kicker, day, forecast, live, sights, conditions, onShow }) {
@@ -248,9 +276,11 @@ export default function BubbleBoard({ data, pulse, onShow }) {
     <section className="bubble-board" aria-label="Heather and Dan bubble">
       <div className="bubble-lead">
         <div className="card-title">Heather &amp; Dan</div>
-        <p>What is around them today. Tomorrow stays in view, quieter.</p>
+        <p>Places they can reach are on the left. The day stays on the right.</p>
       </div>
-      <div className="bubble-grid">
+      <div className="bubble-split">
+        <Nearby day={today} />
+        <div className="bubble-grid">
         <BubbleDay
           kicker="Today"
           day={today}
@@ -265,6 +295,7 @@ export default function BubbleBoard({ data, pulse, onShow }) {
           conditions={conditionsFor(tomorrow, forecast(tomorrow?.date), null, data.senses)}
           onShow={() => onShow(tomorrow)}
         />
+        </div>
       </div>
     </section>
   );

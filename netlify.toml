@@ -1,7 +1,30 @@
+# docs/ is the live tree. The collector already pushes the voyage file and the bow cam into it.
+# A rebuild from web/ would freeze that feed at whatever JSON was last committed.
 [build]
-  base = "web"
-  command = "npm run build"
-  publish = "dist"
+  publish = "docs"
+
+[build.processing]
+  skip_processing = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/cam/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/*"
