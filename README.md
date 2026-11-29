@@ -32,7 +32,7 @@ The old copy-paste deploy has been removed from `CURSOR_HANDOFF.md`. If it reapp
 - Repo on this machine: `C:\Repos\Cruise Tracker\cruise-tracker`
 - Remote: https://github.com/Dunker007/cruise-tracker
 
-`CURSOR_HANDOFF.md` is an older note. Sections 5 and 8 of that file now point here. If they ever contain a copy command or a DNS change again, do not run them. Use this file, `ROADMAP.md`, and `SESSION-2026-11-28.md`.
+`CURSOR_HANDOFF.md` is an older note. Sections 5 and 8 of that file now point here. If they ever contain a copy command or a DNS change again, do not run them. Use this file, `ROADMAP.md`, `SESSION-2026-11-28.md`, and `SESSION-2026-11-29.md`.
 
 ## What the page is
 
@@ -55,14 +55,16 @@ Clocks shown on the page: Los Angeles, Hermosa, and San Pedro are `America/Los_A
 Norwegian Encore. IMO `9751511`. MMSI `311000879`. Call sign `C6EF4`.
 
 - Sat 28 Nov: Holiday Inn Express, 125 PCH, Hermosa Beach. `33.8553, -118.3907`.
-- Sun 29 Nov: World Cruise Center, San Pedro. `33.7490, -118.2775`. Ship arrives 07:00 Pacific, sails 16:00 Pacific.
+- Sun 29 Nov: World Cruise Center, San Pedro. `33.7490, -118.2775`. Ship arrives ~07:00 Pacific, NCL all-aboard 15:00 Pacific (`CRUISE_START_UTC = 2026-11-29T23:00:00Z`), sails 16:00 Pacific (sunset 16:44 Pacific). Pre-boarding ship positions and bow-cam frames are preserved in `history.inbound` and `ship.cam_timelapse_inbound`.
 - Tue 1 Dec: Cabo tender. Wed 2 Dec: Mazatlán. Thu 3 Dec: Puerto Vallarta. Sun 6 Dec: off the ship in the morning.
 
 Port notes live in `web/src/nearby.js` and only show when that date is the live day. They are choices, not a schedule. Do not invent showtimes.
 
 ## Layout that is live
 
-Widescreen hero: the map is a fixed 45% column, the legend is a fixed rail between the map and the bow cam, and the cam takes the rest. The bow cam opens on `./cam/latest.jpg` (`● LIVE BOW CAM` with top-aligned NCL timestamp framing) and includes a `● LIVE` snap-back button beside the timelapse scrubber. RainViewer radar stays at `maxNativeZoom: 7`. Esri Ocean stays at `maxNativeZoom: 10`.
+The page opens in **Full page** view by default (with a one-click **Glance** toggle in the header for a zero-scroll `100dvh` living-room TV / Fold `4:3` display, plus automatic **Sail-away watch** from 15:30–17:00 PST on Day 3). `AIS (Automatic Identification System)` is defined once in the header, and `HeaderClocks.jsx` isolates the 1-second clock/countdown tick + freshness pill (`.fresh-pill`). If a collector snapshot is > 20 minutes old, the browser automatically runs a background live sync of AIS, weather, marine, NWS alerts, and USGS quakes.
+
+Widescreen hero: 2-column split (`Around Heather & Dan` map on the left with a collapsible `Map key ▾` overlay and 5-item toolbar `Follow ship · Route · Radar · Style ▾ · Layers ▾`; `Encore bow cam` + harbor live stream tabs on the right, with `object-position: center 88%` and top overlay pill in Full view so the full ship bow stays visible on wide `~2:1` monitors). On SoCal days, the map opens on the Southern California Bight (`[33.46, -117.78]`, zoom `8`) with `Street`, `Radar` ON, `Offshore quakes` ON, and a 51-waypoint navigable maritime route (`ROUTE_WAYPOINTS` following Angels Gate, the Gulf of Santa Catalina TSS east of Catalina, Encore's Baja AIS corridor, and proper harbor approaches). RainViewer radar stays at `maxNativeZoom: 7`. Esri Ocean stays at `maxNativeZoom: 10`.
 
 Under the hero, the 10-Day Voyage block sits directly above the Heather & Dan group (clicking any day card flies the map and selects its port forecast). The quad is CSS grid areas, not source order. Wide layout:
 
@@ -74,9 +76,9 @@ tomorrow  news
 
 That is Today then Tonight on top, Tomorrow then Happening Now below. Below 1180px the same areas stack: lead, Today, Tonight, Tomorrow, Happening Now. A later fold rule (780–1180px, landscape tablet) puts the quad back. Change both rules together or the columns will fight.
 
-The yellow dot says **You are here** (Hermosa hotel on Days 1–2, World Cruise Center on Day 3 pre-sail and Day 10, and the live **Norwegian Encore** AIS marker once underway on Days 3–9), with its source subtitle underneath. Photos added via **TRIP PICS** stay 100% local in browser IndexedDB (`dlx-trip-pics`), open in a full-screen Lightbox, and plot gold camera pins on the map when EXIF GPS is present. The red ring is `quakeZone()` in `web/src/quake.js`: every loaded quake within 20 km of the hotel, circle fitted around those points plus 0.7 km. The USGS local feed is magnitude 1.5 and up since 27 Nov, so that is what the count means after a live merge. Do not hardcode the count. The **Quakes** button is `total_corridor`, the whole voyage list, and it will be a larger number than the ring. `Quakes by day` buckets events by Pacific (`UTC - 8h`) date.
+The map pin says **Heather & Dan** (Hermosa hotel on Days 1–2, World Cruise Center on Day 3 pre-sail and Day 10, and the live **Norwegian Encore** AIS marker once underway on Days 3–9), with its PST-synced status subtitle underneath. **Cameras along the way** holds 8 wide-area public harbor, island, and bay cameras (all freeway/traffic cams removed), including the embedded Port of LA Main Channel EarthCam video (`port-la-main`, embedded for this private 6-viewer family page; note EarthCam's general EULA restricts third-party embeds, so keep their branding intact and the Port page link alongside it). Photos added via **Trip pics** stay 100% local in browser IndexedDB (`dlx-trip-pics`), open in a full-screen Lightbox, and plot gold camera pins on the map when EXIF GPS is present. The red ring is `quakeZone()` in `web/src/quake.js`: every loaded quake within 20 km of the hotel, circle fitted around those points plus 0.7 km. `Quakes by day` buckets events by Pacific (`UTC - 8h`) date.
 
-Expired NWS alerts are hidden. An alert with an `expires` time in the past is dropped from the banner, from Today’s sights, and from the hazard list. Raw NOAA Buoy, DART Undersea, and CO-OPS/PTWC tables live inside the collapsible `Ocean Buoys, Tides & Undersea Sensors` drawer behind live summary pills.
+Expired NWS alerts are hidden. Raw NOAA Buoy, DART/NTWC, `TelemetryCharts`, and Hermosa quake tables live inside the `For the curious` drawer (expanded by default on load, collapsible anytime).
 
 ## Deploy
 
@@ -99,7 +101,7 @@ To change the page:
 6. Delete an old `docs/assets/index-*` file only after `docs/index.html` no longer names it. If the CSS hash did not change, leave that CSS file in place.
 7. Commit the changed files under `web/src`, `docs/index.html`, and those asset files by name. Push `main`.
 
-`.github/workflows/collector.yml` runs `collect.py --publish --if-stale 11` in GitHub Actions every 15 minutes through 7 Dec 2026 (hydrating prior history from `docs/` via `hydrate_from_published`, and skipping if `LuxRig`’s `DLX-CruiseTracker-Collector` already published within 11 minutes). Do not start extra collector loops. The repo on `LuxRig` is `C:\Repos\Cruise Tracker\cruise-tracker`, not `C:\Repos\cruise-tracker`.
+`.github/workflows/collector.yml` (`7,22,37,52 * * * *`) runs `collect.py --publish --if-stale 11` in GitHub Actions through 7 Dec 2026 (hydrating prior inbound + cruise history from `docs/` via `hydrate_from_published`, and skipping if `LuxRig`’s `DLX-CruiseTracker-Collector` already published within 11 minutes). Do not start extra collector loops. The repo on `LuxRig` is `C:\Repos\Cruise Tracker\cruise-tracker`, not `C:\Repos\cruise-tracker`.
 
 ## Do not commit
 
@@ -124,16 +126,17 @@ Do not `git add -A`. Do not delete the database, the quake archive, or the camer
 
 - `AGENTS.md` — concise onboarding & safety checklist for any AI co-lead
 - `.cursor/rules/crash-building.mdc` & `skills/crash-building/SKILL.md` — general crash-building rule & skill
-- `web/src/App.jsx` — page order, header, live bow cam & timelapse controls, interactive voyage & forecast tables, collapsible sensor drawer
+- `web/src/App.jsx` — `Full page` / `Glance` views, self-healing sync, hero cam rotation & timelapse controls, interactive voyage & forecast tables, `For the curious` drawer
+- `web/src/components/HeaderClocks.jsx` — isolated 1-second ticking clocks, freshness pill, and milestone countdown
 - `web/src/components/BubbleBoard.jsx` — Today, Tonight, Tomorrow (`resolveActiveDay` + `embarkState`)
-- `web/src/styles.css` — `.story-grid` areas, `16:9` & Galaxy Fold (`4:3`, `3:4`, `10:16`) responsive stages, `@media print` logbook
-- `web/src/components/TacticalMap.jsx` — Leaflet map, quake-zone ring, phase-aware `"You are here"`, `embark` framing, local GPS Trip Pic pins
+- `web/src/styles.css` — `.story-grid` areas, `Glance` zero-scroll layout, `16:9` / `2:1` & Galaxy Fold (`4:3`, `3:4`, `10:16`) responsive stages, `@media print` logbook
+- `web/src/components/TacticalMap.jsx` — Leaflet map, 51-pt navigable shipping route, SoCal `bight` framing, `followShip` tracking, quake-zone ring, local GPS Trip Pic pins
 - `web/src/components/TripPics.jsx` & `web/src/photoMeta.js` — device-local IndexedDB photos, EXIF time/GPS reader, full-screen Lightbox
-- `web/src/components/SwarmBoard.jsx` & `web/src/components/TelemetryCharts.jsx` — offshore quake pulse & SVG trend sparklines
+- `web/src/components/SwarmBoard.jsx` & `web/src/components/TelemetryCharts.jsx` — offshore quake pulse & full-trip SVG trend sparklines (with 3:00 PM boarding marker)
 - `web/src/quake.js` — `quakeZone()`, USGS merge, Pacific-date (`UTC - 8h`) daily histogram
 - `web/src/nearby.js` — date-keyed port and walk notes
-- `web/src/hourBand.js` — header hour line, `resolveActiveDay()`, `embarkState()`, `youAreHereState()`
-- `collector/collect.py` & `.github/workflows/collector.yml` — live feeds, history hydration, `--if-stale`, and `--publish`
+- `web/src/hourBand.js` — header hour line, `resolveActiveDay()`, `embarkState()`, `sailAwayWindow()`, `youAreHereState()`
+- `collector/collect.py` & `.github/workflows/collector.yml` — live feeds, inbound/cruise split, navigable `ROUTE_WAYPOINTS`, history hydration, `--if-stale`, and `--publish`
 - `netlify.toml` — publish `docs`, no build
 
 ## When you are done with a visible change
