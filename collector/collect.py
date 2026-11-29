@@ -28,11 +28,14 @@ CAM_DIR = DATA_DIR / "cam_archive"
 WEB_CAM_LATEST = WEB_PUBLIC / "cam" / "latest.jpg"
 WEB_CAM_FRAMES = WEB_PUBLIC / "cam" / "frames"
 
-# Heather & Dan's cruise begins on boarding morning (Sun 29 Nov, 07:00 PST = 15:00 UTC).
+# Her cruise track begins at NCL all-aboard: guests must be onboard 1 hour before the 16:00 PST
+# departure (ncl.com/faq/boarding-times), i.e. Sun 29 Nov 15:00 PST = 23:00 UTC. Per-guest arrival
+# slots live only in their eDocs; set CRUISE_START_UTC to the real slot if Heather shares it.
+# Everything earlier (Days 1-2 inbound + the port morning) is kept in full as history.inbound.
 # Anything Encore recorded before this is her previous sailing returning to San Pedro:
 # kept in full under history.inbound, but not counted as part of this cruise.
-CRUISE_START_UTC = "2026-11-29T15:00:00Z"
-CRUISE_START_TAG = "20261129_150000"
+CRUISE_START_UTC = "2026-11-29T23:00:00Z"
+CRUISE_START_TAG = "20261129_230000"
 
 SHIP = {
     "name": "Norwegian Encore",
@@ -1307,7 +1310,7 @@ def run():
             "ais_track": ais_history,
             "snapshots": snapshot_history,
             "inbound": {
-                "label": "Encore's previous sailing, returning to San Pedro",
+                "label": "Before boarding: Encore coming into San Pedro and her port morning",
                 "ais_track": inbound_ais,
                 "snapshots": inbound_snaps,
             },

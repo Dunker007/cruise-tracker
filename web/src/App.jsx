@@ -752,14 +752,14 @@ export default function App() {
               <span className="leg-swatch">
                 <span style={{ width: 16, height: 3, background: '#10b981', borderRadius: 2 }} />
               </span>
-              <div>Her cruise so far<small>Since boarding</small></div>
+              <div>Her cruise so far<small>Since boarding · all aboard 3:00 PM Sun</small></div>
             </div>
             {(data.history?.inbound?.ais_track?.length || 0) > 1 ? (
               <div className="legend-item">
                 <span className="leg-swatch">
                   <span style={{ width: 16, borderTop: '2px dotted #94a3b8' }} />
                 </span>
-                <div>Encore&apos;s arrival<small>Tracked Days 1–2, before boarding</small></div>
+                <div>Encore&apos;s arrival<small>Tracked Days 1–3, before boarding</small></div>
               </div>
             ) : null}
             <div className="legend-item">
@@ -772,7 +772,7 @@ export default function App() {
               <span className="leg-swatch">
                 <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#f59e0b', border: '2px solid #fde68a' }} />
               </span>
-              <div>You are here<small>{here.sub}</small></div>
+              <div>Heather &amp; Dan<small>{here.sub}</small></div>
             </div>
             {tripPics.gpsPics.length > 0 ? (
               <div className="legend-item">
@@ -936,7 +936,7 @@ export default function App() {
                   }}
                   title="Every 15-minute bow-cam picture since boarding"
                 >
-                  Her cruise ({cruiseFrames.length})
+                  Since boarding ({cruiseFrames.length})
                 </button>
                 {inboundFrames.length > 1 && (
                   <button
@@ -947,7 +947,7 @@ export default function App() {
                       chooseScope('inbound');
                       setTlPlaying(true);
                     }}
-                    title="Encore sailing back into San Pedro on her previous trip, before boarding"
+                    title="Encore coming into San Pedro and her port morning, before boarding"
                   >
                     Encore&apos;s arrival ({inboundFrames.length})
                   </button>

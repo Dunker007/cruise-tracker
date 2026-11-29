@@ -183,7 +183,7 @@ export function youAreHereState(data, now = new Date()) {
       portId: 'hermosa',
       lat: HERMOSA_HOTEL.lat,
       lon: HERMOSA_HOTEL.lon,
-      label: 'You are here',
+      label: 'Heather & Dan',
       sub: '* estimated location based on itinerary',
       defaultPortId: 'hermosa',
       defaultCamId: 'caltrans-pch-aviation',
@@ -200,7 +200,7 @@ export function youAreHereState(data, now = new Date()) {
         portId: null,
         lat: ais.lat,
         lon: ais.lon,
-        label: 'You are here',
+        label: 'Heather & Dan',
         sub: '* aboard Norwegian Encore · live AIS',
         defaultPortId: 'la',
         defaultCamId: 'caltrans-vtb-west',
@@ -218,8 +218,13 @@ export function youAreHereState(data, now = new Date()) {
       portId: 'la',
       lat: PORT.lat,
       lon: PORT.lon,
-      label: 'You are here',
-      sub: eb.alongside ? '* boarding day · World Cruise Center' : '* estimated location based on itinerary',
+      label: 'Heather & Dan',
+      sub:
+        wall.minutes < 12 * 60
+          ? '* boarding later today · all aboard by 3:00 PM · estimated'
+          : wall.minutes < 15 * 60
+            ? '* boarding window · all aboard by 3:00 PM · estimated'
+            : '* all aboard · sails 4:00 PM',
       defaultPortId: 'la',
       defaultCamId: 'caltrans-vtb-west',
       initialFocus: { type: 'embark' },
@@ -234,7 +239,7 @@ export function youAreHereState(data, now = new Date()) {
       portId: 'la',
       lat: PORT.lat,
       lon: PORT.lon,
-      label: 'You are here',
+      label: 'Heather & Dan',
       sub: '* arrival day · World Cruise Center',
       defaultPortId: 'la',
       defaultCamId: 'caltrans-vtb-west',
@@ -258,7 +263,7 @@ export function youAreHereState(data, now = new Date()) {
       portId: active.phase === 'port' ? stop.id : null,
       lat: ais.lat,
       lon: ais.lon,
-      label: 'You are here',
+      label: 'Heather & Dan',
       sub: '* aboard Norwegian Encore · live AIS',
       defaultPortId: stop.id,
       defaultCamId: active.day === 5 ? 'cabo-medano' : 'encore-bow',
@@ -272,7 +277,7 @@ export function youAreHereState(data, now = new Date()) {
     portId: active.phase === 'port' ? stop.id : null,
     lat: active.lat,
     lon: active.lon,
-    label: 'You are here',
+    label: 'Heather & Dan',
     sub: '* estimated location based on itinerary',
     defaultPortId: stop.id,
     defaultCamId: active.day === 5 ? 'cabo-medano' : 'encore-bow',
@@ -351,7 +356,15 @@ export function hourLine({ now, days, active, daily, alerts, pulse, ais, current
       return `Underway from San Pedro.${spd} ${sun && mins >= sun.setMin ? `Sunset was ${sun.setLabel}.` : light}`.trim();
     }
     if (eb.alongside) {
-      return `Alongside at the World Cruise Center.${light} ${gate}`.trim();
+      const who =
+        mins < 12 * 60
+          ? ' Heather and Dan board later today; everyone is aboard by 3:00 PM.'
+          : mins < 15 * 60
+            ? ' Boarding is under way; everyone is aboard by 3:00 PM.'
+            : mins < 16 * 60
+              ? ' Everyone is aboard.'
+              : '';
+      return `Encore is alongside at the World Cruise Center.${who}${light} ${gate}`.trim();
     }
     if (eb.hasAis) {
       return `${shipMiles(ais)} Scheduled alongside 7:00 AM.${mins >= 7 * 60 ? light : ''} ${gate}`.trim();

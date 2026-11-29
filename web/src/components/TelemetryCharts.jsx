@@ -49,7 +49,7 @@ function Sparkline({ points, color = '#38bdf8', unit = '', label = '' }) {
           const [bx] = coords[bi].split(',');
           return (
             <line x1={bx} x2={bx} y1={0} y2={H} stroke="#e2e8f0" strokeOpacity="0.45" strokeDasharray="3 3">
-              <title>Boarding · Sun Nov 29</title>
+              <title>All aboard · Sun Nov 29, 3:00 PM</title>
             </line>
           );
         })()}

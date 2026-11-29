@@ -229,7 +229,7 @@ export default function TacticalMap({
       );
       if (isHerePort) {
         marker.bindTooltip(
-          `<strong>You are here</strong><span>${hereSub}</span>`,
+          `<strong>Heather &amp; Dan</strong><span>${hereSub}</span>`,
           {
             permanent: true,
             direction: 'right',
@@ -250,7 +250,7 @@ export default function TacticalMap({
         weight: 2,
       });
       estMarker.bindTooltip(
-        `<strong>You are here</strong><span>${hereSub}</span>`,
+        `<strong>Heather &amp; Dan</strong><span>${hereSub}</span>`,
         {
           permanent: true,
           direction: 'right',
@@ -448,7 +448,7 @@ export default function TacticalMap({
       );
       if (here?.target === 'ship') {
         shipMarker.bindTooltip(
-          `<strong>You are here</strong><span>${here.sub || '* aboard Norwegian Encore · live AIS'}</span>`,
+          `<strong>Heather &amp; Dan</strong><span>${here.sub || '* aboard Norwegian Encore · live AIS'}</span>`,
           {
             permanent: true,
             direction: 'right',
