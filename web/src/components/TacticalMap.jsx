@@ -167,7 +167,18 @@ export default function TacticalMap({
       }).addTo(grp);
     }
 
-    // 2. Recorded AIS breadcrumb trail
+    // 2a. Encore's previous sailing coming in to San Pedro (kept, but not part of this cruise)
+    const inboundTrail = data.history?.inbound?.ais_track || [];
+    if (layers.route && inboundTrail.length > 1) {
+      L.polyline(
+        inboundTrail.map((p) => [p.lat, p.lon]),
+        { color: '#94a3b8', weight: 2, opacity: 0.55, dashArray: '2 6' }
+      )
+        .bindTooltip('Encore coming in from her previous sailing, before boarding', { sticky: true })
+        .addTo(grp);
+    }
+
+    // 2b. This cruise's recorded track
     const aisTrail = data.history?.ais_track || [];
     if (layers.route && aisTrail.length > 1) {
       L.polyline(
@@ -506,15 +517,24 @@ export default function TacticalMap({
     }
   }, [data, layers, focusTarget?.type, focusTarget?.id, here?.target, here?.portId, here?.sub, gpsPics, onOpenPic]);
 
+  // Fly only when a new focus request arrives (focusTarget.t). Data refreshes must never move the map.
+  const dataForFlyRef = useRef(data);
+  dataForFlyRef.current = data;
+  const hereForFlyRef = useRef(here);
+  hereForFlyRef.current = here;
   useEffect(() => {
     const map = mapRef.current;
+    const data = dataForFlyRef.current;
+    const here = hereForFlyRef.current;
     if (!map || !data || !focusTarget) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const fly = (ll, z, d = 0.9) => (reduce ? map.setView(ll, z) : map.flyTo(ll, z, { duration: d }));
     if (focusTarget.type === 'family') {
       const lat = here?.lat ?? data.trip.family_coords.lat;
       const lon = here?.lon ?? data.trip.family_coords.lon;
-      map.flyTo([lat, lon], here?.target === 'ship' ? 8 : 13, { duration: 0.9 });
+      fly([lat, lon], here?.target === 'ship' ? 8 : 13);
     } else if (focusTarget.type === 'swarm') {
-      map.flyTo([33.805, -118.38], 10, { duration: 0.9 });
+      fly([33.805, -118.38], 10);
     } else if (focusTarget.type === 'embark') {
       const ais = data.ship?.ais;
       if (
@@ -528,23 +548,23 @@ export default function TacticalMap({
             [33.749, -118.2775],
             [ais.lat, ais.lon],
           ],
-          { padding: [44, 44], maxZoom: 13, duration: 0.9 }
+          { padding: [44, 44], maxZoom: 13, duration: reduce ? 0 : 0.9 }
         );
       } else {
-        map.flyTo([33.742, -118.272], 12, { duration: 0.9 });
+        fly([33.742, -118.272], 12);
       }
     } else if (focusTarget.type === 'quake' && focusTarget.lat != null) {
-      map.flyTo([focusTarget.lat, focusTarget.lon], 12, { duration: 0.8 });
+      fly([focusTarget.lat, focusTarget.lon], 12, 0.8);
     } else if (focusTarget.type === 'pic' && focusTarget.lat != null) {
-      map.flyTo([focusTarget.lat, focusTarget.lon], 15, { duration: 0.85 });
+      fly([focusTarget.lat, focusTarget.lon], 15, 0.85);
     } else if (focusTarget.type === 'place' && focusTarget.lat != null) {
-      map.flyTo([focusTarget.lat, focusTarget.lon], 13, { duration: 0.9 });
+      fly([focusTarget.lat, focusTarget.lon], 13);
     } else if (focusTarget.type === 'ship' && data.ship?.ais?.lat) {
-      map.flyTo([data.ship.ais.lat, data.ship.ais.lon], 7, { duration: 0.9 });
+      fly([data.ship.ais.lat, data.ship.ais.lon], 7);
     } else if (focusTarget.type === 'route') {
-      map.flyTo([27.3, -112.2], 5, { duration: 0.9 });
+      fly([27.3, -112.2], 5);
     }
-  }, [focusTarget, data, here?.lat, here?.lon, here?.target]);
+  }, [focusTarget?.t, focusTarget?.type]);
 
   return <div ref={mapElRef} className="map-wrap" />;
 }

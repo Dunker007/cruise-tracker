@@ -151,6 +151,7 @@ export default function App() {
   const [tlPlaying, setTlPlaying] = useState(false);
   const [tlScrubIndex, setTlScrubIndex] = useState(null);
   const [liveNote, setLiveNote] = useState('Collector snapshot loaded');
+  const [liveSyncedAt, setLiveSyncedAt] = useState(0);
   const [stage, setStage] = useState('');
   const [hold, setHold] = useState(() => {
     try {
@@ -217,26 +218,34 @@ export default function App() {
     }
   }
 
+  const [tlScope, setTlScope] = useState('cruise'); // 'cruise' | 'inbound'
+  const tlFrames =
+    (tlScope === 'inbound' ? data?.ship?.cam_timelapse_inbound : data?.ship?.cam_timelapse) || [];
+
   useEffect(() => {
-    const frames = data?.ship?.cam_timelapse || [];
+    const frames = tlFrames;
     if (!tlPlaying || frames.length <= 1) return undefined;
     const id = setInterval(() => {
       setTlScrubIndex((idx) => ((idx ?? 0) + 1) % frames.length);
     }, 900);
     return () => clearInterval(id);
-  }, [tlPlaying, data?.ship?.cam_timelapse]);
+  }, [tlPlaying, tlFrames.length]);
 
-  const loadSnapshot = useCallback(async () => {
+  const loadSnapshot = useCallback(async ({ onlyIfNewer = false } = {}) => {
     try {
       const res = await fetch(`./data/voyage-data.json?t=${Date.now()}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
+      const current = dataRef.current;
+      if (onlyIfNewer && current && Date.parse(json.generated_at) <= Date.parse(current.generated_at)) {
+        return null;
+      }
       const normalized = applyUsgsFeatures(json, []);
       setData(normalized);
       setError(null);
       return normalized;
     } catch (err) {
-      setError(err.message);
+      if (!dataRef.current) setError(err.message);
       return null;
     }
   }, []);
@@ -244,7 +253,7 @@ export default function App() {
   useEffect(() => {
     loadSnapshot();
     const id = setInterval(() => {
-      if (!document.hidden) loadSnapshot();
+      if (!document.hidden) loadSnapshot({ onlyIfNewer: true });
     }, 5 * 60 * 1000);
     return () => clearInterval(id);
   }, [loadSnapshot]);
@@ -298,9 +307,9 @@ export default function App() {
   }, [data, resolvedDateKey]);
 
   // Client-side live refresh of CORS-enabled public APIs (Open-Meteo, USGS, NWS, OpenWaters AIS)
-  const refreshLiveFeeds = async () => {
+  const refreshLiveFeeds = async ({ auto = false } = {}) => {
     if (!data) return;
-    setRefreshing(true);
+    if (!auto) setRefreshing(true);
     try {
       const base = (await loadSnapshot()) || data;
       const syncHere = youAreHereState(base, new Date());
@@ -372,11 +381,41 @@ export default function App() {
       }
 
       setData(next);
-      setLiveNote(`Live browser sync at ${fmtClock(new Date(), 'America/Chicago')} CST`);
+      const gotLive =
+        (aisRes.status === 'fulfilled' && aisRes.value?.geometry?.coordinates) ||
+        (wxRes.status === 'fulfilled' && wxRes.value?.current);
+      if (gotLive) setLiveSyncedAt(Date.now());
+      setLiveNote(
+        `${auto ? 'Auto' : 'Live'} browser sync at ${fmtClock(new Date(), 'America/Chicago')} CST`
+      );
     } finally {
       setRefreshing(false);
     }
   };
+
+  const refreshRef = useRef(refreshLiveFeeds);
+  refreshRef.current = refreshLiveFeeds;
+  const lastAutoSyncRef = useRef(0);
+  useEffect(() => {
+    const STALE_MS = 20 * 60 * 1000;
+    const check = () => {
+      const d = dataRef.current;
+      if (!d || document.hidden) return;
+      const snapAge = Date.now() - Date.parse(d.generated_at);
+      if (snapAge > STALE_MS && Date.now() - lastAutoSyncRef.current > 10 * 60 * 1000) {
+        lastAutoSyncRef.current = Date.now();
+        refreshRef.current?.({ auto: true });
+      }
+    };
+    const first = setTimeout(check, 4000);
+    const id = setInterval(check, 60 * 1000);
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', check);
+    };
+  }, []);
 
   if (error) {
     return (
@@ -509,6 +548,26 @@ export default function App() {
         </div>
 
         <div className="header-clocks">
+          {(() => {
+            const snapMs = Date.parse(data.generated_at);
+            const freshMs = Math.max(Number.isFinite(snapMs) ? snapMs : 0, liveSyncedAt || 0);
+            const ageMin = Math.max(0, Math.floor((now.getTime() - freshMs) / 60000));
+            const level = ageMin >= 60 ? 'stale' : ageMin >= 30 ? 'aging' : 'fresh';
+            const ageText =
+              ageMin < 1 ? 'just now' : ageMin < 60 ? `${ageMin} min ago` : `${Math.floor(ageMin / 60)} h ${ageMin % 60} min ago`;
+            const viaLive = liveSyncedAt && liveSyncedAt > snapMs;
+            return (
+              <div
+                className={`fresh-pill ${level}`}
+                role="status"
+                title={viaLive ? 'Pulled live by this browser from the ship tracker and weather services' : `Collector snapshot ${data.generated_at}`}
+              >
+                <span className="fresh-dot" />
+                <span className="lbl">{viaLive ? 'LIVE IN BROWSER' : 'UPDATED'}</span>
+                <span className="val">{ageText}</span>
+              </div>
+            );
+          })()}
           {(() => {
             const cd = fmtCountdown(now);
             return (
@@ -693,8 +752,16 @@ export default function App() {
               <span className="leg-swatch">
                 <span style={{ width: 16, height: 3, background: '#10b981', borderRadius: 2 }} />
               </span>
-              <div>AIS Track<small>Recorded Path</small></div>
+              <div>Her cruise so far<small>Since boarding</small></div>
             </div>
+            {(data.history?.inbound?.ais_track?.length || 0) > 1 ? (
+              <div className="legend-item">
+                <span className="leg-swatch">
+                  <span style={{ width: 16, borderTop: '2px dotted #94a3b8' }} />
+                </span>
+                <div>Encore&apos;s arrival<small>Previous sailing, before boarding</small></div>
+              </div>
+            ) : null}
             <div className="legend-item">
               <span className="leg-swatch">
                 <span style={{ width: 16, borderTop: '2px dashed #38bdf8' }} />
@@ -802,27 +869,29 @@ export default function App() {
 
           <div className="cam-frame hero-bow-cam">
             {(() => {
-              const frames = data.ship.cam_timelapse || [];
-              const isLiveCam = !tlPlaying && tlScrubIndex == null;
+              const frames = tlFrames;
+              const isLiveCam = tlScope === 'cruise' && !tlPlaying && tlScrubIndex == null;
               const safeIdx =
                 tlScrubIndex == null
                   ? Math.max(0, frames.length - 1)
                   : Math.min(tlScrubIndex, Math.max(0, frames.length - 1));
               const activeFrame = !isLiveCam && frames.length > 0 ? frames[safeIdx] : null;
+              const scopeLabel = tlScope === 'inbound' ? "ENCORE'S ARRIVAL" : 'TIMELAPSE';
               return (
                 <>
                   <img
                     src={activeFrame ? activeFrame.file : `./cam/latest.jpg?t=${data.generated_at}`}
-                    alt="Norwegian Encore Forward Bridge Webcam"
+                    alt="View from Norwegian Encore's bridge, looking forward over the bow"
+                    decoding="async"
                   />
                   <div className="cam-overlay">
                     <span className={`live-tag${isLiveCam ? '' : ' archive'}`}>
-                      <Radio size={12} /> {tlPlaying ? 'TIMELAPSE' : isLiveCam ? '● LIVE BOW CAM' : 'ARCHIVE FRAME'}
+                      <Radio size={12} /> {isLiveCam ? '● LIVE BOW CAM' : tlPlaying ? scopeLabel : tlScope === 'inbound' ? "ENCORE'S ARRIVAL" : 'EARLIER FRAME'}
                     </span>
                     <span>
                       {activeFrame
                         ? `${fmtFrameStamp(activeFrame.label, shipClock.tz, shipClock.tag)} · ${safeIdx + 1}/${frames.length}`
-                        : `${fmtFrameStamp(data.generated_at, shipClock.tz, shipClock.tag)} · ${data.ship.cam_frame_count} frames`}
+                        : `${fmtFrameStamp(data.ship.bridge_cam?.captured_at ? `${data.ship.bridge_cam.captured_at.slice(0, 4)}-${data.ship.bridge_cam.captured_at.slice(4, 6)}-${data.ship.bridge_cam.captured_at.slice(6, 8)}T${data.ship.bridge_cam.captured_at.slice(9, 11)}:${data.ship.bridge_cam.captured_at.slice(11, 13)}:00Z` : data.generated_at, shipClock.tz, shipClock.tag)} · ${data.ship.cam_frame_count} since boarding`}
                     </span>
                   </div>
                 </>
@@ -830,49 +899,89 @@ export default function App() {
             })()}
           </div>
 
-          {(data.ship.cam_timelapse?.length || 0) > 1 && (() => {
-            const frames = data.ship.cam_timelapse;
-            const isLiveCam = !tlPlaying && tlScrubIndex == null;
+          {(() => {
+            const cruiseFrames = data.ship.cam_timelapse || [];
+            const inboundFrames = data.ship.cam_timelapse_inbound || [];
+            if (cruiseFrames.length <= 1 && inboundFrames.length <= 1) return null;
+            const frames = tlFrames;
+            const isLiveCam = tlScope === 'cruise' && !tlPlaying && tlScrubIndex == null;
+            const canPlay = frames.length > 1;
             const sliderVal =
-              tlScrubIndex == null ? frames.length - 1 : Math.min(tlScrubIndex, frames.length - 1);
+              tlScrubIndex == null ? Math.max(0, frames.length - 1) : Math.min(tlScrubIndex, frames.length - 1);
+            const chooseScope = (scope) => {
+              setTlPlaying(false);
+              setTlScope(scope);
+              setTlScrubIndex(scope === 'inbound' ? 0 : null);
+            };
             return (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <div className="tl-controls">
                 <button
-                  className={`mini-btn ${tlPlaying ? 'on' : ''}`}
-                  onClick={() => {
-                    if (tlPlaying) {
-                      setTlPlaying(false);
-                    } else {
-                      setTlScrubIndex((cur) => (cur == null || cur >= frames.length - 1 ? 0 : cur));
-                      setTlPlaying(true);
-                    }
-                  }}
-                >
-                  {tlPlaying ? <Pause size={11} /> : <Play size={11} />}{' '}
-                  {tlPlaying ? 'Pause' : `Play Timelapse (${frames.length}f)`}
-                </button>
-                <button
+                  type="button"
                   className={`mini-btn ${isLiveCam ? 'on' : ''}`}
-                  onClick={() => {
-                    setTlPlaying(false);
-                    setTlScrubIndex(null);
-                  }}
-                  title="Return to latest live bridge frame"
+                  aria-pressed={isLiveCam}
+                  onClick={() => chooseScope('cruise')}
+                  title="Back to the newest bow-cam picture"
                 >
-                  ● LIVE
+                  ● Live
                 </button>
-                <input
-                  type="range"
-                  min={0}
-                  max={frames.length - 1}
-                  value={sliderVal}
-                  onChange={(e) => {
-                    const idx = Number(e.target.value);
-                    setTlPlaying(false);
-                    setTlScrubIndex(idx >= frames.length - 1 ? null : idx);
+                <button
+                  type="button"
+                  className={`mini-btn ${tlScope === 'cruise' && !isLiveCam ? 'on' : ''}`}
+                  aria-pressed={tlScope === 'cruise' && !isLiveCam}
+                  disabled={cruiseFrames.length <= 1}
+                  onClick={() => {
+                    setTlScope('cruise');
+                    setTlScrubIndex(0);
+                    setTlPlaying(true);
                   }}
-                  style={{ flex: 1, minWidth: 90, accentColor: '#38bdf8' }}
-                />
+                  title="Every 15-minute bow-cam picture since boarding"
+                >
+                  Her cruise ({cruiseFrames.length})
+                </button>
+                {inboundFrames.length > 1 && (
+                  <button
+                    type="button"
+                    className={`mini-btn ${tlScope === 'inbound' ? 'on' : ''}`}
+                    aria-pressed={tlScope === 'inbound'}
+                    onClick={() => {
+                      chooseScope('inbound');
+                      setTlPlaying(true);
+                    }}
+                    title="Encore sailing back into San Pedro on her previous trip, before boarding"
+                  >
+                    Encore&apos;s arrival ({inboundFrames.length})
+                  </button>
+                )}
+                {canPlay && !isLiveCam && (
+                  <button
+                    type="button"
+                    className="mini-btn"
+                    onClick={() => {
+                      if (tlPlaying) setTlPlaying(false);
+                      else {
+                        setTlScrubIndex((cur) => (cur == null || cur >= frames.length - 1 ? 0 : cur));
+                        setTlPlaying(true);
+                      }
+                    }}
+                    aria-label={tlPlaying ? 'Pause timelapse' : 'Play timelapse'}
+                  >
+                    {tlPlaying ? <Pause size={11} /> : <Play size={11} />}
+                  </button>
+                )}
+                {canPlay && (
+                  <input
+                    type="range"
+                    aria-label="Scrub through bow-cam pictures"
+                    min={0}
+                    max={frames.length - 1}
+                    value={sliderVal}
+                    onChange={(e) => {
+                      const idx = Number(e.target.value);
+                      setTlPlaying(false);
+                      setTlScrubIndex(tlScope === 'cruise' && idx >= frames.length - 1 ? null : idx);
+                    }}
+                  />
+                )}
               </div>
             );
           })()}
@@ -921,7 +1030,7 @@ export default function App() {
             <Ship size={15} /> 10-Day Voyage (Nov 27 – Dec 6, 2026)
           </div>
           <span className="card-meta">
-            {data.history?.snapshots?.length || 1} saved hours · {data.history?.ais_track?.length || 1} ship positions kept
+            Since boarding: {data.history?.ais_track?.length || 0} ship positions · {data.ship.cam_frame_count || 0} bow-cam pictures
           </span>
         </div>
         <p className="trip-pic-note">

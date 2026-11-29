@@ -43,15 +43,15 @@ function Sparkline({ points, color = '#38bdf8', unit = '', label = '' }) {
           strokeLinecap="round"
           points={coords.join(' ')}
         />
-        {valid.map((p, i) => {
-          const [cx, cy] = coords[i].split(',');
-          return <circle key={i} cx={cx} cy={cy} r={i === valid.length - 1 ? 3.8 : 2.2} fill={color} />;
-        })}
+        {(() => {
+          const [cx, cy] = coords[coords.length - 1].split(',');
+          return <circle cx={cx} cy={cy} r={3.8} fill={color} />;
+        })()}
       </svg>
       <div className="kpi-sub" style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <span>Min {min.toFixed(1)}{unit}</span>
-        <span>{valid.length} pts</span>
-        <span>Max {max.toFixed(1)}{unit}</span>
+        <span>Low {min.toFixed(1)}{unit}</span>
+        <span>{valid.length} readings</span>
+        <span>High {max.toFixed(1)}{unit}</span>
       </div>
     </div>
   );
@@ -117,10 +117,10 @@ export default function TelemetryCharts({ data, part = 'story' }) {
     <section className="card" style={{ marginBottom: 16 }}>
       <div className="card-head">
         <div className="card-title">
-          <BarChart3 size={15} /> Since we started watching
+          <BarChart3 size={15} /> Her cruise so far
         </div>
         <span className="card-meta">
-          {snaps.length} saved hours · {aisTrack.length} ship positions
+          Since boarding · {aisTrack.length} ship positions
         </span>
       </div>
 

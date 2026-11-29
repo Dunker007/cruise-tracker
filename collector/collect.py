@@ -28,6 +28,12 @@ CAM_DIR = DATA_DIR / "cam_archive"
 WEB_CAM_LATEST = WEB_PUBLIC / "cam" / "latest.jpg"
 WEB_CAM_FRAMES = WEB_PUBLIC / "cam" / "frames"
 
+# Heather & Dan's cruise begins on boarding morning (Sun 29 Nov, 07:00 PST = 15:00 UTC).
+# Anything Encore recorded before this is her previous sailing returning to San Pedro:
+# kept in full under history.inbound, but not counted as part of this cruise.
+CRUISE_START_UTC = "2026-11-29T15:00:00Z"
+CRUISE_START_TAG = "20261129_150000"
+
 SHIP = {
     "name": "Norwegian Encore",
     "line": "Norwegian Cruise Line",
@@ -335,8 +341,10 @@ def hydrate_from_published(conn: sqlite3.Connection):
         return
 
     c = conn.cursor()
+    hist = pub.get("history", {}) or {}
+    inbound = hist.get("inbound", {}) or {}
     existing_ais = {r[0] for r in c.execute("SELECT collected_at FROM ais_track").fetchall()}
-    for pt in pub.get("history", {}).get("ais_track", []):
+    for pt in (inbound.get("ais_track", []) or []) + (hist.get("ais_track", []) or []):
         cat = pt.get("collected_at")
         if cat and cat not in existing_ais and pt.get("lat") is not None and pt.get("lon") is not None:
             c.execute(
@@ -347,7 +355,7 @@ def hydrate_from_published(conn: sqlite3.Connection):
             existing_ais.add(cat)
 
     existing_snaps = {r[0] for r in c.execute("SELECT collected_at FROM snapshots").fetchall()}
-    for sn in pub.get("history", {}).get("snapshots", []):
+    for sn in (inbound.get("snapshots", []) or []) + (hist.get("snapshots", []) or []):
         cat = sn.get("collected_at")
         if cat and cat not in existing_snaps:
             c.execute(
@@ -931,8 +939,27 @@ def fetch_happening_now(query: str):
     return items
 
 
+def _git(*args, check=False):
+    return subprocess.run(["git", "-C", str(ROOT), *args], check=check, capture_output=True, text=True)
+
+
+def git_sync():
+    """Bring the repo up to origin/main before reading docs/. Clears a rebase left stuck by an earlier failed push."""
+    git_dir = ROOT / ".git"
+    if (git_dir / "rebase-merge").exists() or (git_dir / "rebase-apply").exists():
+        print("[GIT] Aborting a stuck rebase from an earlier run.")
+        _git("rebase", "--abort")
+    res = _git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", "main")
+    if res.returncode != 0:
+        print(f"[GIT WARN] pull failed: {res.stderr.strip()[:300]}")
+        if (git_dir / "rebase-merge").exists() or (git_dir / "rebase-apply").exists():
+            _git("rebase", "--abort")
+
+
 def run():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
+    if "--publish" in sys.argv:
+        git_sync()
     if "--if-stale" in sys.argv:
         idx = sys.argv.index("--if-stale")
         min_age_m = float(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) else 12.0
@@ -1042,30 +1069,39 @@ def run():
     )
     conn.commit()
 
-    # Read back history for dashboard charts & track breadcrumbs
-    ais_history = [
-        {"collected_at": r[0], "seen_at": r[1], "lat": r[2], "lon": r[3], "sog": r[4], "heading": r[5]}
-        for r in cur.execute("SELECT collected_at, seen_at, lat, lon, sog, heading FROM ais_track ORDER BY id ASC").fetchall()
-    ]
-    snapshot_history = [
-        {
+    # Read back history for dashboard charts & track breadcrumbs (time order, one row per collection time)
+    ais_all = {}
+    for r in cur.execute("SELECT collected_at, seen_at, lat, lon, sog, heading FROM ais_track ORDER BY collected_at ASC, id ASC").fetchall():
+        ais_all[r[0]] = {"collected_at": r[0], "seen_at": r[1], "lat": r[2], "lon": r[3], "sog": r[4], "heading": r[5]}
+    snaps_all = {}
+    for r in cur.execute(
+        "SELECT collected_at, trip_day, temp_f, wave_ft, swell_period_s, wind_mph, pressure_hpa, quake_count FROM snapshots ORDER BY collected_at ASC, id ASC"
+    ).fetchall():
+        snaps_all[r[0]] = {
             "collected_at": r[0], "trip_day": r[1], "temp_f": r[2], "wave_ft": r[3],
             "swell_period_s": r[4], "wind_mph": r[5], "pressure_hpa": r[6], "quake_count": r[7]
         }
-        for r in cur.execute(
-            "SELECT collected_at, trip_day, temp_f, wave_ft, swell_period_s, wind_mph, pressure_hpa, quake_count FROM snapshots ORDER BY id ASC"
-        ).fetchall()
-    ]
-    cam_frames = sorted([f for f in CAM_DIR.glob("encore_*.jpg")])
-    # Publish rolling last 48 bow-cam frames for the in-app timelapse theater
-    cam_timelapse = []
-    for cf in cam_frames[-48:]:
+    ais_history = [p for k, p in ais_all.items() if k >= CRUISE_START_UTC]
+    inbound_ais = [p for k, p in ais_all.items() if k < CRUISE_START_UTC]
+    snapshot_history = [s for k, s in snaps_all.items() if k >= CRUISE_START_UTC]
+    inbound_snaps = [s for k, s in snaps_all.items() if k < CRUISE_START_UTC]
+
+    def frame_entry(cf):
         dst = WEB_CAM_FRAMES / cf.name
         if not dst.exists():
             dst.write_bytes(cf.read_bytes())
         tag = cf.stem.replace("encore_", "")
         label = f"{tag[:4]}-{tag[4:6]}-{tag[6:8]} {tag[9:11]}:{tag[11:13]} UTC" if len(tag) >= 13 else tag
-        cam_timelapse.append({"file": f"./cam/frames/{cf.name}", "label": label})
+        return {"file": f"./cam/frames/{cf.name}", "label": label}
+
+    WEB_CAM_FRAMES.mkdir(parents=True, exist_ok=True)
+    cam_frames = sorted([f for f in CAM_DIR.glob("encore_*.jpg")])
+    cruise_frames = [f for f in cam_frames if f.stem.replace("encore_", "") >= CRUISE_START_TAG]
+    inbound_frames = [f for f in cam_frames if f.stem.replace("encore_", "") < CRUISE_START_TAG]
+    # Bow-cam timelapse for this cruise (rolling last 96 = about a day at 15-minute spacing)
+    cam_timelapse = [frame_entry(cf) for cf in cruise_frames[-96:]]
+    # Encore's previous sailing coming in to San Pedro, kept as its own short timelapse
+    cam_timelapse_inbound = [frame_entry(cf) for cf in inbound_frames]
 
     # Daily seismic histogram (bucketed by PST UTC-8 voyage date, matching get_active_day)
     quake_by_day = {}
@@ -1123,8 +1159,10 @@ def run():
             **SHIP,
             "ais": ais,
             "bridge_cam": cam,
-            "cam_frame_count": len(cam_frames),
+            "cam_frame_count": len(cruise_frames),
             "cam_timelapse": cam_timelapse,
+            "cam_timelapse_inbound": cam_timelapse_inbound,
+            "cruise_start_utc": CRUISE_START_UTC,
             "weather": ship_wx.get("weather"),
             "marine": ship_wx.get("marine"),
         },
@@ -1265,8 +1303,14 @@ def run():
         },
         "happening_now": happening_now,
         "history": {
+            "cruise_start_utc": CRUISE_START_UTC,
             "ais_track": ais_history,
             "snapshots": snapshot_history,
+            "inbound": {
+                "label": "Encore's previous sailing, returning to San Pedro",
+                "ais_track": inbound_ais,
+                "snapshots": inbound_snaps,
+            },
         },
     }
 
@@ -1292,10 +1336,7 @@ def publish_live_data(now_iso: str):
     docs_frames.mkdir(parents=True, exist_ok=True)
 
     try:
-        subprocess.run(
-            ["git", "-C", str(ROOT), "pull", "--rebase", "--autostash", "origin", "main"],
-            check=False,
-        )
+        git_sync()
     except Exception as e:
         print(f"[PULL WARN] {e}")
 
@@ -1315,8 +1356,18 @@ def publish_live_data(now_iso: str):
                 ["git", "-C", str(ROOT), "commit", "-m", f"data(auto): telemetry snapshot {now_iso}"],
                 check=True,
             )
-            subprocess.run(["git", "-C", str(ROOT), "push", "origin", "main"], check=True)
-            print(f"[PUBLISH OK] Synced live telemetry to GitHub Pages ({now_iso})")
+            for attempt in range(3):
+                push = _git("push", "origin", "main")
+                if push.returncode == 0:
+                    print(f"[PUBLISH OK] Synced live telemetry to GitHub Pages ({now_iso})")
+                    break
+                print(f"[PUSH RETRY {attempt + 1}] {push.stderr.strip()[:200]}")
+                # Our snapshot is the newest: replay it on top of origin and let it win any data-file conflict.
+                pull = _git("pull", "--rebase", "-X", "theirs", "origin", "main")
+                if pull.returncode != 0:
+                    _git("rebase", "--abort")
+            else:
+                print("[PUBLISH WARN] Push failed after retries; next run will resync.")
     except Exception as e:
         print(f"[PUBLISH WARN] {e}")
 

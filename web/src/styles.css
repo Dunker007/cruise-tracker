@@ -43,6 +43,12 @@ a:hover {
   margin: 0 auto;
   padding: 16px 20px 48px;
 }
+.app-shell > *,
+.hero-grid > *,
+.cmd-header > * {
+  min-width: 0;
+  max-width: 100%;
+}
 
 /* Alert Banner */
 .alert-banner {
@@ -239,6 +245,57 @@ a:hover {
   padding: 6px 10px;
   font-family: var(--mono);
   font-size: 11px;
+}
+
+.fresh-pill {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  position: relative;
+  padding: 6px 10px 6px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.08);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.fresh-pill .lbl { color: var(--muted); font-size: 10px; letter-spacing: 0.06em; }
+.fresh-pill .val { color: #a7f3d0; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.fresh-pill .fresh-dot {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+.fresh-pill.aging { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.1); }
+.fresh-pill.aging .val { color: #fcd34d; }
+.fresh-pill.aging .fresh-dot { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+.fresh-pill.stale { border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.12); }
+.fresh-pill.stale .val { color: #fca5a5; }
+.fresh-pill.stale .fresh-dot { background: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22); }
+
+.tl-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.tl-controls input[type='range'] {
+  flex: 1;
+  min-width: 90px;
+  accent-color: #38bdf8;
+}
+.tl-controls .mini-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 .clock-box .lbl {
   color: var(--muted);
@@ -717,7 +774,7 @@ a:hover {
 @media (max-width: 1180px) {
   .bubble-split { grid-template-columns: 1fr; }
   .story-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "lead"
       "today"
@@ -1614,8 +1671,13 @@ a:hover {
   }
   html[data-hold="portrait"] .hero-grid > .card:first-child {
     order: 2;
-    max-height: calc(50dvh - 220px);
+    height: max(320px, calc(100dvh - 290px));
+    max-height: none;
     overflow: hidden;
+  }
+  html[data-hold="portrait"] .hero-grid > .card:first-child .map-wrap {
+    flex: 1;
+    min-height: 240px;
   }
   html[data-hold="portrait"] .voyage-log { order: 3; }
   html[data-hold="portrait"] .story-grid { order: 4; }
@@ -1707,6 +1769,8 @@ a:hover {
     display: none;
   }
   .hero-grid .card-head { flex-direction: column; align-items: stretch; gap: 8px; }
+  .hero-grid .card-head > * { min-width: 0; max-width: 100%; width: 100%; }
+  .hero-grid .card-title { flex-wrap: wrap; }
   .hero-grid .map-controls {
     flex-wrap: nowrap;
     overflow-x: auto;
