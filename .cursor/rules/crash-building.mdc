@@ -1,60 +1,34 @@
 ---
-description: Crash-building for a finite DLX showcase. Build the live hour, verify both screens, publish the share link, and stop when the day is done.
+description: Crash-building for spur-of-the-moment, finite, one-off projects. Ship the live hour in one session. Do not start a multi-day build.
 alwaysApply: true
 ---
 
 # Crash-building
 
-This repo is a finite showcase. The voyage is 27 Nov–6 Dec 2026. The collector runs through 7 Dec. Ship the live hour. A week of scaffolding is a failed build.
+Use this for a one-off with a short life. A showcase, a trip, an event, a spur-of-the-moment idea. Ship what someone can see today. A week of scaffolding is a failed build.
 
-Read `README.md` before changing anything. `CURSOR_HANDOFF.md` is history. Its old deploy and DNS steps are gone on purpose.
+Project facts live in that repo's README. This rule does not.
 
 ## The loop
 
-1. Name the live day. The collector sets it by subtracting 8 hours from UTC. This PC is Central. Do not flip the page because UTC already rolled.
-2. Build that day and tomorrow. The whole trip may sit below the fold. Above the fold is only what is useful this hour.
-3. Extend the collector, the map, and the page. No new platform, auth, database, or paid key. Flag a paid key before adding it.
-4. Put it on the screen and verify it. Two screens matter: a 16:9 desktop, and a narrow phone plus the landscape fold. Measure the layout. A screenshot of the left pane is not a check.
-5. Publish so https://cruise.dlxstudios.ai matches. Localhost is the workbench. GitHub Pages is the same `docs/` folder, not the domain.
-6. When the session is told to stop, sync the two data copies, update the notes, and stop.
+1. Name what is live right now. Build that, and the next beat. Leave later beats alone until they are the story.
+2. Extend what is already running. No new platform, auth, database, or paid key unless someone asks, and flag the cost first.
+3. One sharp surface. Skip anything that will not be seen before the thing ends.
+4. Put it on the screens the audience actually uses. Measure the layout. A clipped screenshot is not a check. Shared styles touch every tile, so look at the neighbors.
+5. Publish the link people can open. Localhost is the workbench. If the host does not build the app, commit the files the host serves. Do not let a build overwrite the live data.
+6. When told to stop, make the public copy match, write a short note, and stop.
 
-## The page
+## How to change it
 
-- The page follows Heather and Dan. Show the sights and conditions in their bubble. They choose what they do. Do not plan the day.
-- Plain language. No “mission”, “T-minus”, “dossier”, “local intel”, or “telemetry” in titles. The word “swarm” does not appear on the page. Internal names may still say swarm.
-- Do not search for or store last names.
-- A request to remove a line removes that line. It does not remove the section.
-- One sharp surface beats five half-wired ones. Leave later ports, a cabin view, and galleries alone until that morning, or until someone asks.
-- Port notes in `nearby.js` stay hidden until that date is the live day. They are choices, not a schedule. Do not invent showtimes.
-- Shared CSS touches every tile. Restyling a news row also restyles the camera wall. Check every chip when you touch button size.
-- The quad is grid areas: Today | Tonight on top, Tomorrow | Happening Now below. The narrow stack is that same order. The landscape-fold rule puts the quad back. Change both rules together.
-- Counts come from the live feed. Do not hardcode a number you heard. The quake ring and the corridor button are different totals.
-- Hide an alert when its `expires` time has passed. Do not hand-edit the JSON to fake that.
-
-## Ship it
-
-Follow the Stop list and the Deploy steps in `README.md`. The failures from this build:
-
-- Do not `git add -A`. Name the files.
-- Do not copy `web/dist/data` or `web/dist/cam` onto `docs/`. Copy `index.html` and the new hashed CSS and JS only. Keep a hash the new `index.html` still names.
-- Hashed files in `docs/assets/` stay committed. A warning that says to gitignore them is wrong. Nothing on Netlify or GitHub Pages runs Vite.
-- The collector is the only job that commits `docs/data` and `docs/cam`. Do not leave other files staged while it runs.
-- One Netlify site, `cruise-tracker-565`, publishing `docs/` with no build. Do not run `netlify init` from the home folder. Do not create a second site. Do not point `cruise` at `dunker007.github.io`.
-- The certificate is public Let’s Encrypt. Do not click Proceed in Chrome.
-- Dev server is `127.0.0.1:5178` only. A phone on the same network cannot open that. Share https://cruise.dlxstudios.ai.
-- RainViewer `maxNativeZoom` stays 7. Esri Ocean stays 10.
-- Do not delete `data/voyage.db`, `data/quakes_archive.json`, or `data/cam_archive/`.
-
-## Close
-
-When the session ends:
-
-- `web/public` and `docs/data` plus `docs/cam` show the same snapshot. Archives stay on this machine.
-- `README.md`, `ROADMAP.md`, and the session note match the code.
-- This rule matches the day.
-- Commit those files by name and push `main`.
+- Follow the repo's own stop list and deploy steps. If an older handoff disagrees, the handoff is wrong.
+- Name the files you commit. Do not `git add -A`.
+- A request to remove a line removes that line, not the section.
+- Use plain language. Drop a word the audience already rejected.
+- Counts and labels come from the live source. Do not hardcode a number you heard.
+- Do not search for or store personal details you were told to leave alone.
+- Do not create a second host, and do not point the public name at a different site.
 
 ```text
-Skip: the next port's screen while they are still at the hotel.
-Ship: the hour they are in, on the link they can share.
+Skip: the next chapter while this hour is the story.
+Ship: one finished surface, on the link they can share.
 ```
