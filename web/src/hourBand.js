@@ -203,7 +203,7 @@ export function youAreHereState(data, now = new Date()) {
         label: 'Heather & Dan',
         sub: '* aboard Norwegian Encore · live AIS',
         defaultPortId: 'la',
-        defaultCamId: 'encore-bow',
+        defaultCamId: 'port-la-main',
         initialFocus: { type: 'ship' },
         shipSubline: `Heather and Dan aboard · ${Math.max(1, Math.round(eb.nmToPort))} nm out from San Pedro`,
       };
@@ -226,7 +226,7 @@ export function youAreHereState(data, now = new Date()) {
             ? '* boarding window · all aboard by 3:00 PM · estimated'
             : '* all aboard · sails 4:00 PM',
       defaultPortId: 'la',
-      defaultCamId: 'encore-bow',
+      defaultCamId: 'port-la-main',
       initialFocus: { type: 'embark' },
       shipSubline,
     };
@@ -242,7 +242,7 @@ export function youAreHereState(data, now = new Date()) {
       label: 'Heather & Dan',
       sub: '* arrival day · World Cruise Center',
       defaultPortId: 'la',
-      defaultCamId: 'encore-bow',
+      defaultCamId: 'port-la-main',
       initialFocus: { type: 'embark' },
       shipSubline: nmPort > 2 ? `${nmPort} nm to San Pedro berth` : 'Back at World Cruise Center · Heading home',
     };

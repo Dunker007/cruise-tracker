@@ -1188,10 +1188,11 @@ def run():
                 "name": "Port of LA · Main Channel camera",
                 "location": "San Pedro, beside the Vincent Thomas Bridge (Port of Los Angeles / EarthCam)",
                 "day": "Boarding & sail-away (Nov 29) · Coming home (Dec 6)",
-                "type": "external",
+                "type": "iframe",
+                "src": "https://share.earthcam.net/public/tJ90CoLmq7TzrY396Yd88Lx5olcAdpf_G2QebkU-inY/port_of_los_angeles/camera_1_-_san_pedro",
                 "page_url": "https://portoflosangeles.org/news/livestream",
                 "alt_url": "https://www.earthcam.com/usa/california/losangeles/port/?cam=portofla",
-                "notes": "The Port's own wide camera in the middle of the Main Channel. Every ship leaving the cruise berths sails right past it, so this is the one to watch from about 3:45 PM. It pans and zooms on its own. Opens on the Port's site (it can't be embedded here).",
+                "notes": "The Port's own wide camera in the middle of the Main Channel. Every ship leaving the cruise berths sails right past it, so this is the one to watch from about 3:45 PM. It pans and zooms on its own. Live video from the Port's public EarthCam player.",
             },
             {
                 "id": "port-la-wilmington",
