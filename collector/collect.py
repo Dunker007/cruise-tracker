@@ -986,11 +986,14 @@ def _git(*args, check=False):
 
 
 def git_sync():
-    """Bring the repo up to origin/main before reading docs/. Clears a rebase left stuck by an earlier failed push."""
+    """Bring the repo up to origin/main before reading docs/. Clears stuck rebases or autostash conflicts on generated web/public files."""
     git_dir = ROOT / ".git"
     if (git_dir / "rebase-merge").exists() or (git_dir / "rebase-apply").exists():
         print("[GIT] Aborting a stuck rebase from an earlier run.")
         _git("rebase", "--abort")
+    # Clear unmerged or dirty generated copies under web/public (regenerated every run; history lives in data/ and docs/)
+    _git("reset", "HEAD", "--", "web/public/data/voyage-data.json", "web/public/cam")
+    _git("checkout", "--", "web/public/data/voyage-data.json", "web/public/cam")
     res = _git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", "main")
     if res.returncode != 0:
         print(f"[GIT WARN] pull failed: {res.stderr.strip()[:300]}")
