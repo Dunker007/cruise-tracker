@@ -24,7 +24,7 @@ import TelemetryCharts from './components/TelemetryCharts.jsx';
 import SwarmBoard from './components/SwarmBoard.jsx';
 import BubbleBoard from './components/BubbleBoard.jsx';
 import { DayPics, useTripPics } from './components/TripPics.jsx';
-import { hourLine, itineraryClock } from './hourBand.js';
+import { hourLine, itineraryClock, portIdForDay, youAreHereState } from './hourBand.js';
 import { applyUsgsFeatures, swarmPulse, ageLabel, quakeZone, USGS_CORRIDOR_URL, USGS_LOCAL_URL } from './quake.js';
 
 const WMO_MAP = {
@@ -85,9 +85,9 @@ function fmtCountdown(now) {
 // Fold8 cover is ~10:16, open landscape ~4:3, open portrait ~3:4. Flex mode is not on this phone.
 const STAGE_QUERY = {
   hdtv: '(min-width: 1280px) and (min-aspect-ratio: 14/9) and (max-aspect-ratio: 12/5)',
-  main: '(min-width: 780px) and (max-width: 1180px) and (min-aspect-ratio: 5/4) and (max-aspect-ratio: 8/5)',
+  main: '(min-width: 780px) and (max-width: 1180px) and (min-aspect-ratio: 5/4) and (max-aspect-ratio: 7/4)',
   read: '(min-width: 620px) and (max-width: 860px) and (min-aspect-ratio: 5/8) and (max-aspect-ratio: 6/7)',
-  cover: '(max-width: 540px) and (max-aspect-ratio: 4/5)',
+  cover: '(max-width: 540px) and (max-aspect-ratio: 9/10)',
 };
 
 function shortStamp(published) {
@@ -218,6 +218,10 @@ export default function App() {
 
   useEffect(() => {
     loadSnapshot();
+    const id = setInterval(() => {
+      if (!document.hidden) loadSnapshot();
+    }, 5 * 60 * 1000);
+    return () => clearInterval(id);
   }, [loadSnapshot]);
 
   useEffect(() => {
@@ -253,12 +257,18 @@ export default function App() {
     };
   }, []);
 
-  const didFocus = useRef(false);
+  const lastActiveDateRef = useRef(null);
   useEffect(() => {
-    if (!data || didFocus.current) return;
-    didFocus.current = true;
-    if (data.trip?.active_day?.phase === 'pre-cruise') {
-      setFocusTarget({ type: 'swarm', t: Date.now() });
+    const activeDate = data?.trip?.active_day?.date;
+    if (!data || !activeDate || lastActiveDateRef.current === activeDate) return;
+    lastActiveDateRef.current = activeDate;
+    const initHere = youAreHereState(data, new Date());
+    setSelectedPortId(initHere.defaultPortId);
+    if ((data.cameras || []).some((c) => c.id === initHere.defaultCamId)) {
+      setActiveCamId(initHere.defaultCamId);
+    }
+    if (initHere.initialFocus) {
+      setFocusTarget({ ...initHere.initialFocus, t: Date.now() });
     }
   }, [data]);
 
@@ -268,8 +278,13 @@ export default function App() {
     setRefreshing(true);
     try {
       const base = (await loadSnapshot()) || data;
-      const lat = base.trip.family_coords.lat;
-      const lon = base.trip.family_coords.lon;
+      const syncHere = youAreHereState(base, new Date());
+      const lat = syncHere.lat ?? base.trip.family_coords.lat;
+      const lon = syncHere.lon ?? base.trip.family_coords.lon;
+      const nwsPointUrl =
+        lat >= 24
+          ? `https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`
+          : null;
 
       const [wxRes, marRes, qRes, alRes] = await Promise.allSettled([
         fetch(
@@ -279,7 +294,7 @@ export default function App() {
           `https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon - 0.08}&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature&length_unit=imperial&timezone=America/Los_Angeles`
         ).then((r) => r.json()),
         fetch(USGS_CORRIDOR_URL).then((r) => r.json()),
-        fetch(`https://api.weather.gov/alerts/active?point=33.8553,-118.3907`).then((r) => r.json()),
+        nwsPointUrl ? fetch(nwsPointUrl).then((r) => r.json()) : Promise.resolve(null),
       ]);
 
       const next = structuredClone(base);
@@ -302,7 +317,10 @@ export default function App() {
           id: f.properties?.id,
           event: f.properties?.event,
           severity: f.properties?.severity,
+          urgency: f.properties?.urgency,
           headline: f.properties?.headline,
+          expires: f.properties?.expires,
+          area: f.properties?.areaDesc,
           sender: f.properties?.senderName,
         }));
       }
@@ -337,6 +355,7 @@ export default function App() {
 
   const activeDay = data.trip.active_day;
   const ais = data.ship.ais || {};
+  const here = youAreHereState(data, now);
   const wxObj = wxTarget === 'family' ? data.family_conditions?.weather : data.ship?.weather;
   const marObj = wxTarget === 'family' ? data.family_conditions?.marine : data.ship?.marine;
   const pulse = swarmPulse(data.earthquakes?.all || [], now.getTime());
@@ -352,6 +371,7 @@ export default function App() {
       .map((alert) => alert.event)
   );
   const liveConcerns = (data.concerns || []).filter((item) => !expiredEvents.has(item.title));
+  const elevatedConcerns = liveConcerns.filter((item) => item.level === 'HIGH' || item.level === 'ELEVATED');
   const band = hourLine({
     now,
     days: data.trip.itinerary,
@@ -375,9 +395,14 @@ export default function App() {
   function showBubble(day) {
     if (!day) return;
     setBasemap('street');
-    setLayers((l) => ({ ...l, quakes: true }));
+    setSelectedPortId(portIdForDay(day));
     if (day.phase === 'pre-cruise') {
+      setLayers((l) => ({ ...l, quakes: true }));
       setFocusTarget({ type: 'swarm', t: Date.now() });
+      return;
+    }
+    if (day.phase === 'embarkation' || day.phase === 'disembarkation') {
+      setFocusTarget({ type: 'embark', t: Date.now() });
       return;
     }
     setFocusTarget({ type: 'place', lat: day.lat, lon: day.lon, t: Date.now() });
@@ -422,7 +447,11 @@ export default function App() {
           </p>
           <div className="brand-sub">
             <strong>Now:</strong> {activeDay.location}
-            <span className="loc-est">Location estimated from the shared itinerary</span>
+            <span className="loc-est">
+              {here.target === 'ship'
+                ? 'Aboard Norwegian Encore · live AIS position'
+                : 'Location estimated from the shared itinerary'}
+            </span>
           </div>
         </div>
 
@@ -574,7 +603,7 @@ export default function App() {
               </button>
             </div>
           </div>
-          <TacticalMap data={data} layers={layers} focusTarget={focusTarget} basemap={basemap} />
+          <TacticalMap data={data} layers={layers} focusTarget={focusTarget} basemap={basemap} here={here} />
         </div>
 
         {/* Vertical Map Icon Legend Rail */}
@@ -607,7 +636,7 @@ export default function App() {
               <span className="leg-swatch">
                 <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#f59e0b', border: '2px solid #fde68a' }} />
               </span>
-              <div>You are here<small>* estimated location based on itinerary</small></div>
+              <div>You are here<small>{here.sub}</small></div>
             </div>
             <div className="legend-item">
               <span className="leg-swatch">
@@ -740,7 +769,7 @@ export default function App() {
                 {ais.destination || 'Los Angeles'} · {ais.eta || 'Nov 29 AM'}
               </div>
               <div className="kpi-sub">
-                {Math.round(data.trip.ship_to_family_km * 0.53996)} nautical miles from Heather and Dan
+                {here.shipSubline}
               </div>
             </div>
           </div>
@@ -781,7 +810,24 @@ export default function App() {
             const isPast = d.day < activeDay.day;
             const dayPics = tripPics.pics.filter((p) => p.dateKey === d.date);
             return (
-              <div key={d.day} className={`day-card ${isActive ? 'active' : isPast ? 'past' : ''}`}>
+              <div
+                key={d.day}
+                className={`day-card interactive ${isActive ? 'active' : isPast ? 'past' : ''}`}
+                role="button"
+                tabIndex={0}
+                title={`Show Day ${d.day} on the map`}
+                onClick={(e) => {
+                  if (e.target.closest('.day-pics')) return;
+                  showBubble(d);
+                }}
+                onKeyDown={(e) => {
+                  if (e.target.closest('.day-pics')) return;
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    showBubble(d);
+                  }
+                }}
+              >
                 <div className="day-num">
                   <span>DAY {d.day} · {d.date.slice(5)}</span>
                   <span>{isActive ? '● LIVE' : isPast ? 'DONE' : d.phase.toUpperCase()}</span>
@@ -804,7 +850,7 @@ export default function App() {
         )}
       </section>
 
-      <BubbleBoard data={data} pulse={pulse} onShow={showBubble}>
+      <BubbleBoard data={data} pulse={pulse} now={now} onShow={showBubble}>
         <div className="card story-news">
           <div className="card-head">
             <div className="card-title">
@@ -1215,7 +1261,7 @@ export default function App() {
       })()}
 
       {/* Unusual Activity of Concern Radar */}
-      {liveConcerns.length > 0 && (
+      {elevatedConcerns.length > 0 ? (
         <section className="card" style={{ marginBottom: 16 }}>
           <div className="card-head">
             <div className="card-title">
@@ -1224,7 +1270,7 @@ export default function App() {
             <span className="card-meta">USGS DYFI/ShakeAlert · NWS · NHC · PTWC · Sea State</span>
           </div>
           <div className="split-grid" style={{ marginBottom: 0 }}>
-            {liveConcerns.map((c, idx) => (
+            {elevatedConcerns.map((c, idx) => (
               <div
                 key={idx}
                 className="news-row"
@@ -1232,9 +1278,7 @@ export default function App() {
                   borderColor:
                     c.level === 'HIGH'
                       ? 'rgba(239,68,68,0.6)'
-                      : c.level === 'ELEVATED'
-                      ? 'rgba(245,158,11,0.55)'
-                      : 'rgba(16,185,129,0.45)',
+                      : 'rgba(245,158,11,0.55)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
@@ -1242,8 +1286,7 @@ export default function App() {
                   <span
                     className="alert-pill"
                     style={{
-                      background:
-                        c.level === 'HIGH' ? '#ef4444' : c.level === 'ELEVATED' ? '#f59e0b' : '#10b981',
+                      background: c.level === 'HIGH' ? '#ef4444' : '#f59e0b',
                       color: '#040811',
                     }}
                   >
@@ -1255,100 +1298,137 @@ export default function App() {
             ))}
           </div>
         </section>
+      ) : (
+        <div className="hazard-quiet" role="status">
+          <span className="hazard-dot" />
+          <strong>Corridor clear</strong>
+          <span>No active marine, tropical, or tsunami warnings · Monitoring USGS, NWS, NHC &amp; PTWC</span>
+        </div>
       )}
 
-      {/* Undersea DART Sensors & Coastal Water-Level Gauges */}
-      {data.undersea && (
-        <section className="split-grid">
-          <div className="card">
-            <div className="card-head">
-              <div className="card-title">
-                <Radio size={15} /> NOAA DART Undersea Tsunami Sensors
-              </div>
-              <span className="card-meta">Deep-Ocean Bottom Pressure Recorders</span>
-            </div>
-            <div className="scroll-list">
-              {(data.undersea.dart_undersea || []).map((d) => (
-                <div className="news-row" key={d.id}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                    <strong style={{ fontSize: 13 }}>{d.name}</strong>
-                    <span className="ext-pill">{d.status}</span>
-                  </div>
-                  <div className="news-meta">
-                    Seafloor depth {d.depth_m}m · {d.water_col_m ? `Col: ${d.water_col_m}m (${d.observed_utc})` : 'NOAA status tracked'}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* Collapsible Ocean Buoys, Tides & Undersea Tsunami Reference Drawer */}
+      {(() => {
+        const leadBuoy = (data.buoys || []).find((b) => b.wave_ft != null);
+        const leadTide = (data.undersea?.coops_tides || []).find((t) => t.water_level_ft != null);
+        const darts = data.undersea?.dart_undersea || [];
+        const liveDarts = darts.filter((d) => d.status === 'live').length;
+        const tsunamiAlert = liveAlerts.some((a) => /tsunami/i.test(`${a.event} ${a.headline}`));
+        return (
+          <details className="card sensor-drawer" style={{ marginBottom: 16 }}>
+            <summary className="sensor-summary">
+              <span className="card-title">
+                <Anchor size={15} /> Ocean Buoys, Tides &amp; Undersea Sensors
+              </span>
+              <span className="sensor-pills">
+                {leadBuoy ? (
+                  <span className="ext-pill">
+                    #{leadBuoy.id} {leadBuoy.wave_ft} ft · {leadBuoy.water_temp_f ?? '—'}°F
+                  </span>
+                ) : null}
+                {leadTide ? (
+                  <span className="ext-pill">
+                    {leadTide.name.split(',')[0]} {leadTide.water_level_ft.toFixed(1)} ft MLLW
+                  </span>
+                ) : null}
+                {darts.length > 0 ? (
+                  <span className="ext-pill">
+                    {liveDarts}/{darts.length} DART live · {tsunamiAlert ? 'Tsunami alert' : 'Tsunami clear'}
+                  </span>
+                ) : null}
+                <span className="sensor-toggle-hint">Stations</span>
+              </span>
+            </summary>
 
-          <div className="card">
-            <div className="card-head">
-              <div className="card-title">
-                <Waves size={15} /> NOAA CO-OPS Tide &amp; Tsunami Center
+            <div className="sensor-drawer-body">
+              <div style={{ overflowX: 'auto' }}>
+                <div className="kpi-label" style={{ marginBottom: 8 }}>
+                  <Anchor size={12} /> NOAA NDBC Coastal Buoy Array (SoCal Coast)
+                </div>
+                <table className="buoy-table">
+                  <thead>
+                    <tr>
+                      <th>Station</th>
+                      <th>Location</th>
+                      <th>Wave Height</th>
+                      <th>Time between waves</th>
+                      <th>From</th>
+                      <th>Water Temp</th>
+                      <th>Observed (UTC)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(data.buoys || []).map((b) => (
+                      <tr key={b.id}>
+                        <td><strong>#{b.id}</strong></td>
+                        <td>{b.name}</td>
+                        <td>{b.wave_ft != null ? `${b.wave_ft} ft` : '—'}</td>
+                        <td>{b.dominant_period_s != null ? `${b.dominant_period_s} s` : '—'}</td>
+                        <td>{b.mean_wave_dir != null ? `${b.mean_wave_dir}° (${degToCompass(b.mean_wave_dir)})` : '—'}</td>
+                        <td>{b.water_temp_f != null ? `${b.water_temp_f}°F` : '—'}</td>
+                        <td>{b.observed_utc || b.status}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-              <span className="card-meta">Live Water Level (MLLW) + PTWC</span>
-            </div>
-            <div className="scroll-list">
-              {(data.undersea.coops_tides || []).map((t) => (
-                <div className="news-row" key={t.id}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                    <strong style={{ fontSize: 13 }}>{t.name} (#{t.id})</strong>
-                    <span className="ext-pill">
-                      {t.water_level_ft != null ? `${t.water_level_ft.toFixed(2)} ft MLLW` : t.status}
-                    </span>
-                  </div>
-                  <div className="news-meta">Observed: {t.observed_utc || '—'} UTC</div>
-                </div>
-              ))}
-              {(data.storms?.tsunami_ptwc || []).slice(0, 2).map((ts, i) => (
-                <div className="news-row" key={i}>
-                  <strong style={{ fontSize: 12, color: '#38bdf8' }}>PTWC: {ts.title}</strong>
-                  <div className="news-meta">{ts.updated}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
-      {/* NOAA Coastal Buoys Array */}
-      <section className="card" style={{ marginBottom: 16 }}>
-        <div className="card-head">
-          <div className="card-title">
-            <Anchor size={15} /> NOAA NDBC Live Ocean Buoy Array (SoCal Coast)
-          </div>
-          <span className="card-meta">Buoys along the coast. Meters and exact times stay in the voyage record.</span>
-        </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table className="buoy-table">
-            <thead>
-              <tr>
-                <th>Station</th>
-                <th>Location</th>
-                <th>Wave Height</th>
-                <th>Time between waves</th>
-                <th>From</th>
-                <th>Water Temp</th>
-                <th>Observed (UTC)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(data.buoys || []).map((b) => (
-                <tr key={b.id}>
-                  <td><strong>#{b.id}</strong></td>
-                  <td>{b.name}</td>
-                  <td>{b.wave_ft != null ? `${b.wave_ft} ft` : '—'}</td>
-                  <td>{b.dominant_period_s != null ? `${b.dominant_period_s} s` : '—'}</td>
-                  <td>{b.mean_wave_dir != null ? `${b.mean_wave_dir}° (${degToCompass(b.mean_wave_dir)})` : '—'}</td>
-                  <td>{b.water_temp_f != null ? `${b.water_temp_f}°F` : '—'}</td>
-                  <td>{b.observed_utc || b.status}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              {data.undersea && (
+                <div className="split-grid" style={{ marginBottom: 0 }}>
+                  <div className="sensor-subcard">
+                    <div className="card-head" style={{ marginBottom: 8 }}>
+                      <div className="kpi-label">
+                        <Radio size={12} /> NOAA DART Undersea Tsunami Sensors
+                      </div>
+                      <span className="card-meta">Deep-Ocean Bottom Pressure</span>
+                    </div>
+                    <div className="scroll-list">
+                      {(data.undersea.dart_undersea || []).map((d) => (
+                        <div className="news-row" key={d.id}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                            <strong style={{ fontSize: 13 }}>{d.name}</strong>
+                            <span className="ext-pill">{d.status}</span>
+                          </div>
+                          <div className="news-meta">
+                            Seafloor depth {d.depth_m}m · {d.water_col_m ? `Col: ${d.water_col_m}m (${d.observed_utc})` : 'NOAA status tracked'}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="sensor-subcard">
+                    <div className="card-head" style={{ marginBottom: 8 }}>
+                      <div className="kpi-label">
+                        <Waves size={12} /> NOAA CO-OPS Tide &amp; Tsunami Center
+                      </div>
+                      <span className="card-meta">Live Water Level (MLLW) + PTWC</span>
+                    </div>
+                    <div className="scroll-list">
+                      {(data.undersea.coops_tides || []).map((t) => (
+                        <div className="news-row" key={t.id}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                            <strong style={{ fontSize: 13 }}>{t.name} (#{t.id})</strong>
+                            <span className="ext-pill">
+                              {t.water_level_ft != null ? `${t.water_level_ft.toFixed(2)} ft MLLW` : t.status}
+                            </span>
+                          </div>
+                          <div className="news-meta">Observed: {t.observed_utc || '—'} UTC</div>
+                        </div>
+                      ))}
+                      {(data.storms?.tsunami_ptwc || []).slice(0, 2).map((ts, i) => (
+                        <div className="news-row" key={i}>
+                          <strong style={{ fontSize: 12, color: '#38bdf8' }}>PTWC: {ts.title}</strong>
+                          <div className="news-meta">{ts.updated}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </details>
+        );
+      })()}
 
       {/* Telemetry Trends & SQLite Analytics */}
       <TelemetryCharts data={data} />

@@ -20,10 +20,11 @@ Saturday night is still the hotel day. Do not flip the page to the ship because 
 
 The live day becomes the World Cruise Center when Pacific time reaches Sunday. `nearby.js` already has a one-line boarding note and no port walk. Sail-away is 16:00, still daylight. Sunset that day is 16:44.
 
-Worth doing only if it shows up in their hour:
+Wired for rollover:
 
-- Confirm the ship’s AIS arrival against the 07:00 schedule, already computed as miles-to-berth.
-- Keep the San Pedro cameras (Vincent Thomas, SR-47, I-110, Port of LA) as the camera wall, not a new page.
+- `"You are here"`, initial map focus, and Port Highlights move automatically from Hermosa Beach to World Cruise Center on Sunday morning, then onto the live **Norwegian Encore** AIS marker once she sails.
+- `hourBand.js` and `BubbleBoard.jsx` check live AIS distance and speed against Berth 91–93 (`embarkState`) before stating she is alongside or underway.
+- The Camera Wall opens on `Vincent Thomas Bridge West Tower` (350 m from the berth) on Day 3 & Day 10, keeping San Pedro feeds (`SR-47`, `I-110`, `Port of LA`) one click apart.
 
 ## 30 Nov and the sea days
 

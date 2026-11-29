@@ -1,7 +1,7 @@
 import { MapPin } from 'lucide-react';
 import { nearbyFor } from '../nearby';
+import { embarkState, itineraryClock, wallParts } from '../hourBand.js';
 
-const PORT = { lat: 33.749, lon: -118.2775 };
 const SKY = {
   0: 'clear',
   1: 'mainly clear',
@@ -47,17 +47,6 @@ function seaLine(rating) {
   return 'Easy water.';
 }
 
-function haversineNm(lat1, lon1, lat2, lon2) {
-  const R = 6371;
-  const p1 = (lat1 * Math.PI) / 180;
-  const p2 = (lat2 * Math.PI) / 180;
-  const dp = ((lat2 - lat1) * Math.PI) / 180;
-  const dl = ((lon2 - lon1) * Math.PI) / 180;
-  const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
-  const km = 2 * R * Math.asin(Math.sqrt(a));
-  return km * 0.539957;
-}
-
 function sunFacts(daily, date) {
   const idx = daily?.time?.indexOf(date);
   if (idx == null || idx < 0) return null;
@@ -87,18 +76,25 @@ function shortMarine(text) {
   return String(text).split(/Wave Detail:/i)[0].replace(/\s+/g, ' ').trim();
 }
 
-function shipCloseLine(ais) {
+function shipCloseLine(ais, wallMinutes = 0) {
   if (ais?.lat == null || ais?.lon == null) return null;
-  const nm = haversineNm(ais.lat, ais.lon, PORT.lat, PORT.lon);
-  const sog = Number(ais.sog);
+  const eb = embarkState(ais, wallMinutes);
   const aisEta = ais.eta ? `AIS ETA ${ais.eta}` : 'no AIS ETA posted';
+  if (eb.departed) {
+    return `Underway from San Pedro${eb.sog >= 1 ? ` at ${eb.sog} kn` : ''}, ${Math.max(1, Math.round(eb.nmToPort))} nm from the berth.`;
+  }
+  if (eb.alongside) {
+    return 'Alongside at the World Cruise Center (Berths 91–93). Scheduled 4:00 PM sail-away.';
+  }
+  const nm = eb.nmToPort;
+  const sog = eb.sog;
   if (sog > 1) {
     const hours = nm / sog;
     const h = Math.floor(hours);
     const m = Math.round((hours - h) * 60);
-    return `${Math.round(nm)} nm out, about ${h}h ${String(m).padStart(2, '0')}m at ${sog} kn. ${aisEta}. Alongside 7:00 AM.`;
+    return `${Math.round(nm)} nm out, about ${h}h ${String(m).padStart(2, '0')}m at ${sog} kn. ${aisEta}. Scheduled alongside 7:00 AM.`;
   }
-  return `${Math.round(nm)} nm out. She is not making way. ${aisEta}. Alongside 7:00 AM.`;
+  return `${Math.round(nm)} nm out. She is not making way. ${aisEta}. Scheduled alongside 7:00 AM.`;
 }
 
 function sightsFor(day, ctx) {
@@ -106,6 +102,7 @@ function sightsFor(day, ctx) {
   if (!day) return lines;
   const sun = sunFacts(ctx.daily, day.date);
   const marine = shortMarine(marineLine(ctx.senses?.marine, day));
+  const isLiveDay = day.date === ctx.activeDate;
   if (day.phase === 'pre-cruise') {
     const quake = [];
     if (ctx.pulse?.latest) {
@@ -119,7 +116,7 @@ function sightsFor(day, ctx) {
     if (quake.length) lines.push(`${quake.join('. ')}.`);
     if (marine) lines.push(marine);
     for (const alert of ctx.alerts || []) {
-      if (alert.expires && Date.parse(alert.expires) <= Date.now()) continue;
+      if (alert.expires && Date.parse(alert.expires) <= ctx.nowMs) continue;
       if (/surf|beach|wind|flood/i.test(`${alert.event} ${alert.headline}`)) {
         lines.push(alert.event || alert.headline);
       }
@@ -140,7 +137,7 @@ function sightsFor(day, ctx) {
       const article = current.flow === 'ebb' ? 'an' : 'a';
       lines.push(`At 4:00 PM Queens Gate is ${article} ${current.flow}, about ${speed} kn.`);
     }
-    const close = shipCloseLine(ctx.ais);
+    const close = shipCloseLine(ctx.ais, isLiveDay ? ctx.wallMinutes : 0);
     if (close) lines.push(close);
     if (ctx.mainshock?.dist_port_mi != null) {
       lines.push(`Those quakes are ${ctx.mainshock.dist_port_mi} mi from the terminal, off Hermosa Beach.`);
@@ -266,13 +263,15 @@ function BubbleDay({ kicker, day, forecast, live, sights, conditions, onShow }) 
   );
 }
 
-export default function BubbleBoard({ data, pulse, onShow, children }) {
+export default function BubbleBoard({ data, pulse, now = new Date(), onShow, children }) {
   const days = data.trip?.itinerary || [];
   const active = data.trip?.active_day;
   const idx = days.findIndex((d) => d.date === active?.date);
   const today = (idx >= 0 ? days[idx] : active) || null;
   const tomorrow = idx >= 0 ? days[idx + 1] : null;
   const forecast = (date) => (data.predictive_path || []).find((leg) => leg.date === date);
+  const clock = itineraryClock(days, active);
+  const wall = wallParts(now, clock.tz);
   const ctx = {
     pulse,
     alerts: data.alerts,
@@ -280,6 +279,9 @@ export default function BubbleBoard({ data, pulse, onShow, children }) {
     daily: data.family_conditions?.daily,
     senses: data.senses,
     ais: data.ship?.ais,
+    activeDate: active?.date,
+    wallMinutes: wall.minutes,
+    nowMs: now.getTime(),
   };
 
   return (

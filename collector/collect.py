@@ -881,10 +881,14 @@ def run():
     ais = fetch_ais()
     cam = fetch_bridge_cam(now_tag)
 
-    # Determine family location: pre-cruise (Days 1-2) = hotel/SoCal; cruise (Days 3-9) = live ship AIS if valid else itinerary
+    # Determine family location: pre-cruise (Days 1-2) = hotel; embarkation morning / disembarkation = port; cruise = live ship AIS
+    pst_now = now_utc - datetime.timedelta(hours=8)
     if active_day["day"] <= 2:
         family_lat, family_lon = active_day["lat"], active_day["lon"]
         family_mode = "hotel"
+    elif active_day["phase"] == "disembarkation" or (active_day["phase"] == "embarkation" and pst_now.hour < 13):
+        family_lat, family_lon = active_day["lat"], active_day["lon"]
+        family_mode = "port"
     elif ais.get("status") == "live":
         family_lat, family_lon = ais["lat"], ais["lon"]
         family_mode = "ship-ais"
@@ -1023,7 +1027,7 @@ def run():
         "generated_at": now_iso,
         "site": "cruise.dlxstudios.ai",
         "trip": {
-            "name": "Norwegian Encore · Mexican Riviera 10-Day Mission",
+            "name": "Norwegian Encore · Mexican Riviera 10-Day Voyage",
             "start_date": "2026-11-27",
             "end_date": "2026-12-06",
             "total_days": 10,
@@ -1205,6 +1209,14 @@ def publish_live_data(now_iso: str):
     docs_frames = docs_cam / "frames"
     docs_data.mkdir(parents=True, exist_ok=True)
     docs_frames.mkdir(parents=True, exist_ok=True)
+
+    try:
+        subprocess.run(
+            ["git", "-C", str(ROOT), "pull", "--rebase", "--autostash", "origin", "main"],
+            check=False,
+        )
+    except Exception as e:
+        print(f"[PULL WARN] {e}")
 
     shutil.copy2(OUT_JSON, docs_data / "voyage-data.json")
     if WEB_CAM_LATEST.exists():

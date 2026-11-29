@@ -1,34 +1,39 @@
 ---
-description: Crash-building for spur-of-the-moment, finite, one-off projects. Ship the live hour in one session. Do not start a multi-day build.
+description: Crash-building for spur-of-the-moment, finite, one-off projects. Ship the live hour in one session, sequence big swings cleanly, and never start a multi-day scaffold.
 alwaysApply: true
 ---
 
 # Crash-building
 
-Use this for a one-off with a short life. A showcase, a trip, an event, a spur-of-the-moment idea. Ship what someone can see today. A week of scaffolding is a failed build.
+Use this for a one-off with a short life: a showcase, a trip, a live event, a launch window, or a spur-of-the-moment idea. Ship what someone can open today. A week of scaffolding is a failed build.
 
-Project facts live in that repo's README. This rule does not.
+Project facts, stop lists, and deploy specifics live in that repo's `README.md`. This rule holds only the general process.
 
 ## The loop
 
-1. Name what is live right now. Build that, and the next beat. Leave later beats alone until they are the story.
-2. Extend what is already running. No new platform, auth, database, or paid key unless someone asks, and flag the cost first.
-3. One sharp surface. Skip anything that will not be seen before the thing ends.
-4. Put it on the screens the audience actually uses. Measure the layout. A clipped screenshot is not a check. Shared styles touch every tile, so look at the neighbors.
-5. Publish the link people can open. Localhost is the workbench. If the host does not build the app, commit the files the host serves. Do not let a build overwrite the live data.
-6. When told to stop, make the public copy match, write a short note, and stop.
+1. **Name the live beat and the next rollover.** Build what is happening this hour and the immediate transition ahead. Leave later beats quiet until they are the story.
+2. **Sequence big swings in dependency order:**
+   - **Handover & rollover truth first:** Make active state, `"You are here"` markers, timezone clocks, and alert expirations advance automatically from live data across midnight and manual syncs. Never leave yesterday's marker or an expired advisory pinned on screen.
+   - **Live check over static schedule:** When an arrival, start, or departure has a scheduled clock time, confirm it against the live feed before stating it has happened.
+   - **Progressive disclosure for secondary feeds:** Keep the hero and primary story tiles sharp. Group raw reference tables into collapsible drawers with live one-line summary pills on the bar, and reduce "all clear" placeholders to a quiet status line.
+   - **Real screens & steady numbers:** Verify both the shared widescreen (`16:9` desktop/TV) and the handheld viewports in actual use (phone / foldable portrait and landscape). Keep multi-breakpoint CSS grid areas synchronized, check neighboring tiles when editing shared classes, and set `tabular-nums` on ticking clocks and metrics.
+3. **Extend what is already running.** Prefer keyless public feeds and the existing static host. Add no new platform, auth, database, or paid key unless asked, and flag any cost first.
+4. **Publish the shareable link without clobbering live feeds.** Localhost is only the workbench.
+   - If the host serves committed static bundles with no server build, copy only the entry HTML and new hashed JS/CSS assets, and delete superseded asset hashes only after `index.html` no longer names them.
+   - If a background collector commits live data/media to the same branch, never stage data paths in a UI commit, never `git add -A`, and ensure the collector runs `git pull --rebase --autostash` before writing and pushing its snapshot.
+5. **Close cleanly.** When told to stop, make local and public copies match, update the repo's `README.md` and session note to match the code, and stop.
 
-## How to change it
+## Working rules
 
-- Follow the repo's own stop list and deploy steps. If an older handoff disagrees, the handoff is wrong.
-- Name the files you commit. Do not `git add -A`.
-- A request to remove a line removes that line, not the section.
-- Use plain language. Drop a word the audience already rejected.
-- Counts and labels come from the live source. Do not hardcode a number you heard.
-- Do not search for or store personal details you were told to leave alone.
-- Do not create a second host, and do not point the public name at a different site.
+- Follow the repo's own stop list and deploy steps; if an older handoff disagrees, the handoff is stale.
+- Stage and commit explicit file paths by name. Never `git add -A` or `git add .`.
+- A request to remove a line removes that line, not the surrounding section.
+- Use plain human language; drop jargon or tone the audience already rejected.
+- Derive counts and labels from the live source rather than hardcoding numbers heard in chat.
+- Respect privacy boundaries: never search for, infer, or store personal details you were told to omit.
+- Keep one canonical host and domain; never spin up a duplicate project or repoint DNS without explicit instruction.
 
 ```text
-Skip: the next chapter while this hour is the story.
-Ship: one finished surface, on the link they can share.
+Skip: multi-day scaffolding and chapters days away while this hour is live.
+Ship: handover truth, live-verified beats, and one sharp surface on the share link.
 ```

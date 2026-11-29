@@ -394,6 +394,22 @@ a:hover {
   .port-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 820px) {
+  .cmd-header {
+    grid-template-columns: 1fr;
+  }
+  .brand-block,
+  .header-clocks,
+  .hour-band,
+  .header-actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .header-clocks,
+  .header-actions {
+    justify-content: flex-start;
+  }
+}
 @media (max-width: 760px) {
   .split-grid { grid-template-columns: 1fr; }
   .story-pair { grid-template-columns: 1fr; }
@@ -950,6 +966,7 @@ a:hover {
   border-collapse: collapse;
   font-family: var(--mono);
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 .buoy-table th {
   text-align: left;
@@ -964,12 +981,103 @@ a:hover {
   border-bottom: 1px solid rgba(56, 189, 248, 0.08);
 }
 
+/* Compact nominal hazard strip & collapsible sensor drawer */
+.hazard-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  background: rgba(14, 24, 45, 0.72);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.hazard-quiet strong {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6ee7b7;
+}
+.hazard-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+  flex-shrink: 0;
+}
+
+.sensor-drawer {
+  gap: 0;
+}
+.sensor-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  user-select: none;
+}
+.sensor-summary::-webkit-details-marker {
+  display: none;
+}
+.sensor-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sensor-toggle-hint {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+  padding: 4px 8px;
+}
+.sensor-toggle-hint::after {
+  content: ' ▾';
+}
+.sensor-drawer[open] .sensor-toggle-hint::after {
+  content: ' ▴';
+}
+.sensor-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.sensor-subcard {
+  background: rgba(5, 10, 20, 0.42);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.clock-box .val,
+.kpi-val,
+.vital-cell .v,
+.port-temp,
+.mag-badge {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Port Cards */
 .port-card {
   background: rgba(5, 10, 20, 0.58);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 12px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.port-card:hover {
+  border-color: var(--border-strong);
 }
 .port-name {
   font-weight: 700;
@@ -999,14 +1107,28 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
-.day-card.active {
+.day-card.interactive {
+  cursor: pointer;
+}
+.day-card.interactive:hover,
+.day-card.interactive:focus-visible {
+  border-color: var(--border-strong);
+  background: rgba(18, 32, 59, 0.72);
+  outline: none;
+}
+.day-card.active,
+.day-card.active:hover {
   border-color: var(--cyan);
   background: rgba(56, 189, 248, 0.12);
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
 }
 .day-card.past {
   opacity: 0.72;
+}
+.day-card.past:hover {
+  opacity: 0.92;
 }
 .day-num {
   font-family: var(--mono);
@@ -1160,7 +1282,7 @@ a:hover {
   }
 }
 
-@media (min-width: 780px) and (max-width: 1180px) and (min-aspect-ratio: 5/4) and (max-aspect-ratio: 8/5) {
+@media (min-width: 780px) and (max-width: 1180px) and (min-aspect-ratio: 5/4) and (max-aspect-ratio: 7/4) {
   .app-shell {
     max-width: none;
     padding: 8px 10px 20px;
@@ -1185,30 +1307,44 @@ a:hover {
   .header-clocks {
     flex-wrap: nowrap;
     overflow-x: auto;
-    max-width: 58%;
+    justify-content: flex-start;
+    min-width: 0;
   }
   .header-actions {
     flex-wrap: nowrap;
     overflow-x: auto;
     justify-content: flex-start;
   }
+  .header-clocks > *,
+  .header-actions > *,
+  .hero-grid .map-controls > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
   .hero-grid .card-head {
     flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .hero-grid .card-title {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .hero-grid .map-controls {
     flex-wrap: nowrap;
     overflow-x: auto;
-    max-width: 100%;
+    min-width: 0;
+    flex: 1;
   }
   .hero-grid {
     position: relative;
     height: calc(100dvh - 132px);
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
     margin-bottom: 10px;
   }
   .hero-grid > .card {
     min-height: 0;
+    min-width: 0;
   }
   .hero-grid > .legend-rail {
     position: absolute;
@@ -1312,7 +1448,7 @@ a:hover {
   }
 }
 
-@media (max-width: 540px) and (max-aspect-ratio: 4/5) {
+@media (max-width: 540px) and (max-aspect-ratio: 9/10) {
   .app-shell {
     padding: 8px 10px 32px;
     display: flex;
@@ -1343,10 +1479,16 @@ a:hover {
     max-width: 100%;
     padding-bottom: 2px;
   }
+  .header-clocks > *,
+  .header-actions > *,
+  .hero-grid .map-controls > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
   .bubble-lead {
     display: none;
   }
-  .hero-grid .card-head { flex-wrap: nowrap; }
+  .hero-grid .card-head { flex-direction: column; align-items: stretch; gap: 8px; }
   .hero-grid .map-controls {
     flex-wrap: nowrap;
     overflow-x: auto;

@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import { quakeZone } from '../quake.js';
 
-export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybrid' }) {
+export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybrid', here = null }) {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
   const baseLayerRef = useRef(null);
@@ -191,12 +191,13 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
     }
 
     // 3. Port markers
+    const hereSub = here?.sub || '* estimated location based on itinerary';
     (data.ports || []).forEach((pt) => {
-      const isHotel = pt.id === 'hermosa';
+      const isHerePort = here ? here.target === 'port' && here.portId === pt.id : pt.id === 'hermosa';
       const marker = L.circleMarker([pt.lat, pt.lon], {
-        radius: isHotel ? 8 : 6,
-        color: isHotel ? '#f59e0b' : '#38bdf8',
-        fillColor: isHotel ? '#f59e0b' : '#0ea5e9',
+        radius: isHerePort ? 8 : 6,
+        color: isHerePort ? '#f59e0b' : '#38bdf8',
+        fillColor: isHerePort ? '#f59e0b' : '#0ea5e9',
         fillOpacity: 0.85,
         weight: 2,
       });
@@ -204,11 +205,11 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       const wave = pt.marine?.wave_height != null ? `${pt.marine.wave_height.toFixed(1)} ft` : '—';
       marker.bindPopup(
         `<strong>${pt.name}</strong><br/>${pt.day}<br/>Temp: ${temp} · Waves: ${wave}` +
-          (isHotel ? '<br/><em>* estimated location based on itinerary</em>' : '')
+          (isHerePort ? `<br/><em>${hereSub}</em>` : '')
       );
-      if (isHotel) {
+      if (isHerePort) {
         marker.bindTooltip(
-          '<strong>You are here</strong><span>* estimated location based on itinerary</span>',
+          `<strong>You are here</strong><span>${hereSub}</span>`,
           {
             permanent: true,
             direction: 'right',
@@ -219,6 +220,26 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
       }
       marker.addTo(grp);
     });
+
+    if (here?.target === 'coords' && here.lat != null && here.lon != null) {
+      const estMarker = L.circleMarker([here.lat, here.lon], {
+        radius: 8,
+        color: '#f59e0b',
+        fillColor: '#f59e0b',
+        fillOpacity: 0.85,
+        weight: 2,
+      });
+      estMarker.bindTooltip(
+        `<strong>You are here</strong><span>${hereSub}</span>`,
+        {
+          permanent: true,
+          direction: 'right',
+          offset: [10, -4],
+          className: 'itin-tip',
+        }
+      );
+      estMarker.addTo(grp);
+    }
 
     // 4. NOAA Buoys
     if (layers.buoys) {
@@ -405,17 +426,48 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
           `Dest: ${ais.destination ?? '—'} · ETA: ${ais.eta ?? '—'}<br/>` +
           `Seen: ${ais.seen ?? '—'}`
       );
+      if (here?.target === 'ship') {
+        shipMarker.bindTooltip(
+          `<strong>You are here</strong><span>${here.sub || '* aboard Norwegian Encore · live AIS'}</span>`,
+          {
+            permanent: true,
+            direction: 'right',
+            offset: [12, -4],
+            className: 'itin-tip',
+          }
+        );
+      }
       shipMarker.addTo(grp);
     }
-  }, [data, layers, focusTarget?.type, focusTarget?.id]);
+  }, [data, layers, focusTarget?.type, focusTarget?.id, here?.target, here?.portId, here?.sub]);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !data || !focusTarget) return;
     if (focusTarget.type === 'family') {
-      map.flyTo([data.trip.family_coords.lat, data.trip.family_coords.lon], 13, { duration: 0.9 });
+      const lat = here?.lat ?? data.trip.family_coords.lat;
+      const lon = here?.lon ?? data.trip.family_coords.lon;
+      map.flyTo([lat, lon], here?.target === 'ship' ? 8 : 13, { duration: 0.9 });
     } else if (focusTarget.type === 'swarm') {
       map.flyTo([33.805, -118.38], 10, { duration: 0.9 });
+    } else if (focusTarget.type === 'embark') {
+      const ais = data.ship?.ais;
+      if (
+        ais?.lat != null &&
+        ais?.lon != null &&
+        Math.abs(ais.lat - 33.749) < 0.45 &&
+        Math.abs(ais.lon - -118.2775) < 0.45
+      ) {
+        map.flyToBounds(
+          [
+            [33.749, -118.2775],
+            [ais.lat, ais.lon],
+          ],
+          { padding: [44, 44], maxZoom: 13, duration: 0.9 }
+        );
+      } else {
+        map.flyTo([33.742, -118.272], 12, { duration: 0.9 });
+      }
     } else if (focusTarget.type === 'quake' && focusTarget.lat != null) {
       map.flyTo([focusTarget.lat, focusTarget.lon], 12, { duration: 0.8 });
     } else if (focusTarget.type === 'place' && focusTarget.lat != null) {
@@ -425,7 +477,7 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
     } else if (focusTarget.type === 'route') {
       map.flyTo([27.3, -112.2], 5, { duration: 0.9 });
     }
-  }, [focusTarget, data]);
+  }, [focusTarget, data, here?.lat, here?.lon, here?.target]);
 
   return <div ref={mapElRef} className="map-wrap" />;
 }

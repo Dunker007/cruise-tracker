@@ -108,13 +108,163 @@ function sunOn(daily, date) {
   return { setHHMM, riseHHMM, setMin, riseMin, setLabel: clockLabel(setMin), riseLabel: clockLabel(riseMin) };
 }
 
-function haversineNm(lat1, lon1, lat2, lon2) {
+export function haversineNm(lat1, lon1, lat2, lon2) {
   const p1 = (lat1 * Math.PI) / 180;
   const p2 = (lat2 * Math.PI) / 180;
   const dp = ((lat2 - lat1) * Math.PI) / 180;
   const dl = ((lon2 - lon1) * Math.PI) / 180;
   const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
   return 2 * 6371 * Math.asin(Math.sqrt(a)) * 0.539957;
+}
+
+export const SAN_PEDRO_PORT = PORT;
+export const HERMOSA_HOTEL = { lat: 33.8553, lon: -118.3907 };
+
+const NEXT_STOP_BY_DAY = {
+  4: { id: 'cabo', name: 'Cabo San Lucas', lat: 22.88, lon: -109.908 },
+  5: { id: 'cabo', name: 'Cabo San Lucas', lat: 22.88, lon: -109.908 },
+  6: { id: 'mazatlan', name: 'Mazatlán', lat: 23.197, lon: -106.423 },
+  7: { id: 'pv', name: 'Puerto Vallarta', lat: 20.6534, lon: -105.239 },
+  8: { id: 'la', name: 'San Pedro', lat: 33.749, lon: -118.2775 },
+  9: { id: 'la', name: 'San Pedro', lat: 33.749, lon: -118.2775 },
+};
+
+export function embarkState(ais, wallMinutes = 0) {
+  const hasAis = ais?.lat != null && ais?.lon != null;
+  const nmToPort = hasAis ? haversineNm(ais.lat, ais.lon, PORT.lat, PORT.lon) : null;
+  const sog = Number(ais?.sog ?? 0);
+  const alongside = nmToPort != null && nmToPort <= 1.2 && sog < 1.5;
+  const departed =
+    nmToPort != null
+      ? wallMinutes >= 13 * 60 && !alongside && (nmToPort > 1.2 || sog >= 2.5)
+      : wallMinutes >= 16 * 60;
+  return { hasAis, nmToPort, sog, alongside, departed };
+}
+
+export function portIdForDay(day) {
+  if (!day) return 'hermosa';
+  if (day.day <= 2) return 'hermosa';
+  if (day.day === 3 || day.day === 10) return 'la';
+  if (day.day === 5) return 'cabo';
+  if (day.day === 6) return 'mazatlan';
+  if (day.day === 7) return 'pv';
+  if (day.day === 4) return 'cabo';
+  return 'la';
+}
+
+export function youAreHereState(data, now = new Date()) {
+  const active = data?.trip?.active_day;
+  const days = data?.trip?.itinerary || [];
+  const ais = data?.ship?.ais || {};
+  const hasAis = ais.lat != null && ais.lon != null;
+  const clock = itineraryClock(days, active);
+  const wall = wallParts(now, clock.tz);
+
+  if (!active || active.phase === 'pre-cruise') {
+    const nmHotel = hasAis
+      ? Math.round(haversineNm(ais.lat, ais.lon, HERMOSA_HOTEL.lat, HERMOSA_HOTEL.lon))
+      : Math.round((data?.trip?.ship_to_family_km || 0) * 0.539957);
+    return {
+      target: 'port',
+      portId: 'hermosa',
+      lat: HERMOSA_HOTEL.lat,
+      lon: HERMOSA_HOTEL.lon,
+      label: 'You are here',
+      sub: '* estimated location based on itinerary',
+      defaultPortId: 'hermosa',
+      defaultCamId: 'caltrans-pch-aviation',
+      initialFocus: { type: 'swarm' },
+      shipSubline: `${nmHotel} nautical miles from Heather and Dan`,
+    };
+  }
+
+  if (active.phase === 'embarkation') {
+    const eb = embarkState(ais, wall.minutes);
+    if (eb.departed && hasAis) {
+      return {
+        target: 'ship',
+        portId: null,
+        lat: ais.lat,
+        lon: ais.lon,
+        label: 'You are here',
+        sub: '* aboard Norwegian Encore · live AIS',
+        defaultPortId: 'la',
+        defaultCamId: 'caltrans-vtb-west',
+        initialFocus: { type: 'ship' },
+        shipSubline: `Heather and Dan aboard · ${Math.max(1, Math.round(eb.nmToPort))} nm out from San Pedro`,
+      };
+    }
+    const shipSubline = eb.alongside
+      ? 'Alongside at Berth 91–93 · Sails 4:00 PM PST'
+      : eb.nmToPort != null
+        ? `${Math.round(eb.nmToPort)} nautical miles to San Pedro berth`
+        : 'Inbound to World Cruise Center';
+    return {
+      target: 'port',
+      portId: 'la',
+      lat: PORT.lat,
+      lon: PORT.lon,
+      label: 'You are here',
+      sub: eb.alongside ? '* boarding day · World Cruise Center' : '* estimated location based on itinerary',
+      defaultPortId: 'la',
+      defaultCamId: 'caltrans-vtb-west',
+      initialFocus: { type: 'embark' },
+      shipSubline,
+    };
+  }
+
+  if (active.phase === 'disembarkation') {
+    const nmPort = hasAis ? Math.round(haversineNm(ais.lat, ais.lon, PORT.lat, PORT.lon)) : 0;
+    return {
+      target: 'port',
+      portId: 'la',
+      lat: PORT.lat,
+      lon: PORT.lon,
+      label: 'You are here',
+      sub: '* arrival day · World Cruise Center',
+      defaultPortId: 'la',
+      defaultCamId: 'caltrans-vtb-west',
+      initialFocus: { type: 'embark' },
+      shipSubline: nmPort > 2 ? `${nmPort} nm to San Pedro berth` : 'Back at World Cruise Center · Heading home',
+    };
+  }
+
+  const stop = NEXT_STOP_BY_DAY[active.day] || { id: 'la', name: 'San Pedro', lat: PORT.lat, lon: PORT.lon };
+  const nmStop = hasAis ? Math.round(haversineNm(ais.lat, ais.lon, stop.lat, stop.lon)) : null;
+  const atPort = active.phase === 'port' && nmStop != null && nmStop <= 3;
+  const shipSubline = hasAis
+    ? atPort
+      ? `Heather and Dan aboard · At ${stop.name}`
+      : `Heather and Dan aboard · ${nmStop} nm to ${stop.name}`
+    : 'Heather and Dan aboard';
+
+  if (hasAis) {
+    return {
+      target: 'ship',
+      portId: active.phase === 'port' ? stop.id : null,
+      lat: ais.lat,
+      lon: ais.lon,
+      label: 'You are here',
+      sub: '* aboard Norwegian Encore · live AIS',
+      defaultPortId: stop.id,
+      defaultCamId: active.day === 5 ? 'cabo-medano' : 'encore-bow',
+      initialFocus: active.phase === 'port' ? { type: 'place', lat: active.lat, lon: active.lon } : { type: 'ship' },
+      shipSubline,
+    };
+  }
+
+  return {
+    target: active.phase === 'port' ? 'port' : 'coords',
+    portId: active.phase === 'port' ? stop.id : null,
+    lat: active.lat,
+    lon: active.lon,
+    label: 'You are here',
+    sub: '* estimated location based on itinerary',
+    defaultPortId: stop.id,
+    defaultCamId: active.day === 5 ? 'cabo-medano' : 'encore-bow',
+    initialFocus: active.phase === 'port' ? { type: 'place', lat: active.lat, lon: active.lon } : { type: 'route' },
+    shipSubline,
+  };
 }
 
 function shipMiles(ais) {
@@ -180,12 +330,21 @@ export function hourLine({ now, days, active, daily, alerts, pulse, ais, current
 
   if (active.phase === 'embarkation') {
     const gate = gateLine(current);
-    if (mins < 7 * 60) return `${shipMiles(ais)} Alongside is 7:00 AM. ${gate}`.trim();
-    if (mins < 16 * 60) {
-      const light = sun?.setMin > 16 * 60 ? ` Sail-away at 4:00 PM is still daylight, sunset ${sun.setLabel}.` : '';
-      return `Alongside since 7:00 AM.${light} ${gate}`.trim();
+    const eb = embarkState(ais, mins);
+    const light = sun?.setMin > 16 * 60 ? ` Sail-away at 4:00 PM is still daylight, sunset ${sun.setLabel}.` : '';
+    if (eb.departed) {
+      const spd = eb.sog >= 1 ? ` Making ${eb.sog} kn outbound.` : '';
+      return `Underway from San Pedro.${spd} ${sun && mins >= sun.setMin ? `Sunset was ${sun.setLabel}.` : light}`.trim();
     }
-    return `Away from the dock. ${sun ? `Sunset was ${sun.setLabel}.` : ''} ${shipMiles(ais)}`.trim();
+    if (eb.alongside) {
+      return `Alongside at the World Cruise Center.${light} ${gate}`.trim();
+    }
+    if (eb.hasAis) {
+      return `${shipMiles(ais)} Scheduled alongside 7:00 AM.${mins >= 7 * 60 ? light : ''} ${gate}`.trim();
+    }
+    if (mins < 7 * 60) return `${shipMiles(ais)} Alongside is 7:00 AM. ${gate}`.trim();
+    if (mins < 16 * 60) return `Scheduled alongside since 7:00 AM.${light} ${gate}`.trim();
+    return `Scheduled 4:00 PM sail-away from San Pedro. ${sun ? `Sunset ${mins >= sun.setMin ? 'was' : 'is'} ${sun.setLabel}.` : ''}`.trim();
   }
 
   return `${active.location}. ${active.port_time}.`;

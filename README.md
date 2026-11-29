@@ -2,7 +2,7 @@
 
 This is the entry note for any agent opening `Dunker007/cruise-tracker`. The page follows Heather and Dan on the Norwegian Encore, 27 Nov–6 Dec 2026. The live site is already public.
 
-The way of working is `.cursor/rules/crash-building.mdc`. That rule is the general one-off process. This file is the voyage.
+The way of working is `.cursor/rules/crash-building.mdc` (mirrored as a portable skill in `skills/crash-building/SKILL.md`). That rule is the general one-off process. This file is the voyage.
 
 ## Stop
 
@@ -74,7 +74,7 @@ tomorrow  news
 
 That is Today then Tonight on top, Tomorrow then Happening Now below. Below 1180px the same areas stack: lead, Today, Tonight, Tomorrow, Happening Now. A later fold rule (780–1180px, landscape tablet) puts the quad back. Change both rules together or the columns will fight.
 
-The yellow hotel dot says **You are here**, with `* estimated location based on itinerary` underneath. The red ring is `quakeZone()` in `web/src/quake.js`: every loaded quake within 20 km of the hotel, circle fitted around those points plus 0.7 km. The USGS local feed is magnitude 1.5 and up since 27 Nov, so that is what the count means after a live merge. Do not hardcode the count. The **Quakes** button is `total_corridor`, the whole voyage list, and it will be a larger number than the ring.
+The yellow dot says **You are here** (Hermosa hotel on Days 1–2, World Cruise Center on Day 3 pre-sail and Day 10, and the live **Norwegian Encore** AIS marker once underway on Days 3–9), with its source subtitle underneath. The red ring is `quakeZone()` in `web/src/quake.js`: every loaded quake within 20 km of the hotel, circle fitted around those points plus 0.7 km. The USGS local feed is magnitude 1.5 and up since 27 Nov, so that is what the count means after a live merge. Do not hardcode the count. The **Quakes** button is `total_corridor`, the whole voyage list, and it will be a larger number than the ring.
 
 Expired NWS alerts are hidden. An alert with an `expires` time in the past is dropped from the banner, from Today’s sights, and from the hazard list.
 
