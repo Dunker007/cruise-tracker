@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T04:25:08Z",
+  "generated_at": "2026-11-29T05:26:46Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Voyage",
@@ -22,7 +22,7 @@
       "lat": 33.8553,
       "lon": -118.3907
     },
-    "ship_to_family_km": 286.9,
+    "ship_to_family_km": 250.0,
     "itinerary": [
       {
         "day": 1,
@@ -233,24 +233,24 @@
       "pavlus": "https://pavlus.com/ship-tracker/norwegian-cruise-line/"
     },
     "ais": {
-      "lat": 31.46317,
-      "lon": -117.24301,
-      "sog": 18.8,
-      "cog": 339.7,
-      "heading": 338,
+      "lat": 31.77337,
+      "lon": -117.38024,
+      "sog": 17.6,
+      "cog": 340.1,
+      "heading": 340,
       "destination": "US LAX",
       "eta": "11-29 13:30",
-      "seen": "2026-11-29T04:23:40Z",
-      "source": "aisstream",
+      "seen": "2026-11-29T05:24:48Z",
+      "source": "aishub",
       "status": "live"
     },
     "bridge_cam": {
       "status": "ok",
-      "bytes": 98473,
+      "bytes": 99351,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261129_042508"
+      "captured_at": "20261129_052646"
     },
-    "cam_frame_count": 19,
+    "cam_frame_count": 28,
     "cam_timelapse": [
       {
         "file": "./cam/frames/encore_20261128_181516.jpg",
@@ -313,6 +313,22 @@
         "label": "2026-11-28 20:07 UTC"
       },
       {
+        "file": "./cam/frames/encore_20261128_202201.jpg",
+        "label": "2026-11-28 20:22 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261128_203701.jpg",
+        "label": "2026-11-28 20:37 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261128_205202.jpg",
+        "label": "2026-11-28 20:52 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261128_210701.jpg",
+        "label": "2026-11-28 21:07 UTC"
+      },
+      {
         "file": "./cam/frames/encore_20261128_211253.jpg",
         "label": "2026-11-28 21:12 UTC"
       },
@@ -321,41 +337,61 @@
         "label": "2026-11-28 21:13 UTC"
       },
       {
+        "file": "./cam/frames/encore_20261128_212201.jpg",
+        "label": "2026-11-28 21:22 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261128_213701.jpg",
+        "label": "2026-11-28 21:37 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261128_215201.jpg",
+        "label": "2026-11-28 21:52 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261128_220701.jpg",
+        "label": "2026-11-28 22:07 UTC"
+      },
+      {
         "file": "./cam/frames/encore_20261129_024118.jpg",
         "label": "2026-11-29 02:41 UTC"
       },
       {
         "file": "./cam/frames/encore_20261129_042508.jpg",
         "label": "2026-11-29 04:25 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261129_052646.jpg",
+        "label": "2026-11-29 05:26 UTC"
       }
     ],
     "weather": {
-      "time": "2026-11-28T20:15",
+      "time": "2026-11-28T21:15",
       "interval": 900,
       "temperature_2m": 68.2,
-      "relative_humidity_2m": 81,
-      "apparent_temperature": 68.8,
+      "relative_humidity_2m": 80,
+      "apparent_temperature": 69.5,
       "is_day": 0,
       "precipitation": 0.0,
       "weather_code": 2,
       "cloud_cover": 59,
-      "surface_pressure": 1014.6,
-      "wind_speed_10m": 8.5,
-      "wind_direction_10m": 264,
-      "wind_gusts_10m": 8.5
+      "surface_pressure": 1013.6,
+      "wind_speed_10m": 6.5,
+      "wind_direction_10m": 258,
+      "wind_gusts_10m": 6.5
     },
     "marine": {
-      "time": "2026-11-28T20:15",
+      "time": "2026-11-28T21:15",
       "interval": 900,
-      "wave_height": 6.955,
-      "wave_direction": 285,
-      "wave_period": 13.2,
-      "swell_wave_height": 6.627,
+      "wave_height": 6.89,
+      "wave_direction": 284,
+      "wave_period": 13.15,
+      "swell_wave_height": 6.562,
       "swell_wave_direction": 290,
-      "swell_wave_period": 10.95,
-      "sea_surface_temperature": 21.9,
-      "sea_surface_temp_c": 21.9,
-      "sea_surface_temp_f": 71.4
+      "swell_wave_period": 10.8,
+      "sea_surface_temperature": 22.9,
+      "sea_surface_temp_c": 22.9,
+      "sea_surface_temp_f": 73.2
     }
   },
   "cameras": [
@@ -474,29 +510,29 @@
   ],
   "family_conditions": {
     "weather": {
-      "time": "2026-11-28T20:15",
+      "time": "2026-11-28T21:15",
       "interval": 900,
-      "temperature_2m": 61.5,
-      "relative_humidity_2m": 77,
-      "apparent_temperature": 62.3,
+      "temperature_2m": 59.5,
+      "relative_humidity_2m": 92,
+      "apparent_temperature": 59.8,
       "is_day": 0,
       "precipitation": 0.0,
-      "weather_code": 0,
-      "cloud_cover": 0,
-      "surface_pressure": 1010.9,
-      "wind_speed_10m": 1.4,
-      "wind_direction_10m": 176,
-      "wind_gusts_10m": 2.9
+      "weather_code": 1,
+      "cloud_cover": 26,
+      "surface_pressure": 1010.4,
+      "wind_speed_10m": 4.7,
+      "wind_direction_10m": 82,
+      "wind_gusts_10m": 5.4
     },
     "marine": {
-      "time": "2026-11-28T20:15",
+      "time": "2026-11-28T21:15",
       "interval": 900,
       "wave_height": 3.281,
-      "wave_direction": 264,
-      "wave_period": 12.55,
+      "wave_direction": 263,
+      "wave_period": 12.5,
       "swell_wave_height": 3.084,
-      "swell_wave_direction": 272,
-      "swell_wave_period": 10.15,
+      "swell_wave_direction": 271,
+      "swell_wave_period": 10.1,
       "sea_surface_temperature": 22.7,
       "sea_surface_temp_c": 22.7,
       "sea_surface_temp_f": 72.9
@@ -511,17 +547,17 @@
       ],
       "temperature_2m_max": [
         73.7,
-        69.8,
-        69.0,
-        64.4,
-        66.9
+        70.2,
+        69.1,
+        65.0,
+        67.2
       ],
       "temperature_2m_min": [
         54.9,
-        53.0,
+        53.1,
         61.8,
-        58.9,
-        59.8
+        58.7,
+        59.3
       ],
       "sunrise": [
         "2026-11-28T06:37",
@@ -553,7 +589,7 @@
       ],
       "weather_code": [
         45,
-        3,
+        45,
         63,
         82,
         53
@@ -569,29 +605,29 @@
       "tz": "America/Los_Angeles",
       "day": "Day 2 (Nov 28)",
       "weather": {
-        "time": "2026-11-28T20:15",
+        "time": "2026-11-28T21:15",
         "interval": 900,
-        "temperature_2m": 61.5,
-        "relative_humidity_2m": 77,
-        "apparent_temperature": 62.3,
+        "temperature_2m": 59.5,
+        "relative_humidity_2m": 92,
+        "apparent_temperature": 59.8,
         "is_day": 0,
         "precipitation": 0.0,
-        "weather_code": 0,
-        "cloud_cover": 0,
-        "surface_pressure": 1010.9,
-        "wind_speed_10m": 1.4,
-        "wind_direction_10m": 176,
-        "wind_gusts_10m": 2.9
+        "weather_code": 1,
+        "cloud_cover": 26,
+        "surface_pressure": 1010.4,
+        "wind_speed_10m": 4.7,
+        "wind_direction_10m": 82,
+        "wind_gusts_10m": 5.4
       },
       "marine": {
-        "time": "2026-11-28T20:15",
+        "time": "2026-11-28T21:15",
         "interval": 900,
         "wave_height": 3.281,
-        "wave_direction": 264,
-        "wave_period": 12.55,
+        "wave_direction": 263,
+        "wave_period": 12.5,
         "swell_wave_height": 3.084,
-        "swell_wave_direction": 272,
-        "swell_wave_period": 10.15,
+        "swell_wave_direction": 271,
+        "swell_wave_period": 10.1,
         "sea_surface_temperature": 22.7,
         "sea_surface_temp_c": 22.7,
         "sea_surface_temp_f": 72.9
@@ -606,17 +642,17 @@
         ],
         "temperature_2m_max": [
           73.7,
-          69.8,
-          69.0,
-          64.4,
-          66.9
+          70.2,
+          69.1,
+          65.0,
+          67.2
         ],
         "temperature_2m_min": [
           54.9,
-          53.0,
+          53.1,
           61.8,
-          58.9,
-          59.8
+          58.7,
+          59.3
         ],
         "sunrise": [
           "2026-11-28T06:37",
@@ -648,7 +684,7 @@
         ],
         "weather_code": [
           45,
-          3,
+          45,
           63,
           82,
           53
@@ -663,29 +699,29 @@
       "tz": "America/Los_Angeles",
       "day": "Day 3 & 10 (Nov 29 / Dec 6)",
       "weather": {
-        "time": "2026-11-28T20:15",
+        "time": "2026-11-28T21:15",
         "interval": 900,
-        "temperature_2m": 63.0,
-        "relative_humidity_2m": 79,
-        "apparent_temperature": 63.5,
+        "temperature_2m": 60.9,
+        "relative_humidity_2m": 87,
+        "apparent_temperature": 61.7,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 0,
-        "cloud_cover": 2,
-        "surface_pressure": 1014.2,
-        "wind_speed_10m": 3.6,
-        "wind_direction_10m": 253,
-        "wind_gusts_10m": 3.8
+        "cloud_cover": 12,
+        "surface_pressure": 1013.7,
+        "wind_speed_10m": 3.5,
+        "wind_direction_10m": 332,
+        "wind_gusts_10m": 3.4
       },
       "marine": {
-        "time": "2026-11-28T20:15",
+        "time": "2026-11-28T21:15",
         "interval": 900,
-        "wave_height": 3.937,
-        "wave_direction": 269,
-        "wave_period": 12.65,
-        "swell_wave_height": 3.806,
+        "wave_height": 3.871,
+        "wave_direction": 268,
+        "wave_period": 12.55,
+        "swell_wave_height": 3.74,
         "swell_wave_direction": 274,
-        "swell_wave_period": 10.4,
+        "swell_wave_period": 10.3,
         "sea_surface_temperature": 22.7,
         "sea_surface_temp_c": 22.7,
         "sea_surface_temp_f": 72.9
@@ -700,16 +736,16 @@
         ],
         "temperature_2m_max": [
           74.1,
-          70.9,
-          70.5,
-          65.4,
-          69.2
+          71.4,
+          70.3,
+          65.5,
+          69.3
         ],
         "temperature_2m_min": [
           55.9,
-          55.1,
+          54.1,
           60.2,
-          59.6,
+          59.7,
           59.7
         ],
         "sunrise": [
@@ -735,14 +771,14 @@
         ],
         "precipitation_probability_max": [
           1,
-          7,
+          6,
           89,
           99,
           71
         ],
         "weather_code": [
           45,
-          3,
+          45,
           61,
           81,
           53
@@ -757,32 +793,32 @@
       "tz": "America/Mazatlan",
       "day": "Day 5 (Dec 1)",
       "weather": {
-        "time": "2026-11-28T21:15",
+        "time": "2026-11-28T22:15",
         "interval": 900,
-        "temperature_2m": 73.5,
-        "relative_humidity_2m": 67,
-        "apparent_temperature": 75.6,
+        "temperature_2m": 72.3,
+        "relative_humidity_2m": 71,
+        "apparent_temperature": 74.9,
         "is_day": 0,
         "precipitation": 0.0,
-        "weather_code": 0,
-        "cloud_cover": 2,
-        "surface_pressure": 1014.4,
-        "wind_speed_10m": 5.1,
-        "wind_direction_10m": 14,
-        "wind_gusts_10m": 9.6
+        "weather_code": 1,
+        "cloud_cover": 32,
+        "surface_pressure": 1014.5,
+        "wind_speed_10m": 4.5,
+        "wind_direction_10m": 19,
+        "wind_gusts_10m": 8.7
       },
       "marine": {
-        "time": "2026-11-28T21:15",
+        "time": "2026-11-28T22:15",
         "interval": 900,
-        "wave_height": 6.234,
+        "wave_height": 6.299,
         "wave_direction": 279,
         "wave_period": 14.45,
-        "swell_wave_height": 5.315,
+        "swell_wave_height": 5.381,
         "swell_wave_direction": 295,
-        "swell_wave_period": 12.75,
-        "sea_surface_temperature": 28.4,
-        "sea_surface_temp_c": 28.4,
-        "sea_surface_temp_f": 83.1
+        "swell_wave_period": 12.65,
+        "sea_surface_temperature": 28.3,
+        "sea_surface_temp_c": 28.3,
+        "sea_surface_temp_f": 82.9
       },
       "daily": {
         "time": [
@@ -851,26 +887,26 @@
       "tz": "America/Mazatlan",
       "day": "Day 6 (Dec 2)",
       "weather": {
-        "time": "2026-11-28T21:15",
+        "time": "2026-11-28T22:15",
         "interval": 900,
-        "temperature_2m": 74.8,
-        "relative_humidity_2m": 76,
-        "apparent_temperature": 79.6,
+        "temperature_2m": 73.2,
+        "relative_humidity_2m": 80,
+        "apparent_temperature": 77.1,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 0,
-        "cloud_cover": 7,
-        "surface_pressure": 1012.8,
-        "wind_speed_10m": 3.7,
-        "wind_direction_10m": 5,
-        "wind_gusts_10m": 6.5
+        "cloud_cover": 15,
+        "surface_pressure": 1013.2,
+        "wind_speed_10m": 5.8,
+        "wind_direction_10m": 17,
+        "wind_gusts_10m": 10.5
       },
       "marine": {
-        "time": "2026-11-28T21:15",
+        "time": "2026-11-28T22:15",
         "interval": 900,
-        "wave_height": 2.953,
-        "wave_direction": 221,
-        "wave_period": 12.2,
+        "wave_height": 2.887,
+        "wave_direction": 220,
+        "wave_period": 12.25,
         "swell_wave_height": 2.297,
         "swell_wave_direction": 195,
         "swell_wave_period": 11.85,
@@ -945,29 +981,29 @@
       "tz": "America/Mexico_City",
       "day": "Day 7 (Dec 3)",
       "weather": {
-        "time": "2026-11-28T22:15",
+        "time": "2026-11-28T23:15",
         "interval": 900,
-        "temperature_2m": 71.1,
-        "relative_humidity_2m": 83,
-        "apparent_temperature": 76.0,
+        "temperature_2m": 70.0,
+        "relative_humidity_2m": 82,
+        "apparent_temperature": 73.8,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 0,
-        "cloud_cover": 1,
-        "surface_pressure": 1012.6,
-        "wind_speed_10m": 2.3,
-        "wind_direction_10m": 57,
-        "wind_gusts_10m": 4.3
+        "cloud_cover": 4,
+        "surface_pressure": 1013.0,
+        "wind_speed_10m": 3.2,
+        "wind_direction_10m": 56,
+        "wind_gusts_10m": 6.0
       },
       "marine": {
-        "time": "2026-11-28T22:15",
+        "time": "2026-11-28T23:15",
         "interval": 900,
         "wave_height": 2.493,
         "wave_direction": 279,
-        "wave_period": 13.25,
-        "swell_wave_height": 2.231,
+        "wave_period": 13.3,
+        "swell_wave_height": 2.165,
         "swell_wave_direction": 283,
-        "swell_wave_period": 10.55,
+        "swell_wave_period": 10.15,
         "sea_surface_temperature": 29.2,
         "sea_surface_temp_c": 29.2,
         "sea_surface_temp_f": 84.6
@@ -1039,11 +1075,11 @@
       "lat": 33.855,
       "lon": -118.633,
       "status": "live",
-      "observed_utc": "2026-11-29T03:56Z",
-      "wave_m": 1.2,
-      "wave_ft": 3.9,
+      "observed_utc": "2026-11-29T04:56Z",
+      "wave_m": 1.3,
+      "wave_ft": 4.3,
       "dominant_period_s": 13.0,
-      "mean_wave_dir": 257,
+      "mean_wave_dir": 268,
       "water_temp_c": 22.5,
       "water_temp_f": 72.5
     },
@@ -1053,11 +1089,11 @@
       "lat": 33.618,
       "lon": -118.317,
       "status": "live",
-      "observed_utc": "2026-11-29T03:56Z",
-      "wave_m": 1.3,
-      "wave_ft": 4.3,
-      "dominant_period_s": 13.0,
-      "mean_wave_dir": 268,
+      "observed_utc": "2026-11-29T04:56Z",
+      "wave_m": 1.5,
+      "wave_ft": 4.9,
+      "dominant_period_s": 15.0,
+      "mean_wave_dir": 274,
       "water_temp_c": 22.5,
       "water_temp_f": 72.5
     },
@@ -1067,7 +1103,7 @@
       "lat": 32.499,
       "lon": -118.052,
       "status": "live",
-      "observed_utc": "2026-11-29T03:50Z",
+      "observed_utc": "2026-11-29T04:40Z",
       "wave_m": null,
       "wave_ft": null,
       "dominant_period_s": null,
@@ -1081,11 +1117,11 @@
       "lat": 32.53,
       "lon": -117.431,
       "status": "live",
-      "observed_utc": "2026-11-29T03:56Z",
-      "wave_m": 1.7,
-      "wave_ft": 5.6,
-      "dominant_period_s": 14.0,
-      "mean_wave_dir": 284,
+      "observed_utc": "2026-11-29T04:56Z",
+      "wave_m": 1.8,
+      "wave_ft": 5.9,
+      "dominant_period_s": 15.0,
+      "mean_wave_dir": 275,
       "water_temp_c": 23.0,
       "water_temp_f": 73.4
     }
@@ -1097,8 +1133,8 @@
         "name": "Los Angeles Outer Harbor (San Pedro)",
         "lat": 33.72,
         "lon": -118.272,
-        "water_level_ft": 1.009,
-        "observed_utc": "2026-11-29 04:18",
+        "water_level_ft": 1.852,
+        "observed_utc": "2026-11-29 05:18",
         "status": "live"
       },
       {
@@ -1106,8 +1142,8 @@
         "name": "Santa Monica Pier (Near Hermosa)",
         "lat": 34.0083,
         "lon": -118.5,
-        "water_level_ft": 0.768,
-        "observed_utc": "2026-11-29 04:18",
+        "water_level_ft": 1.759,
+        "observed_utc": "2026-11-29 05:18",
         "status": "live"
       },
       {
@@ -1115,8 +1151,8 @@
         "name": "San Diego Bay",
         "lat": 32.7142,
         "lon": -117.1736,
-        "water_level_ft": 1.341,
-        "observed_utc": "2026-11-29 04:18",
+        "water_level_ft": 2.158,
+        "observed_utc": "2026-11-29 05:18",
         "status": "live"
       }
     ],
@@ -1162,7 +1198,7 @@
   "senses": {
     "air": {
       "us_aqi": 81,
-      "pm2_5": 38.4,
+      "pm2_5": 43.1,
       "category": "Moderate"
     },
     "tide": {
@@ -1227,12 +1263,12 @@
     "nhc_epac": [
       {
         "title": "Eastern North Pacific Tropical Weather Outlook",
-        "pubDate": "Sat, 28 Nov 2026 23:06:35 GMT",
+        "pubDate": "Sun, 29 Nov 2026 05:01:06 GMT",
         "link": "https://www.nhc.noaa.gov/gtwo.php?basin=epac"
       },
       {
         "title": "There are no tropical cyclones at this time.",
-        "pubDate": "Mon, 30 Nov 2026 11:06:35 GMT",
+        "pubDate": "Mon, 30 Nov 2026 17:01:06 GMT",
         "link": "https://www.nhc.noaa.gov/"
       }
     ],
@@ -1302,9 +1338,9 @@
   },
   "radar": {
     "host": "https://tilecache.rainviewer.com",
-    "path": "/v2/radar/90505961abab",
-    "time": 1795926000,
-    "tile_url": "https://tilecache.rainviewer.com/v2/radar/90505961abab/256/{z}/{x}/{y}/2/1_1.png"
+    "path": "/v2/radar/e91e8b2a3690",
+    "time": 1795929600,
+    "tile_url": "https://tilecache.rainviewer.com/v2/radar/e91e8b2a3690/256/{z}/{x}/{y}/2/1_1.png"
   },
   "predictive_path": [
     {
@@ -1315,11 +1351,9 @@
       "lon": -118.3907,
       "temp_max_f": 72.7,
       "temp_min_f": 55.3,
-      "wind_max_mph": 5.2,
+      "wind_max_mph": 5.0,
       "gust_max_mph": 10.1,
       "precip_prob": 1,
-      "wave_max_ft": 4.462,
-      "wave_period_max_s": 13.7,
       "sea_rating": "CALM"
     },
     {
@@ -1328,11 +1362,11 @@
       "title": "Embarkation \u2014 Port of Los Angeles",
       "lat": 33.749,
       "lon": -118.2775,
-      "temp_max_f": 70.9,
-      "temp_min_f": 55.0,
+      "temp_max_f": 71.3,
+      "temp_min_f": 54.2,
       "wind_max_mph": 6.5,
       "gust_max_mph": 14.1,
-      "precip_prob": 7,
+      "precip_prob": 6,
       "wave_max_ft": 3.675,
       "wave_period_max_s": 12.35,
       "sea_rating": "CALM"
@@ -1343,7 +1377,7 @@
       "title": "At Sea \u2014 Southbound Baja Coast",
       "lat": 28.2,
       "lon": -115.8,
-      "temp_max_f": 69.9,
+      "temp_max_f": 70.2,
       "temp_min_f": 67.4,
       "wind_max_mph": 16.1,
       "gust_max_mph": 16.3,
@@ -1378,8 +1412,6 @@
       "wind_max_mph": 7.1,
       "gust_max_mph": 19.7,
       "precip_prob": 19,
-      "wave_max_ft": 2.69,
-      "wave_period_max_s": 13.15,
       "sea_rating": "CALM"
     },
     {
@@ -1403,9 +1435,9 @@
       "title": "At Sea \u2014 Northbound Pacific",
       "lat": 24.5,
       "lon": -112.5,
-      "temp_max_f": 73.3,
-      "temp_min_f": 71.8,
-      "wind_max_mph": 8.3,
+      "temp_max_f": 73.2,
+      "temp_min_f": 71.6,
+      "wind_max_mph": 7.9,
       "gust_max_mph": 7.4,
       "precip_prob": 1,
       "wave_max_ft": 8.596,
@@ -1418,9 +1450,9 @@
       "title": "At Sea \u2014 Approaching California",
       "lat": 29.5,
       "lon": -116.5,
-      "temp_max_f": 67.1,
-      "temp_min_f": 64.5,
-      "wind_max_mph": 20.5,
+      "temp_max_f": 67.0,
+      "temp_min_f": 64.8,
+      "wind_max_mph": 19.9,
       "gust_max_mph": 21.5,
       "precip_prob": 25,
       "wave_max_ft": 8.399,
@@ -1433,9 +1465,9 @@
       "title": "Disembarkation \u2014 Port of Los Angeles",
       "lat": 33.749,
       "lon": -118.2775,
-      "temp_max_f": 65.1,
-      "temp_min_f": 55.6,
-      "wind_max_mph": 30.1,
+      "temp_max_f": 64.0,
+      "temp_min_f": 55.7,
+      "wind_max_mph": 26.0,
       "gust_max_mph": 40.3,
       "precip_prob": 40,
       "wave_max_ft": 5.184,
@@ -1447,8 +1479,8 @@
     {
       "level": "HIGH",
       "category": "OFFSHORE QUAKES",
-      "title": "10 quakes M3.0+ near Hermosa/Manhattan Beach (Peak M5.01)",
-      "detail": "Closest cluster off South Bay coast; 32977 USGS DYFI crowdsourced felt reports logged. Zero tsunami threat."
+      "title": "11 quakes M3.0+ near Hermosa/Manhattan Beach (Peak M5.01)",
+      "detail": "Closest cluster off South Bay coast; 34437 USGS DYFI crowdsourced felt reports logged. Zero tsunami threat."
     },
     {
       "level": "ELEVATED",
@@ -1459,7 +1491,7 @@
   ],
   "alerts": [],
   "earthquakes": {
-    "total_corridor": 108,
+    "total_corridor": 112,
     "max_mag": 5.01,
     "strongest": [
       {
@@ -1490,7 +1522,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.7
       },
       {
         "id": "ci41581512",
@@ -1520,7 +1552,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.4
+        "dist_ship_km": 252.6
       },
       {
         "id": "ci41581824",
@@ -1550,7 +1582,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.2
+        "dist_ship_km": 253.4
       },
       {
         "id": "ci41582168",
@@ -1562,10 +1594,10 @@
         "lon": -118.4552,
         "depth_km": 12.3,
         "tsunami": 1,
-        "felt": null,
-        "cdi": null,
-        "mmi": 4.471,
-        "pager_alert": null,
+        "felt": 1460,
+        "cdi": 4.1,
+        "mmi": 4.553,
+        "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582168",
         "dist_family_km": 6.0,
@@ -1580,7 +1612,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.7
+        "dist_ship_km": 251.8
       },
       {
         "id": "ci41581864",
@@ -1610,7 +1642,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 291.6
+        "dist_ship_km": 254.8
       },
       {
         "id": "ci41581448",
@@ -1640,7 +1672,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.4
+        "dist_ship_km": 252.6
       },
       {
         "id": "ci41581376",
@@ -1670,7 +1702,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.7
+        "dist_ship_km": 251.9
       },
       {
         "id": "ci41581272",
@@ -1700,7 +1732,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.7
       },
       {
         "id": "ci41581976",
@@ -1730,7 +1762,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.1
+        "dist_ship_km": 253.3
       },
       {
         "id": "ci41581520",
@@ -1760,7 +1792,37 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.6
+        "dist_ship_km": 252.8
+      },
+      {
+        "id": "ci41582240",
+        "mag": 3.33,
+        "place": "6 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795928840790,
+        "time_iso": "2026-11-29T05:07:20Z",
+        "lat": 33.8518,
+        "lon": -118.4593,
+        "depth_km": 12.5,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": 3.063,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582240",
+        "dist_family_km": 6.4,
+        "dist_hotel_km": 6.4,
+        "dist_hotel_mi": 4.0,
+        "bearing_from_hotel": "W (267\u00b0)",
+        "dist_port_km": 20.3,
+        "dist_port_mi": 12.6,
+        "dist_route_km": 20.4,
+        "dist_route_mi": 12.7,
+        "closest_route_pt": [
+          33.749,
+          -118.277
+        ],
+        "dist_ship_km": 252.2
       },
       {
         "id": "us6000ue0m",
@@ -1790,7 +1852,7 @@
           32.03,
           -117.565
         ],
-        "dist_ship_km": 894.5
+        "dist_ship_km": 891.0
       },
       {
         "id": "ci41581392",
@@ -1820,7 +1882,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.2
+        "dist_ship_km": 252.4
       },
       {
         "id": "ci41582024",
@@ -1850,7 +1912,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.9
+        "dist_ship_km": 252.1
       },
       {
         "id": "ci41580744",
@@ -1880,7 +1942,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 486.9
+        "dist_ship_km": 451.6
       },
       {
         "id": "ci41581736",
@@ -1910,7 +1972,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.4
+        "dist_ship_km": 251.6
       },
       {
         "id": "ci41581368",
@@ -1940,7 +2002,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.7
+        "dist_ship_km": 253.9
       },
       {
         "id": "us6000ue2m",
@@ -1970,7 +2032,7 @@
           23.2,
           -106.42
         ],
-        "dist_ship_km": 1269.6
+        "dist_ship_km": 1279.2
       },
       {
         "id": "ci41581384",
@@ -2000,37 +2062,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.4
-      },
-      {
-        "id": "ci41582184",
-        "mag": 2.65,
-        "place": "9 km WSW of Hermosa Beach, CA",
-        "time_ms": 1795926166200,
-        "time_iso": "2026-11-29T04:22:46Z",
-        "lat": 33.8338,
-        "lon": -118.494,
-        "depth_km": 13.2,
-        "tsunami": 0,
-        "felt": null,
-        "cdi": null,
-        "mmi": null,
-        "pager_alert": null,
-        "shakealert": false,
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582184",
-        "dist_family_km": 9.8,
-        "dist_hotel_km": 9.8,
-        "dist_hotel_mi": 6.1,
-        "bearing_from_hotel": "WSW (256\u00b0)",
-        "dist_port_km": 22.1,
-        "dist_port_mi": 13.7,
-        "dist_route_km": 22.2,
-        "dist_route_mi": 13.8,
-        "closest_route_pt": [
-          33.749,
-          -118.277
-        ],
-        "dist_ship_km": 288.4
+        "dist_ship_km": 251.6
       },
       {
         "id": "ci41581144",
@@ -2060,7 +2092,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.4
+        "dist_ship_km": 251.6
       }
     ],
     "nearest": [
@@ -2092,7 +2124,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.9
+        "dist_ship_km": 252.1
       },
       {
         "id": "ci41582168",
@@ -2104,10 +2136,10 @@
         "lon": -118.4552,
         "depth_km": 12.3,
         "tsunami": 1,
-        "felt": null,
-        "cdi": null,
-        "mmi": 4.471,
-        "pager_alert": null,
+        "felt": 1460,
+        "cdi": 4.1,
+        "mmi": 4.553,
+        "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582168",
         "dist_family_km": 6.0,
@@ -2122,7 +2154,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.7
+        "dist_ship_km": 251.8
       },
       {
         "id": "ci41581736",
@@ -2152,7 +2184,37 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.4
+        "dist_ship_km": 251.6
+      },
+      {
+        "id": "ci41582240",
+        "mag": 3.33,
+        "place": "6 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795928840790,
+        "time_iso": "2026-11-29T05:07:20Z",
+        "lat": 33.8518,
+        "lon": -118.4593,
+        "depth_km": 12.5,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": 3.063,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582240",
+        "dist_family_km": 6.4,
+        "dist_hotel_km": 6.4,
+        "dist_hotel_mi": 4.0,
+        "bearing_from_hotel": "W (267\u00b0)",
+        "dist_port_km": 20.3,
+        "dist_port_mi": 12.6,
+        "dist_route_km": 20.4,
+        "dist_route_mi": 12.7,
+        "closest_route_pt": [
+          33.749,
+          -118.277
+        ],
+        "dist_ship_km": 252.2
       },
       {
         "id": "ci41581544",
@@ -2182,7 +2244,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.0
+        "dist_ship_km": 252.2
       },
       {
         "id": "ci41581272",
@@ -2212,7 +2274,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.7
       },
       {
         "id": "ci41581136",
@@ -2242,7 +2304,37 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.7
+      },
+      {
+        "id": "ci41582232",
+        "mag": 1.81,
+        "place": "6 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795928398540,
+        "time_iso": "2026-11-29T04:59:58Z",
+        "lat": 33.8497,
+        "lon": -118.461,
+        "depth_km": 11.2,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582232",
+        "dist_family_km": 6.5,
+        "dist_hotel_km": 6.5,
+        "dist_hotel_mi": 4.0,
+        "bearing_from_hotel": "W (265\u00b0)",
+        "dist_port_km": 20.3,
+        "dist_port_mi": 12.6,
+        "dist_route_km": 20.4,
+        "dist_route_mi": 12.7,
+        "closest_route_pt": [
+          33.749,
+          -118.277
+        ],
+        "dist_ship_km": 252.0
       },
       {
         "id": "ci41581784",
@@ -2272,7 +2364,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.2
+        "dist_ship_km": 253.4
       },
       {
         "id": "ci41581376",
@@ -2302,7 +2394,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.7
+        "dist_ship_km": 251.9
       },
       {
         "id": "ci41581312",
@@ -2332,7 +2424,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.6
+        "dist_ship_km": 253.7
       },
       {
         "id": "ci41582048",
@@ -2362,7 +2454,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.1
+        "dist_ship_km": 252.3
       },
       {
         "id": "ci41581448",
@@ -2392,7 +2484,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.4
+        "dist_ship_km": 252.6
       },
       {
         "id": "ci41581336",
@@ -2422,7 +2514,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.2
+        "dist_ship_km": 252.4
       },
       {
         "id": "ci41581264",
@@ -2452,7 +2544,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 291.5
+        "dist_ship_km": 254.7
       },
       {
         "id": "ci41581216",
@@ -2482,7 +2574,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.5
+        "dist_ship_km": 251.7
       },
       {
         "id": "ci41581200",
@@ -2512,7 +2604,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 287.4
+        "dist_ship_km": 250.6
       },
       {
         "id": "ci41582088",
@@ -2542,7 +2634,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.2
+        "dist_ship_km": 251.4
       },
       {
         "id": "ci41581976",
@@ -2572,7 +2664,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.1
+        "dist_ship_km": 253.3
       },
       {
         "id": "ci41581552",
@@ -2602,67 +2694,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.9
-      },
-      {
-        "id": "ci41582160",
-        "mag": 1.63,
-        "place": "7 km WSW of Hermosa Beach, CA",
-        "time_ms": 1795925253590,
-        "time_iso": "2026-11-29T04:07:33Z",
-        "lat": 33.8408,
-        "lon": -118.4657,
-        "depth_km": 13.5,
-        "tsunami": 0,
-        "felt": null,
-        "cdi": null,
-        "mmi": null,
-        "pager_alert": null,
-        "shakealert": false,
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582160",
-        "dist_family_km": 7.1,
-        "dist_hotel_km": 7.1,
-        "dist_hotel_mi": 4.4,
-        "bearing_from_hotel": "WSW (257\u00b0)",
-        "dist_port_km": 20.2,
-        "dist_port_mi": 12.6,
-        "dist_route_km": 20.2,
-        "dist_route_mi": 12.6,
-        "closest_route_pt": [
-          33.749,
-          -118.277
-        ],
-        "dist_ship_km": 288.1
-      },
-      {
-        "id": "ci41581664",
-        "mag": 1.95,
-        "place": "6 km WSW of Manhattan Beach, CA",
-        "time_ms": 1795897205990,
-        "time_iso": "2026-11-28T20:20:05Z",
-        "lat": 33.8543,
-        "lon": -118.4672,
-        "depth_km": 10.8,
-        "tsunami": 0,
-        "felt": 3,
-        "cdi": 0,
-        "mmi": null,
-        "pager_alert": null,
-        "shakealert": false,
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581664",
-        "dist_family_km": 7.1,
-        "dist_hotel_km": 7.1,
-        "dist_hotel_mi": 4.4,
-        "bearing_from_hotel": "W (269\u00b0)",
-        "dist_port_km": 21.1,
-        "dist_port_mi": 13.1,
-        "dist_route_km": 21.1,
-        "dist_route_mi": 13.1,
-        "closest_route_pt": [
-          33.749,
-          -118.277
-        ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.1
       }
     ],
     "geometry": {
@@ -2694,7 +2726,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.7
       },
       "hotel": {
         "name": "Holiday Inn Express Hermosa Beach",
@@ -2710,18 +2742,78 @@
         33.749,
         -118.277
       ],
-      "within_15km_hotel": 93,
-      "within_30km_hotel": 93,
-      "within_50km_hotel": 95,
+      "within_15km_hotel": 96,
+      "within_30km_hotel": 96,
+      "within_50km_hotel": 99,
       "hotel_swarm_list": [
         {
-          "id": "ci41582184",
-          "mag": 2.65,
-          "place": "9 km WSW of Hermosa Beach, CA",
-          "time_ms": 1795926166200,
-          "time_iso": "2026-11-29T04:22:46Z",
-          "lat": 33.8338,
-          "lon": -118.494,
+          "id": "ci41582240",
+          "mag": 3.33,
+          "place": "6 km WSW of Hermosa Beach, CA",
+          "time_ms": 1795928840790,
+          "time_iso": "2026-11-29T05:07:20Z",
+          "lat": 33.8518,
+          "lon": -118.4593,
+          "depth_km": 12.5,
+          "tsunami": 0,
+          "felt": null,
+          "cdi": null,
+          "mmi": 3.063,
+          "pager_alert": null,
+          "shakealert": false,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582240",
+          "dist_family_km": 6.4,
+          "dist_hotel_km": 6.4,
+          "dist_hotel_mi": 4.0,
+          "bearing_from_hotel": "W (267\u00b0)",
+          "dist_port_km": 20.3,
+          "dist_port_mi": 12.6,
+          "dist_route_km": 20.4,
+          "dist_route_mi": 12.7,
+          "closest_route_pt": [
+            33.749,
+            -118.277
+          ],
+          "dist_ship_km": 252.2
+        },
+        {
+          "id": "ci41582232",
+          "mag": 1.81,
+          "place": "6 km WSW of Hermosa Beach, CA",
+          "time_ms": 1795928398540,
+          "time_iso": "2026-11-29T04:59:58Z",
+          "lat": 33.8497,
+          "lon": -118.461,
+          "depth_km": 11.2,
+          "tsunami": 0,
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "pager_alert": null,
+          "shakealert": false,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582232",
+          "dist_family_km": 6.5,
+          "dist_hotel_km": 6.5,
+          "dist_hotel_mi": 4.0,
+          "bearing_from_hotel": "W (265\u00b0)",
+          "dist_port_km": 20.3,
+          "dist_port_mi": 12.6,
+          "dist_route_km": 20.4,
+          "dist_route_mi": 12.7,
+          "closest_route_pt": [
+            33.749,
+            -118.277
+          ],
+          "dist_ship_km": 252.0
+        },
+        {
+          "id": "ci41582200",
+          "mag": 2.11,
+          "place": "8 km WSW of Hermosa Beach, CA",
+          "time_ms": 1795926447860,
+          "time_iso": "2026-11-29T04:27:27Z",
+          "lat": 33.839,
+          "lon": -118.4818,
           "depth_km": 13.2,
           "tsunami": 0,
           "felt": null,
@@ -2729,30 +2821,60 @@
           "mmi": null,
           "pager_alert": null,
           "shakealert": false,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582184",
-          "dist_family_km": 9.8,
-          "dist_hotel_km": 9.8,
-          "dist_hotel_mi": 6.1,
-          "bearing_from_hotel": "WSW (256\u00b0)",
-          "dist_port_km": 22.1,
-          "dist_port_mi": 13.7,
-          "dist_route_km": 22.2,
-          "dist_route_mi": 13.8,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582200",
+          "dist_family_km": 8.6,
+          "dist_hotel_km": 8.6,
+          "dist_hotel_mi": 5.3,
+          "bearing_from_hotel": "WSW (258\u00b0)",
+          "dist_port_km": 21.4,
+          "dist_port_mi": 13.3,
+          "dist_route_km": 21.4,
+          "dist_route_mi": 13.3,
           "closest_route_pt": [
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.4
+          "dist_ship_km": 251.7
+        },
+        {
+          "id": "ci41582184",
+          "mag": 2.49,
+          "place": "7 km WSW of Hermosa Beach, CA",
+          "time_ms": 1795926166470,
+          "time_iso": "2026-11-29T04:22:46Z",
+          "lat": 33.846,
+          "lon": -118.471,
+          "depth_km": 13.5,
+          "tsunami": 0,
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "pager_alert": null,
+          "shakealert": false,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582184",
+          "dist_family_km": 7.5,
+          "dist_hotel_km": 7.5,
+          "dist_hotel_mi": 4.7,
+          "bearing_from_hotel": "W (262\u00b0)",
+          "dist_port_km": 20.9,
+          "dist_port_mi": 13.0,
+          "dist_route_km": 20.9,
+          "dist_route_mi": 13.0,
+          "closest_route_pt": [
+            33.749,
+            -118.277
+          ],
+          "dist_ship_km": 252.0
         },
         {
           "id": "ci41582176",
           "mag": 2.09,
-          "place": "6 km SW of Manhattan Beach, CA",
-          "time_ms": 1795926144630,
+          "place": "6 km WSW of Hermosa Beach, CA",
+          "time_ms": 1795926144470,
           "time_iso": "2026-11-29T04:22:24Z",
-          "lat": 33.8523,
-          "lon": -118.4688,
-          "depth_km": 10.3,
+          "lat": 33.8457,
+          "lon": -118.4662,
+          "depth_km": 11.4,
           "tsunami": 0,
           "felt": null,
           "cdi": null,
@@ -2760,19 +2882,19 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582176",
-          "dist_family_km": 7.2,
-          "dist_hotel_km": 7.2,
-          "dist_hotel_mi": 4.5,
-          "bearing_from_hotel": "W (267\u00b0)",
-          "dist_port_km": 21.1,
-          "dist_port_mi": 13.1,
-          "dist_route_km": 21.1,
-          "dist_route_mi": 13.1,
+          "dist_family_km": 7.1,
+          "dist_hotel_km": 7.1,
+          "dist_hotel_mi": 4.4,
+          "bearing_from_hotel": "W (261\u00b0)",
+          "dist_port_km": 20.5,
+          "dist_port_mi": 12.7,
+          "dist_route_km": 20.5,
+          "dist_route_mi": 12.7,
           "closest_route_pt": [
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.4
+          "dist_ship_km": 251.8
         },
         {
           "id": "ci41582168",
@@ -2784,10 +2906,10 @@
           "lon": -118.4552,
           "depth_km": 12.3,
           "tsunami": 1,
-          "felt": null,
-          "cdi": null,
-          "mmi": 4.471,
-          "pager_alert": null,
+          "felt": 1460,
+          "cdi": 4.1,
+          "mmi": 4.553,
+          "pager_alert": "green",
           "shakealert": true,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582168",
           "dist_family_km": 6.0,
@@ -2802,7 +2924,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.7
+          "dist_ship_km": 251.8
         },
         {
           "id": "ci41582160",
@@ -2832,7 +2954,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.1
+          "dist_ship_km": 251.3
         },
         {
           "id": "ci41582088",
@@ -2862,7 +2984,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.2
+          "dist_ship_km": 251.4
         },
         {
           "id": "ci41582072",
@@ -2892,7 +3014,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.2
+          "dist_ship_km": 253.4
         },
         {
           "id": "ci41582064",
@@ -2922,7 +3044,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.9
+          "dist_ship_km": 253.1
         },
         {
           "id": "ci41582056",
@@ -2952,7 +3074,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.7
+          "dist_ship_km": 252.8
         },
         {
           "id": "ci41582048",
@@ -2982,7 +3104,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.1
+          "dist_ship_km": 252.3
         },
         {
           "id": "ci41582032",
@@ -3012,7 +3134,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.2
+          "dist_ship_km": 253.3
         },
         {
           "id": "ci41582024",
@@ -3042,7 +3164,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.9
+          "dist_ship_km": 252.1
         },
         {
           "id": "ci41582008",
@@ -3072,7 +3194,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.6
+          "dist_ship_km": 253.8
         },
         {
           "id": "ci41581984",
@@ -3102,7 +3224,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 291.5
+          "dist_ship_km": 254.6
         },
         {
           "id": "ci41581976",
@@ -3132,7 +3254,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.1
+          "dist_ship_km": 253.3
         },
         {
           "id": "ci41581944",
@@ -3162,7 +3284,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.6
+          "dist_ship_km": 251.8
         },
         {
           "id": "ci41581936",
@@ -3192,7 +3314,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.8
+          "dist_ship_km": 252.0
         },
         {
           "id": "ci41581920",
@@ -3222,7 +3344,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.0
+          "dist_ship_km": 251.2
         },
         {
           "id": "ci41581904",
@@ -3252,7 +3374,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.8
+          "dist_ship_km": 251.9
         },
         {
           "id": "ci41581888",
@@ -3282,7 +3404,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.9
+          "dist_ship_km": 253.1
         },
         {
           "id": "ci41581880",
@@ -3312,7 +3434,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.7
+          "dist_ship_km": 253.9
         },
         {
           "id": "ci41581872",
@@ -3342,7 +3464,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.2
+          "dist_ship_km": 252.4
         },
         {
           "id": "ci41581864",
@@ -3372,7 +3494,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 291.6
+          "dist_ship_km": 254.8
         },
         {
           "id": "ci41581824",
@@ -3402,7 +3524,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.2
+          "dist_ship_km": 253.4
         },
         {
           "id": "ci41581816",
@@ -3432,7 +3554,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.9
+          "dist_ship_km": 253.1
         },
         {
           "id": "ci41581800",
@@ -3462,7 +3584,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.4
+          "dist_ship_km": 251.5
         },
         {
           "id": "ci41581792",
@@ -3492,7 +3614,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 291.1
+          "dist_ship_km": 254.3
         },
         {
           "id": "ci41581784",
@@ -3522,7 +3644,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.2
+          "dist_ship_km": 253.4
         },
         {
           "id": "ci41581768",
@@ -3552,7 +3674,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.8
+          "dist_ship_km": 252.0
         },
         {
           "id": "ci41581752",
@@ -3582,7 +3704,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 292.2
+          "dist_ship_km": 255.3
         },
         {
           "id": "ci41581744",
@@ -3612,7 +3734,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.9
+          "dist_ship_km": 252.1
         },
         {
           "id": "ci41581736",
@@ -3642,7 +3764,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.4
+          "dist_ship_km": 251.6
         },
         {
           "id": "ci41581720",
@@ -3672,7 +3794,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.3
+          "dist_ship_km": 253.5
         },
         {
           "id": "ci41581712",
@@ -3702,7 +3824,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.0
+          "dist_ship_km": 252.2
         },
         {
           "id": "ci41581704",
@@ -3732,7 +3854,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.3
+          "dist_ship_km": 253.5
         },
         {
           "id": "ci41581688",
@@ -3762,7 +3884,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.7
+          "dist_ship_km": 252.9
         },
         {
           "id": "ci41581680",
@@ -3792,7 +3914,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.2
+          "dist_ship_km": 252.4
         },
         {
           "id": "ci41581664",
@@ -3822,7 +3944,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.5
+          "dist_ship_km": 252.7
         },
         {
           "id": "ci41581656",
@@ -3852,7 +3974,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.2
+          "dist_ship_km": 253.4
         },
         {
           "id": "ci41581648",
@@ -3882,7 +4004,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.8
+          "dist_ship_km": 252.0
         },
         {
           "id": "ci41581640",
@@ -3912,7 +4034,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.6
+          "dist_ship_km": 251.8
         },
         {
           "id": "ci41581632",
@@ -3942,7 +4064,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.3
+          "dist_ship_km": 252.5
         },
         {
           "id": "ci41581624",
@@ -3972,7 +4094,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.8
+          "dist_ship_km": 253.0
         },
         {
           "id": "ci41581616",
@@ -4002,7 +4124,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.6
+          "dist_ship_km": 252.8
         },
         {
           "id": "ci41581592",
@@ -4032,7 +4154,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.6
+          "dist_ship_km": 253.7
         },
         {
           "id": "ci41581576",
@@ -4062,7 +4184,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.1
+          "dist_ship_km": 252.3
         },
         {
           "id": "ci41581568",
@@ -4092,7 +4214,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 292.6
+          "dist_ship_km": 255.8
         },
         {
           "id": "ci41581560",
@@ -4122,7 +4244,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.6
+          "dist_ship_km": 252.7
         },
         {
           "id": "ci41581552",
@@ -4152,7 +4274,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.9
+          "dist_ship_km": 252.1
         },
         {
           "id": "ci41581544",
@@ -4182,7 +4304,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.0
+          "dist_ship_km": 252.2
         },
         {
           "id": "ci41581536",
@@ -4212,7 +4334,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.5
+          "dist_ship_km": 251.7
         },
         {
           "id": "ci41581528",
@@ -4242,7 +4364,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.7
+          "dist_ship_km": 251.9
         },
         {
           "id": "ci41581520",
@@ -4272,7 +4394,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.6
+          "dist_ship_km": 252.8
         },
         {
           "id": "ci41581512",
@@ -4302,7 +4424,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.4
+          "dist_ship_km": 252.6
         },
         {
           "id": "ci41581488",
@@ -4332,7 +4454,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.2
+          "dist_ship_km": 252.4
         },
         {
           "id": "ci41581480",
@@ -4362,7 +4484,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.6
+          "dist_ship_km": 251.8
         },
         {
           "id": "ci41581472",
@@ -4392,7 +4514,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.9
+          "dist_ship_km": 252.1
         },
         {
           "id": "ci41581448",
@@ -4422,7 +4544,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.4
+          "dist_ship_km": 252.6
         },
         {
           "id": "ci41581440",
@@ -4452,7 +4574,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.2
+          "dist_ship_km": 252.4
         },
         {
           "id": "ci41581432",
@@ -4482,7 +4604,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.2
+          "dist_ship_km": 252.4
         },
         {
           "id": "ci41581416",
@@ -4512,7 +4634,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.5
+          "dist_ship_km": 252.7
         },
         {
           "id": "ci41581408",
@@ -4542,7 +4664,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.6
+          "dist_ship_km": 253.8
         },
         {
           "id": "ci41581400",
@@ -4572,7 +4694,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.4
+          "dist_ship_km": 252.5
         },
         {
           "id": "ci41581392",
@@ -4602,7 +4724,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.2
+          "dist_ship_km": 252.4
         },
         {
           "id": "ci41581384",
@@ -4632,7 +4754,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.4
+          "dist_ship_km": 251.6
         },
         {
           "id": "ci41581376",
@@ -4662,7 +4784,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.7
+          "dist_ship_km": 251.9
         },
         {
           "id": "ci41581368",
@@ -4692,7 +4814,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.7
+          "dist_ship_km": 253.9
         },
         {
           "id": "ci41581360",
@@ -4722,7 +4844,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.6
+          "dist_ship_km": 253.8
         },
         {
           "id": "ci41581336",
@@ -4752,7 +4874,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.2
+          "dist_ship_km": 252.4
         },
         {
           "id": "ci41581328",
@@ -4782,7 +4904,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.7
+          "dist_ship_km": 252.9
         },
         {
           "id": "ci41581320",
@@ -4812,7 +4934,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.4
+          "dist_ship_km": 252.6
         },
         {
           "id": "ci41581312",
@@ -4842,7 +4964,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.6
+          "dist_ship_km": 253.7
         },
         {
           "id": "ci41581304",
@@ -4872,7 +4994,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.1
+          "dist_ship_km": 253.3
         },
         {
           "id": "ci41581296",
@@ -4902,7 +5024,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.3
+          "dist_ship_km": 253.5
         },
         {
           "id": "ci41581280",
@@ -4932,7 +5054,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.5
+          "dist_ship_km": 251.7
         },
         {
           "id": "ci41581272",
@@ -4962,7 +5084,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.5
+          "dist_ship_km": 252.7
         },
         {
           "id": "ci41581264",
@@ -4992,7 +5114,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 291.5
+          "dist_ship_km": 254.7
         },
         {
           "id": "ci41581248",
@@ -5022,7 +5144,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 291.4
+          "dist_ship_km": 254.6
         },
         {
           "id": "ci41581240",
@@ -5052,7 +5174,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.3
+          "dist_ship_km": 253.5
         },
         {
           "id": "ci41581232",
@@ -5082,7 +5204,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.5
+          "dist_ship_km": 253.7
         },
         {
           "id": "ci41581224",
@@ -5112,7 +5234,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 291.7
+          "dist_ship_km": 254.9
         },
         {
           "id": "ci41581216",
@@ -5142,7 +5264,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.5
+          "dist_ship_km": 251.7
         },
         {
           "id": "ci41581208",
@@ -5172,7 +5294,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.1
+          "dist_ship_km": 253.2
         },
         {
           "id": "ci41581200",
@@ -5202,7 +5324,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 287.4
+          "dist_ship_km": 250.6
         },
         {
           "id": "ci41581192",
@@ -5232,7 +5354,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.8
+          "dist_ship_km": 253.0
         },
         {
           "id": "ci41581184",
@@ -5262,7 +5384,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.5
+          "dist_ship_km": 253.7
         },
         {
           "id": "ci41581176",
@@ -5292,7 +5414,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.7
+          "dist_ship_km": 252.9
         },
         {
           "id": "ci41581168",
@@ -5322,7 +5444,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.7
+          "dist_ship_km": 252.9
         },
         {
           "id": "ci41581160",
@@ -5352,7 +5474,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 287.6
+          "dist_ship_km": 250.8
         },
         {
           "id": "ci10262030",
@@ -5382,7 +5504,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.5
+          "dist_ship_km": 251.6
         },
         {
           "id": "ci41581152",
@@ -5412,7 +5534,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.0
+          "dist_ship_km": 252.2
         },
         {
           "id": "ci41581144",
@@ -5442,7 +5564,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 288.4
+          "dist_ship_km": 251.6
         },
         {
           "id": "ci41581136",
@@ -5472,7 +5594,7 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 289.5
+          "dist_ship_km": 252.7
         },
         {
           "id": "ci41581064",
@@ -5502,11 +5624,16 @@
             33.749,
             -118.277
           ],
-          "dist_ship_km": 290.2
+          "dist_ship_km": 253.4
         }
       ]
     },
     "daily": [
+      {
+        "date": "2026-11-26",
+        "count": 1,
+        "max_mag": 1.74
+      },
       {
         "date": "2026-11-27",
         "count": 7,
@@ -5514,24 +5641,79 @@
       },
       {
         "date": "2026-11-28",
-        "count": 87,
+        "count": 104,
         "max_mag": 5.01
-      },
-      {
-        "date": "2026-11-29",
-        "count": 14,
-        "max_mag": 3.95
       }
     ],
     "all": [
       {
-        "id": "ci41582184",
-        "mag": 2.65,
-        "place": "9 km WSW of Hermosa Beach, CA",
-        "time_ms": 1795926166200,
-        "time_iso": "2026-11-29T04:22:46Z",
-        "lat": 33.8338,
-        "lon": -118.494,
+        "id": "ci41582240",
+        "mag": 3.33,
+        "place": "6 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795928840790,
+        "time_iso": "2026-11-29T05:07:20Z",
+        "lat": 33.8518,
+        "lon": -118.4593,
+        "depth_km": 12.5,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": 3.063,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582240",
+        "dist_family_km": 6.4,
+        "dist_hotel_km": 6.4,
+        "dist_hotel_mi": 4.0,
+        "bearing_from_hotel": "W (267\u00b0)",
+        "dist_port_km": 20.3,
+        "dist_port_mi": 12.6,
+        "dist_route_km": 20.4,
+        "dist_route_mi": 12.7,
+        "closest_route_pt": [
+          33.749,
+          -118.277
+        ],
+        "dist_ship_km": 252.2
+      },
+      {
+        "id": "ci41582232",
+        "mag": 1.81,
+        "place": "6 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795928398540,
+        "time_iso": "2026-11-29T04:59:58Z",
+        "lat": 33.8497,
+        "lon": -118.461,
+        "depth_km": 11.2,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582232",
+        "dist_family_km": 6.5,
+        "dist_hotel_km": 6.5,
+        "dist_hotel_mi": 4.0,
+        "bearing_from_hotel": "W (265\u00b0)",
+        "dist_port_km": 20.3,
+        "dist_port_mi": 12.6,
+        "dist_route_km": 20.4,
+        "dist_route_mi": 12.7,
+        "closest_route_pt": [
+          33.749,
+          -118.277
+        ],
+        "dist_ship_km": 252.0
+      },
+      {
+        "id": "ci41582200",
+        "mag": 2.11,
+        "place": "8 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795926447860,
+        "time_iso": "2026-11-29T04:27:27Z",
+        "lat": 33.839,
+        "lon": -118.4818,
         "depth_km": 13.2,
         "tsunami": 0,
         "felt": null,
@@ -5539,30 +5721,90 @@
         "mmi": null,
         "pager_alert": null,
         "shakealert": false,
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582184",
-        "dist_family_km": 9.8,
-        "dist_hotel_km": 9.8,
-        "dist_hotel_mi": 6.1,
-        "bearing_from_hotel": "WSW (256\u00b0)",
-        "dist_port_km": 22.1,
-        "dist_port_mi": 13.7,
-        "dist_route_km": 22.2,
-        "dist_route_mi": 13.8,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582200",
+        "dist_family_km": 8.6,
+        "dist_hotel_km": 8.6,
+        "dist_hotel_mi": 5.3,
+        "bearing_from_hotel": "WSW (258\u00b0)",
+        "dist_port_km": 21.4,
+        "dist_port_mi": 13.3,
+        "dist_route_km": 21.4,
+        "dist_route_mi": 13.3,
         "closest_route_pt": [
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.4
+        "dist_ship_km": 251.7
+      },
+      {
+        "id": "ci41582192",
+        "mag": 1.87,
+        "place": "3 km ESE of La Habra Heights, CA",
+        "time_ms": 1795926443470,
+        "time_iso": "2026-11-29T04:27:23Z",
+        "lat": 33.9553,
+        "lon": -117.9237,
+        "depth_km": 29.8,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582192",
+        "dist_family_km": 44.5,
+        "dist_hotel_km": 44.5,
+        "dist_hotel_mi": 27.7,
+        "bearing_from_hotel": "ENE (75\u00b0)",
+        "dist_port_km": 39.9,
+        "dist_port_mi": 24.8,
+        "dist_route_km": 39.9,
+        "dist_route_mi": 24.8,
+        "closest_route_pt": [
+          33.749,
+          -118.277
+        ],
+        "dist_ship_km": 247.9
+      },
+      {
+        "id": "ci41582184",
+        "mag": 2.49,
+        "place": "7 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795926166470,
+        "time_iso": "2026-11-29T04:22:46Z",
+        "lat": 33.846,
+        "lon": -118.471,
+        "depth_km": 13.5,
+        "tsunami": 0,
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "pager_alert": null,
+        "shakealert": false,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582184",
+        "dist_family_km": 7.5,
+        "dist_hotel_km": 7.5,
+        "dist_hotel_mi": 4.7,
+        "bearing_from_hotel": "W (262\u00b0)",
+        "dist_port_km": 20.9,
+        "dist_port_mi": 13.0,
+        "dist_route_km": 20.9,
+        "dist_route_mi": 13.0,
+        "closest_route_pt": [
+          33.749,
+          -118.277
+        ],
+        "dist_ship_km": 252.0
       },
       {
         "id": "ci41582176",
         "mag": 2.09,
-        "place": "6 km SW of Manhattan Beach, CA",
-        "time_ms": 1795926144630,
+        "place": "6 km WSW of Hermosa Beach, CA",
+        "time_ms": 1795926144470,
         "time_iso": "2026-11-29T04:22:24Z",
-        "lat": 33.8523,
-        "lon": -118.4688,
-        "depth_km": 10.3,
+        "lat": 33.8457,
+        "lon": -118.4662,
+        "depth_km": 11.4,
         "tsunami": 0,
         "felt": null,
         "cdi": null,
@@ -5570,19 +5812,19 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582176",
-        "dist_family_km": 7.2,
-        "dist_hotel_km": 7.2,
-        "dist_hotel_mi": 4.5,
-        "bearing_from_hotel": "W (267\u00b0)",
-        "dist_port_km": 21.1,
-        "dist_port_mi": 13.1,
-        "dist_route_km": 21.1,
-        "dist_route_mi": 13.1,
+        "dist_family_km": 7.1,
+        "dist_hotel_km": 7.1,
+        "dist_hotel_mi": 4.4,
+        "bearing_from_hotel": "W (261\u00b0)",
+        "dist_port_km": 20.5,
+        "dist_port_mi": 12.7,
+        "dist_route_km": 20.5,
+        "dist_route_mi": 12.7,
         "closest_route_pt": [
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.4
+        "dist_ship_km": 251.8
       },
       {
         "id": "ci41582168",
@@ -5594,10 +5836,10 @@
         "lon": -118.4552,
         "depth_km": 12.3,
         "tsunami": 1,
-        "felt": null,
-        "cdi": null,
-        "mmi": 4.471,
-        "pager_alert": null,
+        "felt": 1460,
+        "cdi": 4.1,
+        "mmi": 4.553,
+        "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582168",
         "dist_family_km": 6.0,
@@ -5612,7 +5854,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.7
+        "dist_ship_km": 251.8
       },
       {
         "id": "ci41582160",
@@ -5642,7 +5884,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.1
+        "dist_ship_km": 251.3
       },
       {
         "id": "ci41582096",
@@ -5672,7 +5914,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 404.4
+        "dist_ship_km": 371.1
       },
       {
         "id": "ci41582088",
@@ -5702,7 +5944,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.2
+        "dist_ship_km": 251.4
       },
       {
         "id": "ci41582080",
@@ -5732,7 +5974,7 @@
           32.03,
           -117.565
         ],
-        "dist_ship_km": 191.1
+        "dist_ship_km": 180.2
       },
       {
         "id": "ci41582072",
@@ -5762,7 +6004,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.2
+        "dist_ship_km": 253.4
       },
       {
         "id": "ci41582064",
@@ -5792,7 +6034,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.9
+        "dist_ship_km": 253.1
       },
       {
         "id": "ci41582056",
@@ -5822,7 +6064,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.7
+        "dist_ship_km": 252.8
       },
       {
         "id": "ci41582048",
@@ -5852,7 +6094,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.1
+        "dist_ship_km": 252.3
       },
       {
         "id": "ci41582032",
@@ -5882,7 +6124,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.2
+        "dist_ship_km": 253.3
       },
       {
         "id": "ci41582024",
@@ -5912,7 +6154,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.9
+        "dist_ship_km": 252.1
       },
       {
         "id": "ci41582008",
@@ -5942,7 +6184,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.6
+        "dist_ship_km": 253.8
       },
       {
         "id": "ci41581984",
@@ -5972,7 +6214,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 291.5
+        "dist_ship_km": 254.6
       },
       {
         "id": "ci41581976",
@@ -6002,7 +6244,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.1
+        "dist_ship_km": 253.3
       },
       {
         "id": "ci41581944",
@@ -6032,7 +6274,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.6
+        "dist_ship_km": 251.8
       },
       {
         "id": "ci41581936",
@@ -6062,7 +6304,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.8
+        "dist_ship_km": 252.0
       },
       {
         "id": "ci41581920",
@@ -6092,7 +6334,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.0
+        "dist_ship_km": 251.2
       },
       {
         "id": "ci41581904",
@@ -6122,7 +6364,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.8
+        "dist_ship_km": 251.9
       },
       {
         "id": "ci41581888",
@@ -6152,7 +6394,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.9
+        "dist_ship_km": 253.1
       },
       {
         "id": "ci41581880",
@@ -6182,7 +6424,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.7
+        "dist_ship_km": 253.9
       },
       {
         "id": "ci41581872",
@@ -6212,7 +6454,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.2
+        "dist_ship_km": 252.4
       },
       {
         "id": "ci41581864",
@@ -6242,7 +6484,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 291.6
+        "dist_ship_km": 254.8
       },
       {
         "id": "ci41581824",
@@ -6272,7 +6514,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.2
+        "dist_ship_km": 253.4
       },
       {
         "id": "ci41581816",
@@ -6302,7 +6544,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.9
+        "dist_ship_km": 253.1
       },
       {
         "id": "ci41581800",
@@ -6332,7 +6574,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.4
+        "dist_ship_km": 251.5
       },
       {
         "id": "ci41581792",
@@ -6362,7 +6604,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 291.1
+        "dist_ship_km": 254.3
       },
       {
         "id": "ci41581784",
@@ -6392,7 +6634,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.2
+        "dist_ship_km": 253.4
       },
       {
         "id": "ci41581768",
@@ -6422,7 +6664,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.8
+        "dist_ship_km": 252.0
       },
       {
         "id": "ci41581752",
@@ -6452,7 +6694,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 292.2
+        "dist_ship_km": 255.3
       },
       {
         "id": "ci41581744",
@@ -6482,7 +6724,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.9
+        "dist_ship_km": 252.1
       },
       {
         "id": "ci41581736",
@@ -6512,7 +6754,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.4
+        "dist_ship_km": 251.6
       },
       {
         "id": "ci41581720",
@@ -6542,7 +6784,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.3
+        "dist_ship_km": 253.5
       },
       {
         "id": "ci41581712",
@@ -6572,7 +6814,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.0
+        "dist_ship_km": 252.2
       },
       {
         "id": "ci41581704",
@@ -6602,7 +6844,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.3
+        "dist_ship_km": 253.5
       },
       {
         "id": "ci41581688",
@@ -6632,7 +6874,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.7
+        "dist_ship_km": 252.9
       },
       {
         "id": "ci41581680",
@@ -6662,7 +6904,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.2
+        "dist_ship_km": 252.4
       },
       {
         "id": "ci41581664",
@@ -6692,7 +6934,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.7
       },
       {
         "id": "ci41581656",
@@ -6722,7 +6964,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.2
+        "dist_ship_km": 253.4
       },
       {
         "id": "ci41581648",
@@ -6752,7 +6994,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.8
+        "dist_ship_km": 252.0
       },
       {
         "id": "ci41581640",
@@ -6782,7 +7024,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.6
+        "dist_ship_km": 251.8
       },
       {
         "id": "ci41581632",
@@ -6812,7 +7054,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.3
+        "dist_ship_km": 252.5
       },
       {
         "id": "ci41581624",
@@ -6842,7 +7084,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.8
+        "dist_ship_km": 253.0
       },
       {
         "id": "ci41581616",
@@ -6872,7 +7114,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.6
+        "dist_ship_km": 252.8
       },
       {
         "id": "ci41581592",
@@ -6902,7 +7144,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.6
+        "dist_ship_km": 253.7
       },
       {
         "id": "ci41581576",
@@ -6932,7 +7174,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.1
+        "dist_ship_km": 252.3
       },
       {
         "id": "ci41581568",
@@ -6962,7 +7204,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 292.6
+        "dist_ship_km": 255.8
       },
       {
         "id": "ci41581560",
@@ -6992,7 +7234,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.6
+        "dist_ship_km": 252.7
       },
       {
         "id": "ci41581552",
@@ -7022,7 +7264,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.9
+        "dist_ship_km": 252.1
       },
       {
         "id": "ci41581544",
@@ -7052,7 +7294,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.0
+        "dist_ship_km": 252.2
       },
       {
         "id": "ci41581536",
@@ -7082,7 +7324,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.5
+        "dist_ship_km": 251.7
       },
       {
         "id": "ci41581528",
@@ -7112,7 +7354,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.7
+        "dist_ship_km": 251.9
       },
       {
         "id": "ci41581520",
@@ -7142,7 +7384,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.6
+        "dist_ship_km": 252.8
       },
       {
         "id": "ci41581512",
@@ -7172,7 +7414,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.4
+        "dist_ship_km": 252.6
       },
       {
         "id": "ci41581488",
@@ -7202,7 +7444,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.2
+        "dist_ship_km": 252.4
       },
       {
         "id": "ci41581480",
@@ -7232,7 +7474,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.6
+        "dist_ship_km": 251.8
       },
       {
         "id": "ci41581472",
@@ -7262,7 +7504,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.9
+        "dist_ship_km": 252.1
       },
       {
         "id": "ci41581448",
@@ -7292,7 +7534,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.4
+        "dist_ship_km": 252.6
       },
       {
         "id": "ci41581440",
@@ -7322,7 +7564,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.2
+        "dist_ship_km": 252.4
       },
       {
         "id": "ci41581432",
@@ -7352,7 +7594,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.2
+        "dist_ship_km": 252.4
       },
       {
         "id": "ci41581424",
@@ -7382,7 +7624,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 468.4
+        "dist_ship_km": 433.4
       },
       {
         "id": "ci41581416",
@@ -7412,7 +7654,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.7
       },
       {
         "id": "ci41581408",
@@ -7442,7 +7684,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.6
+        "dist_ship_km": 253.8
       },
       {
         "id": "ci41581400",
@@ -7472,7 +7714,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.4
+        "dist_ship_km": 252.5
       },
       {
         "id": "ci41581392",
@@ -7502,7 +7744,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.2
+        "dist_ship_km": 252.4
       },
       {
         "id": "ci41581384",
@@ -7532,7 +7774,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.4
+        "dist_ship_km": 251.6
       },
       {
         "id": "ci41581376",
@@ -7562,7 +7804,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.7
+        "dist_ship_km": 251.9
       },
       {
         "id": "ci41581368",
@@ -7592,7 +7834,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.7
+        "dist_ship_km": 253.9
       },
       {
         "id": "ci41581360",
@@ -7622,7 +7864,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.6
+        "dist_ship_km": 253.8
       },
       {
         "id": "ci41581336",
@@ -7652,7 +7894,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.2
+        "dist_ship_km": 252.4
       },
       {
         "id": "ci41581328",
@@ -7682,7 +7924,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.7
+        "dist_ship_km": 252.9
       },
       {
         "id": "ci41581320",
@@ -7712,7 +7954,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.4
+        "dist_ship_km": 252.6
       },
       {
         "id": "ci41581312",
@@ -7742,7 +7984,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.6
+        "dist_ship_km": 253.7
       },
       {
         "id": "ci41581304",
@@ -7772,7 +8014,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.1
+        "dist_ship_km": 253.3
       },
       {
         "id": "ci41581296",
@@ -7802,7 +8044,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.3
+        "dist_ship_km": 253.5
       },
       {
         "id": "ci41581280",
@@ -7832,7 +8074,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.5
+        "dist_ship_km": 251.7
       },
       {
         "id": "ci41581272",
@@ -7862,7 +8104,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.7
       },
       {
         "id": "ci41581264",
@@ -7892,7 +8134,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 291.5
+        "dist_ship_km": 254.7
       },
       {
         "id": "ci41581256",
@@ -7922,7 +8164,7 @@
           33.3,
           -118.45
         ],
-        "dist_ship_km": 235.6
+        "dist_ship_km": 199.2
       },
       {
         "id": "ci41581248",
@@ -7952,7 +8194,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 291.4
+        "dist_ship_km": 254.6
       },
       {
         "id": "ci41581240",
@@ -7982,7 +8224,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.3
+        "dist_ship_km": 253.5
       },
       {
         "id": "ci41581232",
@@ -8012,7 +8254,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.5
+        "dist_ship_km": 253.7
       },
       {
         "id": "ci41581224",
@@ -8042,7 +8284,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 291.7
+        "dist_ship_km": 254.9
       },
       {
         "id": "ci41581216",
@@ -8072,7 +8314,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.5
+        "dist_ship_km": 251.7
       },
       {
         "id": "ci41581208",
@@ -8102,7 +8344,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.1
+        "dist_ship_km": 253.2
       },
       {
         "id": "ci41581200",
@@ -8132,7 +8374,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 287.4
+        "dist_ship_km": 250.6
       },
       {
         "id": "ci41581192",
@@ -8162,7 +8404,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.8
+        "dist_ship_km": 253.0
       },
       {
         "id": "ci41581184",
@@ -8192,7 +8434,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.5
+        "dist_ship_km": 253.7
       },
       {
         "id": "ci41581176",
@@ -8222,7 +8464,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.7
+        "dist_ship_km": 252.9
       },
       {
         "id": "ci41581168",
@@ -8252,7 +8494,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.7
+        "dist_ship_km": 252.9
       },
       {
         "id": "ci41581160",
@@ -8282,7 +8524,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 287.6
+        "dist_ship_km": 250.8
       },
       {
         "id": "ci10262030",
@@ -8312,7 +8554,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.5
+        "dist_ship_km": 251.6
       },
       {
         "id": "ci41581152",
@@ -8342,7 +8584,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.0
+        "dist_ship_km": 252.2
       },
       {
         "id": "ci41581144",
@@ -8372,7 +8614,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 288.4
+        "dist_ship_km": 251.6
       },
       {
         "id": "ci41581136",
@@ -8402,7 +8644,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 289.5
+        "dist_ship_km": 252.7
       },
       {
         "id": "ci41581064",
@@ -8432,7 +8674,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.2
+        "dist_ship_km": 253.4
       },
       {
         "id": "ci41581056",
@@ -8462,7 +8704,7 @@
           32.2,
           -117.65
         ],
-        "dist_ship_km": 183.9
+        "dist_ship_km": 163.7
       },
       {
         "id": "ci41581016",
@@ -8492,7 +8734,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 445.6
+        "dist_ship_km": 408.8
       },
       {
         "id": "ci41581008",
@@ -8522,7 +8764,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 330.6
+        "dist_ship_km": 293.8
       },
       {
         "id": "us6000ue2m",
@@ -8552,7 +8794,7 @@
           23.2,
           -106.42
         ],
-        "dist_ship_km": 1269.6
+        "dist_ship_km": 1279.2
       },
       {
         "id": "ci41580904",
@@ -8582,7 +8824,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 327.0
+        "dist_ship_km": 290.2
       },
       {
         "id": "ci41580888",
@@ -8612,7 +8854,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 409.9
+        "dist_ship_km": 373.5
       },
       {
         "id": "us6000ue0m",
@@ -8642,7 +8884,7 @@
           32.03,
           -117.565
         ],
-        "dist_ship_km": 894.5
+        "dist_ship_km": 891.0
       },
       {
         "id": "ci41580768",
@@ -8672,7 +8914,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 400.7
+        "dist_ship_km": 364.3
       },
       {
         "id": "ci41580744",
@@ -8702,7 +8944,7 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 486.9
+        "dist_ship_km": 451.6
       },
       {
         "id": "tx2026xioxdl",
@@ -8732,7 +8974,7 @@
           23.2,
           -106.42
         ],
-        "dist_ship_km": 1320.6
+        "dist_ship_km": 1330.2
       },
       {
         "id": "ci41580680",
@@ -8762,35 +9004,17 @@
           33.749,
           -118.277
         ],
-        "dist_ship_km": 290.6
+        "dist_ship_km": 258.0
       }
     ],
     "error": null
   },
   "happening_now": [
     {
-      "title": "Could a bigger earthquake follow Manhattan Beach\u2019s 5.0 quake? Experts explain the odds - KTLA",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZVl0ZVY3VVZHUFdMRDJONmlNOXRFblZLNE95T0pEeGtOUWF5Y0s3WEFrYldrd2MySjdOV3lSbTJOLUY4eXU2RHZPejZtR2MwMEFSaVBKbWtyNnRRZjFpR2czM1JCQzV2VVZNdWtnQzV2RzlJZFpxNVljd1FwLXdWVEtIR1BFNXpaTkJ3S0p5Y1NGaElLSGJ4TNIBngFBVV95cUxQclJmVjhJMXdpUjdzYks0TklFcXlEemtNa01ySlFWODJTTHl2anBMS1ZWbnRYbWFnUkxGUXB2Y3Z0ZWFyR3ZSQmtQb2JpSEhRTzI3Q0VKN0RFR0ZibFlOODJTSGh2MnNveGZLNnJiUGtnVWo3UGRTRUFmTXFGeHpVRTRTQnJXY3FkLTh6bUo3MEtuVmRsOG1xa0ZrcmhYUQ?oc=5",
-      "published": "Sat, 28 Nov 2026 23:37:01 GMT",
-      "source": "KTLA"
-    },
-    {
-      "title": "5.0 magnitude earthquake near Manhattan Beach rattles the region - Daily Breeze",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMzZhTTVjQ0hrZlY2dXRQX05YRGdzbkdaczl4djBIZ2pRYXF4SzdMekYxNi1fYVgxaEQ0SkdNSDZqallBNEtjZ3NpWC11cUZzU25kTG9hWW9JN05sSnE1UklyN242MWpmNUFkR3hGb2JrYXZGZjV4QWU3ZDdBaEdEWGItWTN2QTFVdUpZUzB5aWxhSmtjZzRRR2J0ZEZfWWxFRFlN?oc=5",
-      "published": "Sat, 28 Nov 2026 17:54:52 GMT",
-      "source": "Daily Breeze"
-    },
-    {
-      "title": "What caused the Manhattan Beach earthquake? LA's first magnitude 5 since 2014, explained - Nacionale",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaWNxSlRjSVhPbkJlaGFKQjA4MVRYQ1BDMDU1cVcyZXVwNG1xWE13RWxaRzRSZDlXRGs5RS11UG1OZEhpeS0ySWlvYW5qWGZJQ2FjdTBrcFFLdktQZEJOMEZUQUd2TXJPYThUTGJOVGlFTkpXTDhjdFdGUHBSbFVYdDljWExHdFRsTVFVZmZrN3JRMUIxOWh3c2NSd3NBLVNlczNoa3RTejNJZHVrd21oZXVEdjdwbDBrVlVOSjRB?oc=5",
-      "published": "Sat, 28 Nov 2026 19:04:46 GMT",
+      "title": "Are the LA earthquakes connected? Four quakes in four days struck at separate spots - Nacionale",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSGJsYWcwU3FqdHI2MUF0WUxYV1ZaMGJkUF95SUN5dnJRcm4yYjY0eHBsUVZVa0dHaGdFbU5XbDFnMWROVHZucFBPUWtwcEVfWGtUMHl3Nm5TcnZiTjl1RHhGZU0ySGdwN3pVQjVadVNCS1pYd2RNM1JDVV94TDhLRzlDRjZjaXROUzZDeDhEdHYwcER4RGZYZnA4dmhFdk45bjNjdEtwUV9GVVdyV2h3?oc=5",
+      "published": "Mon, 23 Nov 2026 07:40:23 GMT",
       "source": "Nacionale"
-    },
-    {
-      "title": "Manhattan Beach Pier Surf Report, Surf Forecast and Surf Cams - Surfline",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORjlxWnFucXVSQXRsZ00zRDRvaXEzeDBkX2hUN0lNYno5RUJFekJGRVhqcWo1b3NGODVvUXpwTl9oX2REc3JkTjhkLW9uMEdBNTBQWTJRaE5xSlBNeldoQlJZQmVQWWFBdHROQkM5c0o4NXFBUGtsX3JXNkN1TWljZXltTVg5TW9WMFE?oc=5",
-      "published": "Thu, 26 Nov 2026 08:00:00 GMT",
-      "source": "Surfline"
     },
     {
       "title": "Update: Earthquake of 3.2 magnitude reported close to Hermosa Beach, CA on Nov. 22 - Sacramento Bee",
@@ -8799,34 +9023,52 @@
       "source": "Sacramento Bee"
     },
     {
+      "title": "Could a bigger earthquake follow Manhattan Beach\u2019s 5.0 quake? Experts explain the odds - KTLA",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZVl0ZVY3VVZHUFdMRDJONmlNOXRFblZLNE95T0pEeGtOUWF5Y0s3WEFrYldrd2MySjdOV3lSbTJOLUY4eXU2RHZPejZtR2MwMEFSaVBKbWtyNnRRZjFpR2czM1JCQzV2VVZNdWtnQzV2RzlJZFpxNVljd1FwLXdWVEtIR1BFNXpaTkJ3S0p5Y1NGaElLSGJ4TNIBngFBVV95cUxQclJmVjhJMXdpUjdzYks0TklFcXlEemtNa01ySlFWODJTTHl2anBMS1ZWbnRYbWFnUkxGUXB2Y3Z0ZWFyR3ZSQmtQb2JpSEhRTzI3Q0VKN0RFR0ZibFlOODJTSGh2MnNveGZLNnJiUGtnVWo3UGRTRUFmTXFGeHpVRTRTQnJXY3FkLTh6bUo3MEtuVmRsOG1xa0ZrcmhYUQ?oc=5",
+      "published": "Sat, 28 Nov 2026 23:37:01 GMT",
+      "source": "KTLA"
+    },
+    {
+      "title": "Manhattan Beach Pier Surf Report, Surf Forecast and Surf Cams - Surfline",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORjlxWnFucXVSQXRsZ00zRDRvaXEzeDBkX2hUN0lNYno5RUJFekJGRVhqcWo1b3NGODVvUXpwTl9oX2REc3JkTjhkLW9uMEdBNTBQWTJRaE5xSlBNeldoQlJZQmVQWWFBdHROQkM5c0o4NXFBUGtsX3JXNkN1TWljZXltTVg5TW9WMFE?oc=5",
+      "published": "Thu, 26 Nov 2026 08:00:00 GMT",
+      "source": "Surfline"
+    },
+    {
+      "title": "5.0 magnitude earthquake near Manhattan Beach rattles the region - Daily Breeze",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMzZhTTVjQ0hrZlY2dXRQX05YRGdzbkdaczl4djBIZ2pRYXF4SzdMekYxNi1fYVgxaEQ0SkdNSDZqallBNEtjZ3NpWC11cUZzU25kTG9hWW9JN05sSnE1UklyN242MWpmNUFkR3hGb2JrYXZGZjV4QWU3ZDdBaEdEWGItWTN2QTFVdUpZUzB5aWxhSmtjZzRRR2J0ZEZfWWxFRFlN?oc=5",
+      "published": "Sat, 28 Nov 2026 17:54:52 GMT",
+      "source": "Daily Breeze"
+    },
+    {
       "title": "4 Earthquakes In 4 Days Rattle SoCal Coast - Patch",
       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWTdVS1pKX1puRFNVMDF0WGFWbkNxR3AySUVOY1RiVGgtNlZlb3hvV1laZlpBVTNEdDY1b3lnRTlkc2RsbXlFVUNHVWZCOUJMQlU0cGJNMlhfRUZZS05wSDlFRXJpU1ZDcWZMdkRMdlhxenRtWEtLTkJDRC02Nm44aHA0Ti00dngzVXNZ0gGgAUFVX3lxTE5GcTNfcGFTZ1BubXVuY0wtUEhvMEVjNjExT1NXX29ZQmdabEJRbld4ZlVVMU5WQXY5aWI1U3NXYXY3VFRhVmN3cjgzWVBvXzV0SkZ6OFR6Z0x5MlFKNkdiWWUwc2EtOFljUEstMmxCWWp4Z1QxOHA3Mmc4a0EyeldvbUVjU0gzcXFaLU80aFZPT3ljd2kyRVhESzMzaEJuMFM?oc=5",
       "published": "Mon, 23 Nov 2026 16:35:21 GMT",
       "source": "Patch"
     },
     {
-      "title": "Are the LA earthquakes connected? Four quakes in four days struck at separate spots - Nacionale",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSGJsYWcwU3FqdHI2MUF0WUxYV1ZaMGJkUF95SUN5dnJRcm4yYjY0eHBsUVZVa0dHaGdFbU5XbDFnMWROVHZucFBPUWtwcEVfWGtUMHl3Nm5TcnZiTjl1RHhGZU0ySGdwN3pVQjVadVNCS1pYd2RNM1JDVV94TDhLRzlDRjZjaXROUzZDeDhEdHYwcER4RGZYZnA4dmhFdk45bjNjdEtwUV9GVVdyV2h3?oc=5",
-      "published": "Mon, 23 Nov 2026 07:40:23 GMT",
+      "title": "Magnitude 5.0 Earthquake Shakes Southern California Near Manhattan Beach - cwibc.co.id",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9KeXBQWlozalE4M0o2OVpDemRKNWZ5ekZwSEN4V3F2RWNQcGhJWnB5MzJjWnlGOHRHQXVEeVpPMGJuMnVodVFEVG9KNHlYaGcwUjQ3aE1Mbnp0WUtJSUt6ZmM1SElUR0l0bVZrMldfOU1UcHc?oc=5",
+      "published": "Sat, 28 Nov 2026 18:23:00 GMT",
+      "source": "cwibc.co.id"
+    },
+    {
+      "title": "What caused the Manhattan Beach earthquake? LA's first magnitude 5 since 2014, explained - Nacionale",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaWNxSlRjSVhPbkJlaGFKQjA4MVRYQ1BDMDU1cVcyZXVwNG1xWE13RWxaRzRSZDlXRGs5RS11UG1OZEhpeS0ySWlvYW5qWGZJQ2FjdTBrcFFLdktQZEJOMEZUQUd2TXJPYThUTGJOVGlFTkpXTDhjdFdGUHBSbFVYdDljWExHdFRsTVFVZmZrN3JRMUIxOWh3c2NSd3NBLVNlczNoa3RTejNJZHVrd21oZXVEdjdwbDBrVlVOSjRB?oc=5",
+      "published": "Sat, 28 Nov 2026 19:04:46 GMT",
       "source": "Nacionale"
     },
     {
-      "title": "The 25 Best Restaurants In LA's South Bay - Los Angeles - The Infatuation",
-      "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxOeWx4bFJGem9qZ3VXbkFHNVdkOVBVMXNWY0JGVEVLUEpmZnJxdTc5cXZKQmxlemkyRUhlMHZiZnYxa2R0QmNLb0VfaXFjc1hQWU5OeVM5UmJ6ODNYZ3NnZHhYNDY1Z2h0YnJXZGZfTE5RQWxvNTZsT0RpMUplQzBmbHRoNDBhMTR5aWl2TklNWnNwN0JyM1lMUURsNm8zekVrNmcyVkpwaTQ3c2NFYzBTNHZHZWFwWm51VUtZcG1DY0kxZmpDb1RtSTVzRHVYMnMwbmthUEtkbG5TcUkwaWV3MG1rc3hwWS05cnJCbDFWWjhLSGxmU0VtTGtiZTBVcWNrN3VvamlRZXVrWDllUFAyQnpiMXFaLTVjN0pXSFd0SVl4TWYyRzNCTGxmR3JXUW8?oc=5",
-      "published": "Mon, 10 Aug 2026 07:00:00 GMT",
-      "source": "The Infatuation"
+      "title": "Knob Hill Surf Report, Surf Forecast and Surf Cam - Surfline",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAwdHpTQXVuY1hZQ3dEOF9uT0JZOUxiVG5LMEViTVVJWGxUVEloSU5qd0k0LU50aUJVSzIzSEJLNlBJMF9ITVROT2FEWWJ4U21uNVBWcEN6N3BwM0JZMHFZZnFmbXhtNGZfcWEtRDJZT1QwdDlMWlRnT3Fabw?oc=5",
+      "published": "Thu, 26 Nov 2026 18:00:00 GMT",
+      "source": "Surfline"
     },
     {
-      "title": "Stay Out Of The Water At These South Bay Beach Spots - Patch",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQR01PYTdRX2tvR2l2VUFzanBPUTNuTDNDTFN2WlV0bDJKZUhPRkxlYUNudVdhaTBScUhQeUFQbm50NEtMWU1qLU9UdVBWZjNCWmVDelVpWkFkYTI5eURvTzhDd1I3UFFqM3lLT1VKd09OZjNIZWxoNDZTMkRPU0pDT3VPX0JqR0RHSmpDLQ?oc=5",
-      "published": "Thu, 13 Aug 2026 07:00:00 GMT",
-      "source": "Patch"
-    },
-    {
-      "title": "The L.A. TACO Guide to the Best Tacos in the South Bay, Harbor Area, Wilmington, and San Pedro (Mapped) - L.A. Taco",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zRjRaNEJ1eW44eUI4dWt3blNFMXJUWU1ka19vRk9odUZxMjRpS1owOVRqWVFpSTQxajBXWjZkUjA2RzFjUWpEOHdqY1JYZjk5WVR5TDBWbzNZOS1PeG0xajBDdlVVQ2xGZURwRQ?oc=5",
-      "published": "Mon, 01 Nov 2021 07:00:00 GMT",
-      "source": "L.A. Taco"
+      "title": "Magnitude 5.0 Earthquake Shakes Southern California Coast - Limapagi",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1ERnVFdFNMNV9MMWgwbDVkblRDaENSMjFYMDhWT1lNUE5lXzdvU0RIZHFRdGZ4Wk4ydHY1SkdfdkJvMXk5LVpOdnFuTzJ4alpvdng3ZDhaWkN1dF8yeTJMUmQ3QW5hQzV0c2NVVXA2aVdzM2dxMW5uVERic0g?oc=5",
+      "published": "Sat, 28 Nov 2026 18:18:00 GMT",
+      "source": "Limapagi"
     }
   ],
   "history": {
@@ -8974,6 +9216,14 @@
         "lon": -117.24301,
         "sog": 18.8,
         "heading": 338.0
+      },
+      {
+        "collected_at": "2026-11-29T05:26:46Z",
+        "seen_at": "2026-11-29T05:24:48Z",
+        "lat": 31.77337,
+        "lon": -117.38024,
+        "sog": 17.6,
+        "heading": 340.0
       }
     ],
     "snapshots": [
@@ -9156,6 +9406,16 @@
         "wind_mph": 1.4,
         "pressure_hpa": 1010.9,
         "quake_count": 108
+      },
+      {
+        "collected_at": "2026-11-29T05:26:46Z",
+        "trip_day": 2,
+        "temp_f": 59.5,
+        "wave_ft": 3.281,
+        "swell_period_s": 10.1,
+        "wind_mph": 4.7,
+        "pressure_hpa": 1010.4,
+        "quake_count": 112
       }
     ]
   }
