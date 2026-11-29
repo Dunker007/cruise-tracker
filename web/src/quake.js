@@ -186,6 +186,23 @@ export function applyUsgsFeatures(prev, features) {
   return { ...prev, earthquakes: rebuildEarthquakeBlock(merged, refs) };
 }
 
+export function quakeZone(quakes) {
+  const local = (quakes || []).filter(
+    (q) => Number.isFinite(q.lat) && Number.isFinite(q.lon) && haversineKm(HOTEL.lat, HOTEL.lon, q.lat, q.lon) <= 20
+  );
+  if (local.length < 3) return null;
+  const lat = local.reduce((sum, q) => sum + q.lat, 0) / local.length;
+  const lon = local.reduce((sum, q) => sum + q.lon, 0) / local.length;
+  let maxKm = 0;
+  for (const q of local) maxKm = Math.max(maxKm, haversineKm(lat, lon, q.lat, q.lon));
+  return {
+    lat,
+    lon,
+    radiusM: Math.round((maxKm + 0.7) * 1000),
+    count: local.length,
+  };
+}
+
 export function swarmPulse(quakes, nowMs) {
   const local = (quakes || []).filter((q) => (q.dist_hotel_km ?? 999) <= 30);
   const within = (ms) => local.filter((q) => nowMs - (q.time_ms || 0) <= ms && (q.time_ms || 0) <= nowMs);

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
+import { quakeZone } from '../quake.js';
 
 export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybrid' }) {
   const mapElRef = useRef(null);
@@ -253,6 +254,33 @@ export default function TacticalMap({ data, layers, focusTarget, basemap = 'hybr
 
     // 6. USGS Earthquakes + Hotel vs Epicenter vs Port vs Planned Route Geometry
     if (layers.quakes) {
+      const zone = quakeZone(data.earthquakes?.all || []);
+      if (zone) {
+        const ring = L.circle([zone.lat, zone.lon], {
+          radius: zone.radiusM,
+          color: '#ef4444',
+          weight: 2.5,
+          opacity: 0.95,
+          fillColor: '#ef4444',
+          fillOpacity: 0.06,
+        });
+        ring.bindPopup(
+          `<strong>Quake zone</strong><br/>${zone.count} earthquakes inside this circle.<br/>USGS catalog since Nov 27, magnitude 1.5 and up.`
+        );
+        ring.addTo(grp);
+        const northLat = zone.lat + zone.radiusM / 111320;
+        L.marker([northLat, zone.lon], {
+          interactive: false,
+          keyboard: false,
+          icon: L.divIcon({
+            className: 'quake-zone-label',
+            html: `<div><strong>Quake zone</strong><span>${zone.count} inside</span></div>`,
+            iconSize: [112, 32],
+            iconAnchor: [56, 36],
+          }),
+        }).addTo(grp);
+      }
+
       const geom = data.earthquakes?.geometry;
       if (geom?.mainshock && geom?.hotel && geom?.port) {
         const ms = geom.mainshock;

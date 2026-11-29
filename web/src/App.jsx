@@ -25,7 +25,7 @@ import SwarmBoard from './components/SwarmBoard.jsx';
 import BubbleBoard from './components/BubbleBoard.jsx';
 import { DayPics, useTripPics } from './components/TripPics.jsx';
 import { hourLine, itineraryClock } from './hourBand.js';
-import { applyUsgsFeatures, swarmPulse, ageLabel, USGS_CORRIDOR_URL, USGS_LOCAL_URL } from './quake.js';
+import { applyUsgsFeatures, swarmPulse, ageLabel, quakeZone, USGS_CORRIDOR_URL, USGS_LOCAL_URL } from './quake.js';
 
 const WMO_MAP = {
   0: 'Clear Sky',
@@ -642,6 +642,17 @@ export default function App() {
               </span>
               <div>Quake M1.8–2.9<small>Minor</small></div>
             </div>
+            {quakeZone(data.earthquakes?.all || []) ? (
+              <div className="legend-item">
+                <span className="leg-swatch">
+                  <span style={{ width: 14, height: 14, borderRadius: '50%', border: '2px solid #ef4444', background: 'rgba(239,68,68,0.12)' }} />
+                </span>
+                <div>
+                  Quake zone
+                  <small>{quakeZone(data.earthquakes?.all || []).count} inside · USGS since Nov 27</small>
+                </div>
+              </div>
+            ) : null}
             <div className="legend-item">
               <span className="leg-swatch">
                 <span style={{ width: 13, height: 13, borderRadius: '50%', background: 'rgba(239,68,68,0.18)', border: '2px dashed #ef4444' }} />
