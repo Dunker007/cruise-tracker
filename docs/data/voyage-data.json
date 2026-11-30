@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T06:07:01Z",
+  "generated_at": "2026-11-30T06:22:01Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Voyage",
@@ -19,8 +19,8 @@
     },
     "family_mode": "ship-ais",
     "family_coords": {
-      "lat": 32.46978,
-      "lon": -117.68251
+      "lat": 32.42142,
+      "lon": -117.6656
     },
     "ship_to_family_km": 0.0,
     "itinerary": [
@@ -365,26 +365,26 @@
       "pavlus": "https://pavlus.com/ship-tracker/norwegian-cruise-line/"
     },
     "ais": {
-      "lat": 32.46978,
-      "lon": -117.68251,
-      "sog": 18.6,
-      "cog": 164.3,
-      "heading": 164,
+      "lat": 32.42142,
+      "lon": -117.6656,
+      "sog": 18.4,
+      "cog": 159.6,
+      "heading": 159,
       "destination": "MX CSL",
       "eta": "12-01 17:15",
-      "seen": "2026-11-30T06:06:50Z",
-      "source": "aisstream",
+      "seen": "2026-11-30T06:16:41Z",
+      "source": "aishub",
       "status": "live"
     },
     "bridge_cam": {
       "status": "ok",
       "new_frame": true,
-      "sha256": "2fad1b9073bf",
-      "bytes": 99273,
+      "sha256": "f6c222f0fc43",
+      "bytes": 97793,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261130_060701"
+      "captured_at": "20261130_062201"
     },
-    "cam_frame_count": 43,
+    "cam_frame_count": 44,
     "cam_timelapse": [
       {
         "file": "./cam/frames/encore_20261129_230002.jpg",
@@ -557,6 +557,10 @@
       {
         "file": "./cam/frames/encore_20261130_060701.jpg",
         "label": "2026-11-30 06:07 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261130_062201.jpg",
+        "label": "2026-11-30 06:22 UTC"
       }
     ],
     "cam_timelapse_inbound": [
@@ -1103,27 +1107,27 @@
     ],
     "cruise_start_utc": "2026-11-29T23:00:00Z",
     "weather": {
-      "time": "2026-11-29T22:00",
+      "time": "2026-11-29T22:15",
       "interval": 900,
-      "temperature_2m": 67.6,
+      "temperature_2m": 67.4,
       "relative_humidity_2m": 80,
-      "apparent_temperature": 67.0,
+      "apparent_temperature": 66.7,
       "is_day": 0,
       "precipitation": 0.0,
       "weather_code": 1,
-      "cloud_cover": 25,
-      "surface_pressure": 1017.0,
-      "wind_speed_10m": 10.7,
-      "wind_direction_10m": 269,
+      "cloud_cover": 30,
+      "surface_pressure": 1016.8,
+      "wind_speed_10m": 10.6,
+      "wind_direction_10m": 266,
       "wind_gusts_10m": 10.7
     },
     "marine": {
-      "time": "2026-11-29T22:00",
+      "time": "2026-11-29T22:15",
       "interval": 900,
-      "wave_height": 4.79,
+      "wave_height": 4.724,
       "wave_direction": 267,
-      "wave_period": 11.1,
-      "swell_wave_height": 3.74,
+      "wave_period": 11.15,
+      "swell_wave_height": 3.675,
       "swell_wave_direction": 282,
       "swell_wave_period": 10.25,
       "sea_surface_temperature": 23.4,
@@ -1226,27 +1230,27 @@
   ],
   "family_conditions": {
     "weather": {
-      "time": "2026-11-29T22:00",
+      "time": "2026-11-29T22:15",
       "interval": 900,
-      "temperature_2m": 67.6,
+      "temperature_2m": 67.4,
       "relative_humidity_2m": 80,
-      "apparent_temperature": 67.0,
+      "apparent_temperature": 66.7,
       "is_day": 0,
       "precipitation": 0.0,
       "weather_code": 1,
-      "cloud_cover": 25,
-      "surface_pressure": 1017.0,
-      "wind_speed_10m": 10.7,
-      "wind_direction_10m": 269,
+      "cloud_cover": 30,
+      "surface_pressure": 1016.8,
+      "wind_speed_10m": 10.6,
+      "wind_direction_10m": 266,
       "wind_gusts_10m": 10.7
     },
     "marine": {
-      "time": "2026-11-29T22:00",
+      "time": "2026-11-29T22:15",
       "interval": 900,
-      "wave_height": 4.79,
+      "wave_height": 4.724,
       "wave_direction": 267,
-      "wave_period": 11.1,
-      "swell_wave_height": 3.74,
+      "wave_period": 11.15,
+      "swell_wave_height": 3.675,
       "swell_wave_direction": 282,
       "swell_wave_period": 10.25,
       "sea_surface_temperature": 23.4,
@@ -1262,18 +1266,18 @@
         "2026-12-03"
       ],
       "temperature_2m_max": [
-        69.7,
-        69.0,
+        69.6,
+        68.9,
         69.3,
         68.2,
         67.5
       ],
       "temperature_2m_min": [
-        64.1,
-        66.3,
+        64.5,
+        66.5,
         59.5,
-        63.3,
-        64.5
+        63.2,
+        64.2
       ],
       "sunrise": [
         "2026-11-29T06:32",
@@ -1286,27 +1290,27 @@
         "2026-11-29T16:45",
         "2026-11-30T16:45",
         "2026-12-01T16:45",
-        "2026-12-02T16:44",
+        "2026-12-02T16:45",
         "2026-12-03T16:44"
       ],
       "uv_index_max": [
-        4.25,
-        2.6,
+        4.3,
         4.05,
         4.05,
-        3.0
+        4.05,
+        3.5
       ],
       "precipitation_probability_max": [
         4,
-        34,
+        37,
         100,
-        96,
+        97,
         20
       ],
       "weather_code": [
         3,
         65,
-        82,
+        81,
         95,
         51
       ]
@@ -1321,29 +1325,29 @@
       "tz": "America/Los_Angeles",
       "day": "Day 2 (Nov 28)",
       "weather": {
-        "time": "2026-11-29T22:00",
+        "time": "2026-11-29T22:15",
         "interval": 900,
-        "temperature_2m": 65.7,
+        "temperature_2m": 65.2,
         "relative_humidity_2m": 81,
-        "apparent_temperature": 67.4,
+        "apparent_temperature": 66.7,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 2,
-        "cloud_cover": 71,
-        "surface_pressure": 1012.7,
-        "wind_speed_10m": 3.7,
-        "wind_direction_10m": 240,
-        "wind_gusts_10m": 4.9
+        "cloud_cover": 75,
+        "surface_pressure": 1012.6,
+        "wind_speed_10m": 3.9,
+        "wind_direction_10m": 233,
+        "wind_gusts_10m": 5.1
       },
       "marine": {
-        "time": "2026-11-29T22:00",
+        "time": "2026-11-29T22:15",
         "interval": 900,
         "wave_height": 2.887,
         "wave_direction": 252,
         "wave_period": 10.85,
         "swell_wave_height": 2.362,
         "swell_wave_direction": 267,
-        "swell_wave_period": 9.2,
+        "swell_wave_period": 9.15,
         "sea_surface_temperature": 22.6,
         "sea_surface_temp_c": 22.6,
         "sea_surface_temp_f": 72.7
@@ -1415,29 +1419,29 @@
       "tz": "America/Los_Angeles",
       "day": "Day 3 & 10 (Nov 29 / Dec 6)",
       "weather": {
-        "time": "2026-11-29T22:00",
+        "time": "2026-11-29T22:15",
         "interval": 900,
-        "temperature_2m": 66.6,
+        "temperature_2m": 66.5,
         "relative_humidity_2m": 79,
-        "apparent_temperature": 68.6,
+        "apparent_temperature": 68.5,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 3,
         "cloud_cover": 100,
-        "surface_pressure": 1016.0,
+        "surface_pressure": 1015.9,
         "wind_speed_10m": 3.1,
         "wind_direction_10m": 261,
-        "wind_gusts_10m": 7.8
+        "wind_gusts_10m": 7.6
       },
       "marine": {
-        "time": "2026-11-29T22:00",
+        "time": "2026-11-29T22:15",
         "interval": 900,
         "wave_height": 3.084,
         "wave_direction": 258,
         "wave_period": 10.55,
         "swell_wave_height": 2.559,
         "swell_wave_direction": 271,
-        "swell_wave_period": 9.35,
+        "swell_wave_period": 9.3,
         "sea_surface_temperature": 22.6,
         "sea_surface_temp_c": 22.6,
         "sea_surface_temp_f": 72.7
@@ -1509,22 +1513,22 @@
       "tz": "America/Mazatlan",
       "day": "Day 5 (Dec 1)",
       "weather": {
-        "time": "2026-11-29T23:00",
+        "time": "2026-11-29T23:15",
         "interval": 900,
-        "temperature_2m": 71.3,
+        "temperature_2m": 71.2,
         "relative_humidity_2m": 83,
-        "apparent_temperature": 75.9,
+        "apparent_temperature": 75.6,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 0,
         "surface_pressure": 1014.7,
-        "wind_speed_10m": 3.1,
-        "wind_direction_10m": 358,
+        "wind_speed_10m": 3.3,
+        "wind_direction_10m": 356,
         "wind_gusts_10m": 6.7
       },
       "marine": {
-        "time": "2026-11-29T23:00",
+        "time": "2026-11-29T23:15",
         "interval": 900,
         "wave_height": 5.774,
         "wave_direction": 258,
@@ -1603,22 +1607,22 @@
       "tz": "America/Mazatlan",
       "day": "Day 6 (Dec 2)",
       "weather": {
-        "time": "2026-11-29T23:00",
+        "time": "2026-11-29T23:15",
         "interval": 900,
-        "temperature_2m": 72.0,
-        "relative_humidity_2m": 76,
-        "apparent_temperature": 75.3,
+        "temperature_2m": 71.6,
+        "relative_humidity_2m": 77,
+        "apparent_temperature": 75.1,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 0,
         "surface_pressure": 1012.5,
-        "wind_speed_10m": 4.3,
+        "wind_speed_10m": 3.9,
         "wind_direction_10m": 358,
-        "wind_gusts_10m": 9.4
+        "wind_gusts_10m": 8.9
       },
       "marine": {
-        "time": "2026-11-29T23:00",
+        "time": "2026-11-29T23:15",
         "interval": 900,
         "wave_height": 2.953,
         "wave_direction": 217,
@@ -1697,22 +1701,22 @@
       "tz": "America/Mexico_City",
       "day": "Day 7 (Dec 3)",
       "weather": {
-        "time": "2026-11-30T00:00",
+        "time": "2026-11-30T00:15",
         "interval": 900,
-        "temperature_2m": 70.5,
-        "relative_humidity_2m": 82,
-        "apparent_temperature": 74.5,
+        "temperature_2m": 70.4,
+        "relative_humidity_2m": 81,
+        "apparent_temperature": 74.1,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 45,
-        "cloud_cover": 23,
+        "cloud_cover": 22,
         "surface_pressure": 1013.1,
-        "wind_speed_10m": 3.2,
-        "wind_direction_10m": 61,
-        "wind_gusts_10m": 5.8
+        "wind_speed_10m": 3.5,
+        "wind_direction_10m": 57,
+        "wind_gusts_10m": 6.3
       },
       "marine": {
-        "time": "2026-11-30T00:00",
+        "time": "2026-11-30T00:15",
         "interval": 900,
         "wave_height": 2.559,
         "wave_direction": 279,
@@ -1791,11 +1795,11 @@
       "lat": 33.855,
       "lon": -118.633,
       "status": "live",
-      "observed_utc": "2026-11-30T05:26Z",
+      "observed_utc": "2026-11-30T05:56Z",
       "wave_m": 0.9,
       "wave_ft": 3.0,
-      "dominant_period_s": 14.0,
-      "mean_wave_dir": 243,
+      "dominant_period_s": 15.0,
+      "mean_wave_dir": 229,
       "water_temp_c": 22.6,
       "water_temp_f": 72.7
     },
@@ -1805,11 +1809,11 @@
       "lat": 33.618,
       "lon": -118.317,
       "status": "live",
-      "observed_utc": "2026-11-30T05:26Z",
+      "observed_utc": "2026-11-30T05:56Z",
       "wave_m": 1.0,
       "wave_ft": 3.3,
-      "dominant_period_s": 13.0,
-      "mean_wave_dir": 257,
+      "dominant_period_s": 12.0,
+      "mean_wave_dir": 263,
       "water_temp_c": 22.6,
       "water_temp_f": 72.7
     },
@@ -1819,7 +1823,7 @@
       "lat": 32.499,
       "lon": -118.052,
       "status": "live",
-      "observed_utc": "2026-11-30T05:10Z",
+      "observed_utc": "2026-11-30T05:40Z",
       "wave_m": null,
       "wave_ft": null,
       "dominant_period_s": null,
@@ -1833,11 +1837,11 @@
       "lat": 32.53,
       "lon": -117.431,
       "status": "live",
-      "observed_utc": "2026-11-30T04:56Z",
-      "wave_m": 1.0,
-      "wave_ft": 3.3,
-      "dominant_period_s": 15.0,
-      "mean_wave_dir": 242,
+      "observed_utc": "2026-11-30T05:56Z",
+      "wave_m": 1.1,
+      "wave_ft": 3.6,
+      "dominant_period_s": 13.0,
+      "mean_wave_dir": 235,
       "water_temp_c": 22.9,
       "water_temp_f": 73.2
     }
@@ -1849,8 +1853,8 @@
         "name": "Los Angeles Outer Harbor (San Pedro)",
         "lat": 33.72,
         "lon": -118.272,
-        "water_level_ft": 1.882,
-        "observed_utc": "2026-11-30 06:00",
+        "water_level_ft": 2.088,
+        "observed_utc": "2026-11-30 06:12",
         "status": "live"
       },
       {
@@ -1858,8 +1862,8 @@
         "name": "Santa Monica Pier (Near Hermosa)",
         "lat": 34.0083,
         "lon": -118.5,
-        "water_level_ft": 1.768,
-        "observed_utc": "2026-11-30 06:00",
+        "water_level_ft": 1.959,
+        "observed_utc": "2026-11-30 06:12",
         "status": "live"
       },
       {
@@ -1867,8 +1871,8 @@
         "name": "San Diego Bay",
         "lat": 32.7142,
         "lon": -117.1736,
-        "water_level_ft": 2.292,
-        "observed_utc": "2026-11-30 06:00",
+        "water_level_ft": 2.483,
+        "observed_utc": "2026-11-30 06:12",
         "status": "live"
       }
     ],
@@ -2054,9 +2058,9 @@
   },
   "radar": {
     "host": "https://tilecache.rainviewer.com",
-    "path": "/v2/radar/9d53e392c29b",
-    "time": 1796018400,
-    "tile_url": "https://tilecache.rainviewer.com/v2/radar/9d53e392c29b/256/{z}/{x}/{y}/2/1_1.png"
+    "path": "/v2/radar/5542f0463b79",
+    "time": 1796019600,
+    "tile_url": "https://tilecache.rainviewer.com/v2/radar/5542f0463b79/256/{z}/{x}/{y}/2/1_1.png"
   },
   "predictive_path": [
     {
@@ -2235,13 +2239,13 @@
         "lon": -118.4598,
         "depth_km": 12.8,
         "tsunami": 1,
-        "felt": 28932,
+        "felt": 28936,
         "cdi": 5.6,
         "mmi": 5.277,
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
-        "dist_family_km": 170.4,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -2253,7 +2257,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41581512",
@@ -2271,7 +2275,7 @@
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581512",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.8,
         "dist_hotel_km": 7.4,
         "dist_hotel_mi": 4.6,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -2283,7 +2287,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.8
       },
       {
         "id": "ci41581824",
@@ -2301,7 +2305,7 @@
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581824",
-        "dist_family_km": 171.1,
+        "dist_family_km": 176.7,
         "dist_hotel_km": 7.8,
         "dist_hotel_mi": 4.8,
         "bearing_from_hotel": "W (273\u00b0)",
@@ -2313,7 +2317,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.1
+        "dist_ship_km": 176.7
       },
       {
         "id": "ci41582168",
@@ -2331,7 +2335,7 @@
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582168",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.0,
         "dist_hotel_mi": 3.7,
         "bearing_from_hotel": "W (265\u00b0)",
@@ -2343,7 +2347,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41581864",
@@ -2361,7 +2365,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581864",
-        "dist_family_km": 172.5,
+        "dist_family_km": 178.1,
         "dist_hotel_km": 9.6,
         "dist_hotel_mi": 6.0,
         "bearing_from_hotel": "W (277\u00b0)",
@@ -2373,7 +2377,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.5
+        "dist_ship_km": 178.1
       },
       {
         "id": "ci41581448",
@@ -2391,7 +2395,7 @@
         "pager_alert": null,
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581448",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.8,
         "dist_hotel_km": 6.9,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -2403,7 +2407,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.8
       },
       {
         "id": "ci41581376",
@@ -2421,7 +2425,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581376",
-        "dist_family_km": 169.6,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -2433,7 +2437,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.6
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41581272",
@@ -2451,7 +2455,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581272",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -2463,7 +2467,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41583048",
@@ -2481,7 +2485,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583048",
-        "dist_family_km": 170.0,
+        "dist_family_km": 175.6,
         "dist_hotel_km": 8.4,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (262\u00b0)",
@@ -2493,7 +2497,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.0
+        "dist_ship_km": 175.6
       },
       {
         "id": "ci41581976",
@@ -2511,7 +2515,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581976",
-        "dist_family_km": 171.0,
+        "dist_family_km": 176.5,
         "dist_hotel_km": 7.0,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "W (275\u00b0)",
@@ -2523,7 +2527,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.0
+        "dist_ship_km": 176.5
       },
       {
         "id": "ci41581520",
@@ -2541,7 +2545,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581520",
-        "dist_family_km": 170.6,
+        "dist_family_km": 176.1,
         "dist_hotel_km": 9.2,
         "dist_hotel_mi": 5.7,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -2553,7 +2557,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.6
+        "dist_ship_km": 176.1
       },
       {
         "id": "ci41582240",
@@ -2571,7 +2575,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582240",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -2583,7 +2587,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.4
       },
       {
         "id": "us6000ue0m",
@@ -2601,7 +2605,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue0m",
-        "dist_family_km": 887.7,
+        "dist_family_km": 888.1,
         "dist_hotel_km": 912.2,
         "dist_hotel_mi": 566.8,
         "bearing_from_hotel": "E (80\u00b0)",
@@ -2613,7 +2617,7 @@
           31.817,
           -117.317
         ],
-        "dist_ship_km": 887.7
+        "dist_ship_km": 888.1
       },
       {
         "id": "tx2026xnbtiv",
@@ -2631,7 +2635,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xnbtiv",
-        "dist_family_km": 1287.8,
+        "dist_family_km": 1286.2,
         "dist_hotel_km": 1364.2,
         "dist_hotel_mi": 847.7,
         "bearing_from_hotel": "E (97\u00b0)",
@@ -2643,7 +2647,7 @@
           23.194,
           -106.421
         ],
-        "dist_ship_km": 1287.8
+        "dist_ship_km": 1286.2
       },
       {
         "id": "ci41582416",
@@ -2661,7 +2665,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582416",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 5.9,
         "dist_hotel_mi": 3.7,
         "bearing_from_hotel": "W (273\u00b0)",
@@ -2673,7 +2677,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41582824",
@@ -2691,7 +2695,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582824",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.6,
         "dist_hotel_mi": 4.1,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -2703,7 +2707,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41581392",
@@ -2721,7 +2725,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581392",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.7,
         "dist_hotel_km": 8.4,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -2733,7 +2737,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.7
       },
       {
         "id": "ci41582024",
@@ -2751,7 +2755,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582024",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.3,
         "dist_hotel_km": 5.5,
         "dist_hotel_mi": 3.4,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -2763,7 +2767,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.3
       },
       {
         "id": "ci41580744",
@@ -2781,7 +2785,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580744",
-        "dist_family_km": 373.4,
+        "dist_family_km": 378.7,
         "dist_hotel_km": 229.0,
         "dist_hotel_mi": 142.3,
         "bearing_from_hotel": "NNE (17\u00b0)",
@@ -2793,7 +2797,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 373.4
+        "dist_ship_km": 378.7
       },
       {
         "id": "ci41581736",
@@ -2811,7 +2815,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581736",
-        "dist_family_km": 169.3,
+        "dist_family_km": 174.8,
         "dist_hotel_km": 6.3,
         "dist_hotel_mi": 3.9,
         "bearing_from_hotel": "W (261\u00b0)",
@@ -2823,7 +2827,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.3
+        "dist_ship_km": 174.8
       }
     ],
     "nearest": [
@@ -2843,7 +2847,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582024",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.3,
         "dist_hotel_km": 5.5,
         "dist_hotel_mi": 3.4,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -2855,7 +2859,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.3
       },
       {
         "id": "ci41582352",
@@ -2873,7 +2877,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582352",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 5.6,
         "dist_hotel_mi": 3.5,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -2885,7 +2889,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41582416",
@@ -2903,7 +2907,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582416",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 5.9,
         "dist_hotel_mi": 3.7,
         "bearing_from_hotel": "W (273\u00b0)",
@@ -2915,7 +2919,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41582168",
@@ -2933,7 +2937,7 @@
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582168",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.0,
         "dist_hotel_mi": 3.7,
         "bearing_from_hotel": "W (265\u00b0)",
@@ -2945,7 +2949,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41582808",
@@ -2963,7 +2967,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582808",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.0,
         "dist_hotel_km": 6.1,
         "dist_hotel_mi": 3.8,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -2975,7 +2979,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.0
       },
       {
         "id": "ci41581736",
@@ -2993,7 +2997,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581736",
-        "dist_family_km": 169.3,
+        "dist_family_km": 174.8,
         "dist_hotel_km": 6.3,
         "dist_hotel_mi": 3.9,
         "bearing_from_hotel": "W (261\u00b0)",
@@ -3005,7 +3009,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.3
+        "dist_ship_km": 174.8
       },
       {
         "id": "ci41582288",
@@ -3023,7 +3027,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582288",
-        "dist_family_km": 170.8,
+        "dist_family_km": 176.4,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (276\u00b0)",
@@ -3035,7 +3039,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.8
+        "dist_ship_km": 176.4
       },
       {
         "id": "ci41582240",
@@ -3053,7 +3057,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582240",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -3065,7 +3069,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41581544",
@@ -3083,7 +3087,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581544",
-        "dist_family_km": 169.9,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -3095,7 +3099,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.9
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41581272",
@@ -3113,7 +3117,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581272",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -3125,7 +3129,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41581136",
@@ -3137,13 +3141,13 @@
         "lon": -118.4598,
         "depth_km": 12.8,
         "tsunami": 1,
-        "felt": 28932,
+        "felt": 28936,
         "cdi": 5.6,
         "mmi": 5.277,
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
-        "dist_family_km": 170.4,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -3155,7 +3159,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41582664",
@@ -3173,7 +3177,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582664",
-        "dist_family_km": 169.9,
+        "dist_family_km": 175.5,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -3185,7 +3189,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.9
+        "dist_ship_km": 175.5
       },
       {
         "id": "ci41582232",
@@ -3203,7 +3207,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582232",
-        "dist_family_km": 169.7,
+        "dist_family_km": 175.2,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (265\u00b0)",
@@ -3215,7 +3219,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.7
+        "dist_ship_km": 175.2
       },
       {
         "id": "ci41581784",
@@ -3233,7 +3237,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581784",
-        "dist_family_km": 171.1,
+        "dist_family_km": 176.6,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (278\u00b0)",
@@ -3245,7 +3249,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.1
+        "dist_ship_km": 176.6
       },
       {
         "id": "ci41581376",
@@ -3263,7 +3267,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581376",
-        "dist_family_km": 169.6,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -3275,7 +3279,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.6
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41581312",
@@ -3293,7 +3297,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581312",
-        "dist_family_km": 171.4,
+        "dist_family_km": 176.9,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "WNW (282\u00b0)",
@@ -3305,7 +3309,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.4
+        "dist_ship_km": 176.9
       },
       {
         "id": "ci41582824",
@@ -3323,7 +3327,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582824",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.6,
         "dist_hotel_mi": 4.1,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -3335,7 +3339,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41582544",
@@ -3353,7 +3357,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582544",
-        "dist_family_km": 169.9,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 6.6,
         "dist_hotel_mi": 4.1,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -3365,7 +3369,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.9
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41582912",
@@ -3383,7 +3387,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582912",
-        "dist_family_km": 170.4,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.7,
         "dist_hotel_mi": 4.2,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -3395,7 +3399,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41582856",
@@ -3413,7 +3417,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582856",
-        "dist_family_km": 169.6,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.7,
         "dist_hotel_mi": 4.2,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -3425,7 +3429,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.6
+        "dist_ship_km": 175.1
       }
     ],
     "geometry": {
@@ -3439,13 +3443,13 @@
         "lon": -118.4598,
         "depth_km": 12.8,
         "tsunami": 1,
-        "felt": 28932,
+        "felt": 28936,
         "cdi": 5.6,
         "mmi": 5.277,
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
-        "dist_family_km": 170.4,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -3457,7 +3461,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 175.9
       },
       "hotel": {
         "name": "Holiday Inn Express Hermosa Beach",
@@ -3487,13 +3491,13 @@
           "lon": -118.4842,
           "depth_km": 13.4,
           "tsunami": 0,
-          "felt": 6,
-          "cdi": 0,
+          "felt": 9,
+          "cdi": 2,
           "mmi": null,
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583144",
-          "dist_family_km": 170.8,
+          "dist_family_km": 176.4,
           "dist_hotel_km": 8.6,
           "dist_hotel_mi": 5.3,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -3505,7 +3509,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.8
+          "dist_ship_km": 176.4
         },
         {
           "id": "ci41583096",
@@ -3523,7 +3527,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583096",
-          "dist_family_km": 170.2,
+          "dist_family_km": 175.7,
           "dist_hotel_km": 7.2,
           "dist_hotel_mi": 4.5,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -3535,7 +3539,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.2
+          "dist_ship_km": 175.7
         },
         {
           "id": "ci41583088",
@@ -3553,7 +3557,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583088",
-          "dist_family_km": 170.5,
+          "dist_family_km": 176.0,
           "dist_hotel_km": 9.6,
           "dist_hotel_mi": 6.0,
           "bearing_from_hotel": "W (263\u00b0)",
@@ -3565,7 +3569,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.5
+          "dist_ship_km": 176.0
         },
         {
           "id": "ci41583064",
@@ -3583,7 +3587,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583064",
-          "dist_family_km": 170.8,
+          "dist_family_km": 176.4,
           "dist_hotel_km": 9.1,
           "dist_hotel_mi": 5.7,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -3595,7 +3599,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.8
+          "dist_ship_km": 176.4
         },
         {
           "id": "ci41583048",
@@ -3613,7 +3617,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583048",
-          "dist_family_km": 170.0,
+          "dist_family_km": 175.6,
           "dist_hotel_km": 8.4,
           "dist_hotel_mi": 5.2,
           "bearing_from_hotel": "W (262\u00b0)",
@@ -3625,7 +3629,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.0
+          "dist_ship_km": 175.6
         },
         {
           "id": "ci41583024",
@@ -3643,7 +3647,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583024",
-          "dist_family_km": 171.3,
+          "dist_family_km": 176.9,
           "dist_hotel_km": 8.1,
           "dist_hotel_mi": 5.0,
           "bearing_from_hotel": "W (273\u00b0)",
@@ -3655,7 +3659,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.3
+          "dist_ship_km": 176.9
         },
         {
           "id": "ci41582960",
@@ -3673,7 +3677,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582960",
-          "dist_family_km": 170.7,
+          "dist_family_km": 176.2,
           "dist_hotel_km": 8.6,
           "dist_hotel_mi": 5.3,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -3685,7 +3689,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.7
+          "dist_ship_km": 176.2
         },
         {
           "id": "ci41582912",
@@ -3703,7 +3707,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582912",
-          "dist_family_km": 170.4,
+          "dist_family_km": 175.9,
           "dist_hotel_km": 6.7,
           "dist_hotel_mi": 4.2,
           "bearing_from_hotel": "W (270\u00b0)",
@@ -3715,7 +3719,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.4
+          "dist_ship_km": 175.9
         },
         {
           "id": "ci41582904",
@@ -3733,7 +3737,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582904",
-          "dist_family_km": 170.7,
+          "dist_family_km": 176.3,
           "dist_hotel_km": 8.0,
           "dist_hotel_mi": 5.0,
           "bearing_from_hotel": "W (268\u00b0)",
@@ -3745,7 +3749,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.7
+          "dist_ship_km": 176.3
         },
         {
           "id": "ci41582856",
@@ -3763,7 +3767,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582856",
-          "dist_family_km": 169.6,
+          "dist_family_km": 175.1,
           "dist_hotel_km": 6.7,
           "dist_hotel_mi": 4.2,
           "bearing_from_hotel": "W (263\u00b0)",
@@ -3775,7 +3779,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.6
+          "dist_ship_km": 175.1
         },
         {
           "id": "ci41582824",
@@ -3793,7 +3797,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582824",
-          "dist_family_km": 169.5,
+          "dist_family_km": 175.1,
           "dist_hotel_km": 6.6,
           "dist_hotel_mi": 4.1,
           "bearing_from_hotel": "W (263\u00b0)",
@@ -3805,7 +3809,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.5
+          "dist_ship_km": 175.1
         },
         {
           "id": "ci41582808",
@@ -3823,7 +3827,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582808",
-          "dist_family_km": 169.5,
+          "dist_family_km": 175.0,
           "dist_hotel_km": 6.1,
           "dist_hotel_mi": 3.8,
           "bearing_from_hotel": "W (264\u00b0)",
@@ -3835,7 +3839,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.5
+          "dist_ship_km": 175.0
         },
         {
           "id": "ci41582792",
@@ -3853,7 +3857,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582792",
-          "dist_family_km": 172.6,
+          "dist_family_km": 178.1,
           "dist_hotel_km": 9.3,
           "dist_hotel_mi": 5.8,
           "bearing_from_hotel": "W (278\u00b0)",
@@ -3865,7 +3869,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 172.6
+          "dist_ship_km": 178.1
         },
         {
           "id": "ci41582664",
@@ -3883,7 +3887,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582664",
-          "dist_family_km": 169.9,
+          "dist_family_km": 175.5,
           "dist_hotel_km": 6.5,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -3895,7 +3899,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.9
+          "dist_ship_km": 175.5
         },
         {
           "id": "ci41582608",
@@ -3913,7 +3917,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582608",
-          "dist_family_km": 171.7,
+          "dist_family_km": 177.2,
           "dist_hotel_km": 8.1,
           "dist_hotel_mi": 5.0,
           "bearing_from_hotel": "W (276\u00b0)",
@@ -3925,7 +3929,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.7
+          "dist_ship_km": 177.2
         },
         {
           "id": "ci41582552",
@@ -3943,7 +3947,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582552",
-          "dist_family_km": 170.3,
+          "dist_family_km": 175.9,
           "dist_hotel_km": 6.8,
           "dist_hotel_mi": 4.2,
           "bearing_from_hotel": "W (270\u00b0)",
@@ -3955,7 +3959,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.3
+          "dist_ship_km": 175.9
         },
         {
           "id": "ci41582544",
@@ -3973,7 +3977,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582544",
-          "dist_family_km": 169.9,
+          "dist_family_km": 175.4,
           "dist_hotel_km": 6.6,
           "dist_hotel_mi": 4.1,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -3985,7 +3989,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.9
+          "dist_ship_km": 175.4
         },
         {
           "id": "ci41582536",
@@ -4003,7 +4007,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582536",
-          "dist_family_km": 169.7,
+          "dist_family_km": 175.3,
           "dist_hotel_km": 7.0,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "W (264\u00b0)",
@@ -4015,7 +4019,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.7
+          "dist_ship_km": 175.3
         },
         {
           "id": "ci41582480",
@@ -4033,7 +4037,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582480",
-          "dist_family_km": 170.4,
+          "dist_family_km": 175.9,
           "dist_hotel_km": 7.2,
           "dist_hotel_mi": 4.5,
           "bearing_from_hotel": "W (269\u00b0)",
@@ -4045,7 +4049,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.4
+          "dist_ship_km": 175.9
         },
         {
           "id": "ci41582472",
@@ -4063,7 +4067,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582472",
-          "dist_family_km": 170.6,
+          "dist_family_km": 176.1,
           "dist_hotel_km": 9.5,
           "dist_hotel_mi": 5.9,
           "bearing_from_hotel": "W (264\u00b0)",
@@ -4075,7 +4079,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.6
+          "dist_ship_km": 176.1
         },
         {
           "id": "ci41582416",
@@ -4093,7 +4097,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582416",
-          "dist_family_km": 170.3,
+          "dist_family_km": 175.9,
           "dist_hotel_km": 5.9,
           "dist_hotel_mi": 3.7,
           "bearing_from_hotel": "W (273\u00b0)",
@@ -4105,7 +4109,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.3
+          "dist_ship_km": 175.9
         },
         {
           "id": "ci41582392",
@@ -4123,7 +4127,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582392",
-          "dist_family_km": 172.0,
+          "dist_family_km": 177.5,
           "dist_hotel_km": 10.1,
           "dist_hotel_mi": 6.3,
           "bearing_from_hotel": "W (271\u00b0)",
@@ -4135,7 +4139,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 172.0
+          "dist_ship_km": 177.5
         },
         {
           "id": "ci41582368",
@@ -4153,7 +4157,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582368",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.6,
           "dist_hotel_km": 7.0,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -4165,7 +4169,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.6
         },
         {
           "id": "ci41582352",
@@ -4183,7 +4187,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582352",
-          "dist_family_km": 169.8,
+          "dist_family_km": 175.4,
           "dist_hotel_km": 5.6,
           "dist_hotel_mi": 3.5,
           "bearing_from_hotel": "W (270\u00b0)",
@@ -4195,7 +4199,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.8
+          "dist_ship_km": 175.4
         },
         {
           "id": "ci41582328",
@@ -4213,7 +4217,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582328",
-          "dist_family_km": 170.0,
+          "dist_family_km": 175.5,
           "dist_hotel_km": 6.8,
           "dist_hotel_mi": 4.2,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -4225,7 +4229,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.0
+          "dist_ship_km": 175.5
         },
         {
           "id": "ci41582320",
@@ -4243,7 +4247,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582320",
-          "dist_family_km": 171.4,
+          "dist_family_km": 176.9,
           "dist_hotel_km": 9.2,
           "dist_hotel_mi": 5.7,
           "bearing_from_hotel": "W (269\u00b0)",
@@ -4255,7 +4259,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.4
+          "dist_ship_km": 176.9
         },
         {
           "id": "ci41582312",
@@ -4273,7 +4277,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582312",
-          "dist_family_km": 172.4,
+          "dist_family_km": 177.9,
           "dist_hotel_km": 10.6,
           "dist_hotel_mi": 6.6,
           "bearing_from_hotel": "W (272\u00b0)",
@@ -4285,7 +4289,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 172.4
+          "dist_ship_km": 177.9
         },
         {
           "id": "ci41582288",
@@ -4303,7 +4307,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582288",
-          "dist_family_km": 170.8,
+          "dist_family_km": 176.4,
           "dist_hotel_km": 6.4,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "W (276\u00b0)",
@@ -4315,7 +4319,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.8
+          "dist_ship_km": 176.4
         },
         {
           "id": "ci41582280",
@@ -4333,7 +4337,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582280",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.7,
           "dist_hotel_km": 7.4,
           "dist_hotel_mi": 4.6,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -4345,7 +4349,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.7
         },
         {
           "id": "ci41582256",
@@ -4363,7 +4367,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582256",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.6,
           "dist_hotel_km": 7.1,
           "dist_hotel_mi": 4.4,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -4375,7 +4379,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.6
         },
         {
           "id": "ci41582240",
@@ -4393,7 +4397,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582240",
-          "dist_family_km": 169.8,
+          "dist_family_km": 175.4,
           "dist_hotel_km": 6.4,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -4405,7 +4409,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.8
+          "dist_ship_km": 175.4
         },
         {
           "id": "ci41582232",
@@ -4423,7 +4427,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582232",
-          "dist_family_km": 169.7,
+          "dist_family_km": 175.2,
           "dist_hotel_km": 6.5,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "W (265\u00b0)",
@@ -4435,7 +4439,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.7
+          "dist_ship_km": 175.2
         },
         {
           "id": "ci41582200",
@@ -4453,7 +4457,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582200",
-          "dist_family_km": 169.5,
+          "dist_family_km": 175.0,
           "dist_hotel_km": 8.6,
           "dist_hotel_mi": 5.3,
           "bearing_from_hotel": "WSW (258\u00b0)",
@@ -4465,7 +4469,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.5
+          "dist_ship_km": 175.0
         },
         {
           "id": "ci41582184",
@@ -4483,7 +4487,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582184",
-          "dist_family_km": 169.7,
+          "dist_family_km": 175.3,
           "dist_hotel_km": 7.5,
           "dist_hotel_mi": 4.7,
           "bearing_from_hotel": "W (262\u00b0)",
@@ -4495,7 +4499,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.7
+          "dist_ship_km": 175.3
         },
         {
           "id": "ci41582176",
@@ -4513,7 +4517,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582176",
-          "dist_family_km": 169.5,
+          "dist_family_km": 175.0,
           "dist_hotel_km": 7.1,
           "dist_hotel_mi": 4.4,
           "bearing_from_hotel": "W (261\u00b0)",
@@ -4525,7 +4529,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.5
+          "dist_ship_km": 175.0
         },
         {
           "id": "ci41582168",
@@ -4543,7 +4547,7 @@
           "pager_alert": "green",
           "shakealert": true,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582168",
-          "dist_family_km": 169.5,
+          "dist_family_km": 175.1,
           "dist_hotel_km": 6.0,
           "dist_hotel_mi": 3.7,
           "bearing_from_hotel": "W (265\u00b0)",
@@ -4555,7 +4559,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.5
+          "dist_ship_km": 175.1
         },
         {
           "id": "ci41582160",
@@ -4573,7 +4577,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582160",
-          "dist_family_km": 169.0,
+          "dist_family_km": 174.5,
           "dist_hotel_km": 7.1,
           "dist_hotel_mi": 4.4,
           "bearing_from_hotel": "WSW (257\u00b0)",
@@ -4585,7 +4589,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.0
+          "dist_ship_km": 174.5
         },
         {
           "id": "ci41582088",
@@ -4603,7 +4607,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582088",
-          "dist_family_km": 169.1,
+          "dist_family_km": 174.6,
           "dist_hotel_km": 7.0,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "WSW (258\u00b0)",
@@ -4615,7 +4619,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.1
+          "dist_ship_km": 174.6
         },
         {
           "id": "ci41582072",
@@ -4633,7 +4637,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582072",
-          "dist_family_km": 171.2,
+          "dist_family_km": 176.7,
           "dist_hotel_km": 9.5,
           "dist_hotel_mi": 5.9,
           "bearing_from_hotel": "W (268\u00b0)",
@@ -4645,7 +4649,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.2
+          "dist_ship_km": 176.7
         },
         {
           "id": "ci41582064",
@@ -4663,7 +4667,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582064",
-          "dist_family_km": 170.8,
+          "dist_family_km": 176.4,
           "dist_hotel_km": 7.8,
           "dist_hotel_mi": 4.8,
           "bearing_from_hotel": "W (270\u00b0)",
@@ -4675,7 +4679,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.8
+          "dist_ship_km": 176.4
         },
         {
           "id": "ci41582056",
@@ -4693,7 +4697,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582056",
-          "dist_family_km": 170.6,
+          "dist_family_km": 176.1,
           "dist_hotel_km": 7.4,
           "dist_hotel_mi": 4.6,
           "bearing_from_hotel": "W (269\u00b0)",
@@ -4705,7 +4709,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.6
+          "dist_ship_km": 176.1
         },
         {
           "id": "ci41582048",
@@ -4723,7 +4727,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582048",
-          "dist_family_km": 170.0,
+          "dist_family_km": 175.6,
           "dist_hotel_km": 6.7,
           "dist_hotel_mi": 4.2,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -4735,7 +4739,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.0
+          "dist_ship_km": 175.6
         },
         {
           "id": "ci41582032",
@@ -4753,7 +4757,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582032",
-          "dist_family_km": 171.1,
+          "dist_family_km": 176.6,
           "dist_hotel_km": 7.8,
           "dist_hotel_mi": 4.8,
           "bearing_from_hotel": "W (272\u00b0)",
@@ -4765,7 +4769,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.1
+          "dist_ship_km": 176.6
         },
         {
           "id": "ci41582024",
@@ -4783,7 +4787,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582024",
-          "dist_family_km": 169.8,
+          "dist_family_km": 175.3,
           "dist_hotel_km": 5.5,
           "dist_hotel_mi": 3.4,
           "bearing_from_hotel": "W (269\u00b0)",
@@ -4795,7 +4799,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.8
+          "dist_ship_km": 175.3
         },
         {
           "id": "ci41582008",
@@ -4813,7 +4817,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582008",
-          "dist_family_km": 171.5,
+          "dist_family_km": 177.1,
           "dist_hotel_km": 8.9,
           "dist_hotel_mi": 5.5,
           "bearing_from_hotel": "W (272\u00b0)",
@@ -4825,7 +4829,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.5
+          "dist_ship_km": 177.1
         },
         {
           "id": "ci41581984",
@@ -4843,7 +4847,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581984",
-          "dist_family_km": 172.4,
+          "dist_family_km": 178.0,
           "dist_hotel_km": 10.1,
           "dist_hotel_mi": 6.3,
           "bearing_from_hotel": "W (274\u00b0)",
@@ -4855,7 +4859,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 172.4
+          "dist_ship_km": 178.0
         },
         {
           "id": "ci41581976",
@@ -4873,7 +4877,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581976",
-          "dist_family_km": 171.0,
+          "dist_family_km": 176.5,
           "dist_hotel_km": 7.0,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "W (275\u00b0)",
@@ -4885,7 +4889,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.0
+          "dist_ship_km": 176.5
         },
         {
           "id": "ci41581944",
@@ -4903,7 +4907,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581944",
-          "dist_family_km": 169.5,
+          "dist_family_km": 175.1,
           "dist_hotel_km": 7.5,
           "dist_hotel_mi": 4.7,
           "bearing_from_hotel": "W (261\u00b0)",
@@ -4915,7 +4919,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.5
+          "dist_ship_km": 175.1
         },
         {
           "id": "ci41581936",
@@ -4933,7 +4937,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581936",
-          "dist_family_km": 169.7,
+          "dist_family_km": 175.2,
           "dist_hotel_km": 7.7,
           "dist_hotel_mi": 4.8,
           "bearing_from_hotel": "W (261\u00b0)",
@@ -4945,7 +4949,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.7
+          "dist_ship_km": 175.2
         },
         {
           "id": "ci41581920",
@@ -4963,7 +4967,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581920",
-          "dist_family_km": 169.0,
+          "dist_family_km": 174.5,
           "dist_hotel_km": 8.5,
           "dist_hotel_mi": 5.3,
           "bearing_from_hotel": "WSW (255\u00b0)",
@@ -4975,7 +4979,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.0
+          "dist_ship_km": 174.5
         },
         {
           "id": "ci41581904",
@@ -4993,7 +4997,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581904",
-          "dist_family_km": 169.7,
+          "dist_family_km": 175.2,
           "dist_hotel_km": 8.2,
           "dist_hotel_mi": 5.1,
           "bearing_from_hotel": "W (260\u00b0)",
@@ -5005,7 +5009,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.7
+          "dist_ship_km": 175.2
         },
         {
           "id": "ci41581888",
@@ -5023,7 +5027,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581888",
-          "dist_family_km": 170.8,
+          "dist_family_km": 176.4,
           "dist_hotel_km": 7.9,
           "dist_hotel_mi": 4.9,
           "bearing_from_hotel": "W (270\u00b0)",
@@ -5035,7 +5039,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.8
+          "dist_ship_km": 176.4
         },
         {
           "id": "ci41581880",
@@ -5053,7 +5057,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581880",
-          "dist_family_km": 171.7,
+          "dist_family_km": 177.2,
           "dist_hotel_km": 9.8,
           "dist_hotel_mi": 6.1,
           "bearing_from_hotel": "W (270\u00b0)",
@@ -5065,7 +5069,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.7
+          "dist_ship_km": 177.2
         },
         {
           "id": "ci41581872",
@@ -5083,7 +5087,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581872",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.7,
           "dist_hotel_km": 7.2,
           "dist_hotel_mi": 4.5,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -5095,7 +5099,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.7
         },
         {
           "id": "ci41581864",
@@ -5113,7 +5117,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581864",
-          "dist_family_km": 172.5,
+          "dist_family_km": 178.1,
           "dist_hotel_km": 9.6,
           "dist_hotel_mi": 6.0,
           "bearing_from_hotel": "W (277\u00b0)",
@@ -5125,7 +5129,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 172.5
+          "dist_ship_km": 178.1
         },
         {
           "id": "ci41581824",
@@ -5143,7 +5147,7 @@
           "pager_alert": "green",
           "shakealert": true,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581824",
-          "dist_family_km": 171.1,
+          "dist_family_km": 176.7,
           "dist_hotel_km": 7.8,
           "dist_hotel_mi": 4.8,
           "bearing_from_hotel": "W (273\u00b0)",
@@ -5155,7 +5159,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.1
+          "dist_ship_km": 176.7
         },
         {
           "id": "ci41581816",
@@ -5173,7 +5177,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581816",
-          "dist_family_km": 170.8,
+          "dist_family_km": 176.3,
           "dist_hotel_km": 7.7,
           "dist_hotel_mi": 4.8,
           "bearing_from_hotel": "W (270\u00b0)",
@@ -5185,7 +5189,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.8
+          "dist_ship_km": 176.3
         },
         {
           "id": "ci41581800",
@@ -5203,7 +5207,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581800",
-          "dist_family_km": 169.3,
+          "dist_family_km": 174.8,
           "dist_hotel_km": 7.6,
           "dist_hotel_mi": 4.7,
           "bearing_from_hotel": "WSW (258\u00b0)",
@@ -5215,7 +5219,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.3
+          "dist_ship_km": 174.8
         },
         {
           "id": "ci41581792",
@@ -5233,7 +5237,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581792",
-          "dist_family_km": 172.1,
+          "dist_family_km": 177.6,
           "dist_hotel_km": 10.1,
           "dist_hotel_mi": 6.3,
           "bearing_from_hotel": "W (272\u00b0)",
@@ -5245,7 +5249,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 172.1
+          "dist_ship_km": 177.6
         },
         {
           "id": "ci41581784",
@@ -5263,7 +5267,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581784",
-          "dist_family_km": 171.1,
+          "dist_family_km": 176.6,
           "dist_hotel_km": 6.5,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "W (278\u00b0)",
@@ -5275,7 +5279,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.1
+          "dist_ship_km": 176.6
         },
         {
           "id": "ci41581768",
@@ -5293,7 +5297,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581768",
-          "dist_family_km": 169.7,
+          "dist_family_km": 175.2,
           "dist_hotel_km": 7.3,
           "dist_hotel_mi": 4.5,
           "bearing_from_hotel": "W (262\u00b0)",
@@ -5305,7 +5309,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.7
+          "dist_ship_km": 175.2
         },
         {
           "id": "ci41581752",
@@ -5323,7 +5327,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581752",
-          "dist_family_km": 173.1,
+          "dist_family_km": 178.6,
           "dist_hotel_km": 9.5,
           "dist_hotel_mi": 5.9,
           "bearing_from_hotel": "W (281\u00b0)",
@@ -5335,7 +5339,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 173.1
+          "dist_ship_km": 178.6
         },
         {
           "id": "ci41581744",
@@ -5353,7 +5357,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581744",
-          "dist_family_km": 169.9,
+          "dist_family_km": 175.4,
           "dist_hotel_km": 9.1,
           "dist_hotel_mi": 5.7,
           "bearing_from_hotel": "W (260\u00b0)",
@@ -5365,7 +5369,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.9
+          "dist_ship_km": 175.4
         },
         {
           "id": "ci41581736",
@@ -5383,7 +5387,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581736",
-          "dist_family_km": 169.3,
+          "dist_family_km": 174.8,
           "dist_hotel_km": 6.3,
           "dist_hotel_mi": 3.9,
           "bearing_from_hotel": "W (261\u00b0)",
@@ -5395,7 +5399,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.3
+          "dist_ship_km": 174.8
         },
         {
           "id": "ci41581720",
@@ -5413,7 +5417,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581720",
-          "dist_family_km": 171.2,
+          "dist_family_km": 176.8,
           "dist_hotel_km": 9.3,
           "dist_hotel_mi": 5.8,
           "bearing_from_hotel": "W (268\u00b0)",
@@ -5425,7 +5429,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.2
+          "dist_ship_km": 176.8
         },
         {
           "id": "ci41581712",
@@ -5443,7 +5447,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581712",
-          "dist_family_km": 170.0,
+          "dist_family_km": 175.5,
           "dist_hotel_km": 7.9,
           "dist_hotel_mi": 4.9,
           "bearing_from_hotel": "W (263\u00b0)",
@@ -5455,7 +5459,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.0
+          "dist_ship_km": 175.5
         },
         {
           "id": "ci41581704",
@@ -5473,7 +5477,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581704",
-          "dist_family_km": 171.2,
+          "dist_family_km": 176.7,
           "dist_hotel_km": 7.5,
           "dist_hotel_mi": 4.7,
           "bearing_from_hotel": "W (274\u00b0)",
@@ -5485,7 +5489,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.2
+          "dist_ship_km": 176.7
         },
         {
           "id": "ci41581688",
@@ -5503,7 +5507,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581688",
-          "dist_family_km": 170.6,
+          "dist_family_km": 176.2,
           "dist_hotel_km": 8.3,
           "dist_hotel_mi": 5.2,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -5515,7 +5519,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.6
+          "dist_ship_km": 176.2
         },
         {
           "id": "ci41581680",
@@ -5533,7 +5537,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581680",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.7,
           "dist_hotel_km": 7.5,
           "dist_hotel_mi": 4.7,
           "bearing_from_hotel": "W (265\u00b0)",
@@ -5545,7 +5549,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.7
         },
         {
           "id": "ci41581664",
@@ -5563,7 +5567,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581664",
-          "dist_family_km": 170.4,
+          "dist_family_km": 175.9,
           "dist_hotel_km": 7.1,
           "dist_hotel_mi": 4.4,
           "bearing_from_hotel": "W (269\u00b0)",
@@ -5575,7 +5579,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.4
+          "dist_ship_km": 175.9
         },
         {
           "id": "ci41581656",
@@ -5593,7 +5597,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581656",
-          "dist_family_km": 171.1,
+          "dist_family_km": 176.7,
           "dist_hotel_km": 9.6,
           "dist_hotel_mi": 6.0,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -5605,7 +5609,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.1
+          "dist_ship_km": 176.7
         },
         {
           "id": "ci41581648",
@@ -5623,7 +5627,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581648",
-          "dist_family_km": 169.7,
+          "dist_family_km": 175.3,
           "dist_hotel_km": 7.9,
           "dist_hotel_mi": 4.9,
           "bearing_from_hotel": "W (261\u00b0)",
@@ -5635,7 +5639,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.7
+          "dist_ship_km": 175.3
         },
         {
           "id": "ci41581640",
@@ -5653,7 +5657,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581640",
-          "dist_family_km": 169.5,
+          "dist_family_km": 175.0,
           "dist_hotel_km": 7.9,
           "dist_hotel_mi": 4.9,
           "bearing_from_hotel": "W (259\u00b0)",
@@ -5665,7 +5669,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.5
+          "dist_ship_km": 175.0
         },
         {
           "id": "ci41581632",
@@ -5683,7 +5687,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581632",
-          "dist_family_km": 170.2,
+          "dist_family_km": 175.7,
           "dist_hotel_km": 7.1,
           "dist_hotel_mi": 4.4,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -5695,7 +5699,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.2
+          "dist_ship_km": 175.7
         },
         {
           "id": "ci41581624",
@@ -5713,7 +5717,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581624",
-          "dist_family_km": 170.8,
+          "dist_family_km": 176.3,
           "dist_hotel_km": 8.3,
           "dist_hotel_mi": 5.2,
           "bearing_from_hotel": "W (268\u00b0)",
@@ -5725,7 +5729,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.8
+          "dist_ship_km": 176.3
         },
         {
           "id": "ci41581616",
@@ -5743,7 +5747,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581616",
-          "dist_family_km": 170.6,
+          "dist_family_km": 176.1,
           "dist_hotel_km": 8.5,
           "dist_hotel_mi": 5.3,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -5755,7 +5759,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.6
+          "dist_ship_km": 176.1
         },
         {
           "id": "ci41581592",
@@ -5773,7 +5777,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581592",
-          "dist_family_km": 171.5,
+          "dist_family_km": 177.0,
           "dist_hotel_km": 8.4,
           "dist_hotel_mi": 5.2,
           "bearing_from_hotel": "W (273\u00b0)",
@@ -5785,7 +5789,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.5
+          "dist_ship_km": 177.0
         },
         {
           "id": "ci41581576",
@@ -5803,7 +5807,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581576",
-          "dist_family_km": 170.0,
+          "dist_family_km": 175.6,
           "dist_hotel_km": 8.3,
           "dist_hotel_mi": 5.2,
           "bearing_from_hotel": "W (262\u00b0)",
@@ -5815,7 +5819,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.0
+          "dist_ship_km": 175.6
         },
         {
           "id": "ci41581568",
@@ -5833,7 +5837,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581568",
-          "dist_family_km": 173.5,
+          "dist_family_km": 179.0,
           "dist_hotel_km": 9.5,
           "dist_hotel_mi": 5.9,
           "bearing_from_hotel": "WNW (284\u00b0)",
@@ -5845,7 +5849,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 173.5
+          "dist_ship_km": 179.0
         },
         {
           "id": "ci41581560",
@@ -5863,7 +5867,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581560",
-          "dist_family_km": 170.4,
+          "dist_family_km": 176.0,
           "dist_hotel_km": 7.1,
           "dist_hotel_mi": 4.4,
           "bearing_from_hotel": "W (269\u00b0)",
@@ -5875,7 +5879,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.4
+          "dist_ship_km": 176.0
         },
         {
           "id": "ci41581552",
@@ -5893,7 +5897,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581552",
-          "dist_family_km": 169.8,
+          "dist_family_km": 175.3,
           "dist_hotel_km": 7.0,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "W (264\u00b0)",
@@ -5905,7 +5909,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.8
+          "dist_ship_km": 175.3
         },
         {
           "id": "ci41581544",
@@ -5923,7 +5927,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581544",
-          "dist_family_km": 169.9,
+          "dist_family_km": 175.4,
           "dist_hotel_km": 6.4,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -5935,7 +5939,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.9
+          "dist_ship_km": 175.4
         },
         {
           "id": "ci41581536",
@@ -5953,7 +5957,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581536",
-          "dist_family_km": 169.4,
+          "dist_family_km": 175.0,
           "dist_hotel_km": 7.3,
           "dist_hotel_mi": 4.5,
           "bearing_from_hotel": "W (260\u00b0)",
@@ -5965,7 +5969,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.4
+          "dist_ship_km": 175.0
         },
         {
           "id": "ci41581528",
@@ -5983,7 +5987,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581528",
-          "dist_family_km": 169.7,
+          "dist_family_km": 175.2,
           "dist_hotel_km": 8.0,
           "dist_hotel_mi": 5.0,
           "bearing_from_hotel": "W (260\u00b0)",
@@ -5995,7 +5999,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.7
+          "dist_ship_km": 175.2
         },
         {
           "id": "ci41581520",
@@ -6013,7 +6017,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581520",
-          "dist_family_km": 170.6,
+          "dist_family_km": 176.1,
           "dist_hotel_km": 9.2,
           "dist_hotel_mi": 5.7,
           "bearing_from_hotel": "W (264\u00b0)",
@@ -6025,7 +6029,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.6
+          "dist_ship_km": 176.1
         },
         {
           "id": "ci41581512",
@@ -6043,7 +6047,7 @@
           "pager_alert": "green",
           "shakealert": true,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581512",
-          "dist_family_km": 170.3,
+          "dist_family_km": 175.8,
           "dist_hotel_km": 7.4,
           "dist_hotel_mi": 4.6,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -6055,7 +6059,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.3
+          "dist_ship_km": 175.8
         },
         {
           "id": "ci41581488",
@@ -6073,7 +6077,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581488",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.6,
           "dist_hotel_km": 8.1,
           "dist_hotel_mi": 5.0,
           "bearing_from_hotel": "W (263\u00b0)",
@@ -6085,7 +6089,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.6
         },
         {
           "id": "ci41581480",
@@ -6103,7 +6107,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581480",
-          "dist_family_km": 169.5,
+          "dist_family_km": 175.1,
           "dist_hotel_km": 7.9,
           "dist_hotel_mi": 4.9,
           "bearing_from_hotel": "W (260\u00b0)",
@@ -6115,7 +6119,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.5
+          "dist_ship_km": 175.1
         },
         {
           "id": "ci41581472",
@@ -6133,7 +6137,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581472",
-          "dist_family_km": 169.8,
+          "dist_family_km": 175.4,
           "dist_hotel_km": 7.4,
           "dist_hotel_mi": 4.6,
           "bearing_from_hotel": "W (263\u00b0)",
@@ -6145,7 +6149,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.8
+          "dist_ship_km": 175.4
         },
         {
           "id": "ci41581448",
@@ -6163,7 +6167,7 @@
           "pager_alert": null,
           "shakealert": true,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581448",
-          "dist_family_km": 170.3,
+          "dist_family_km": 175.8,
           "dist_hotel_km": 6.9,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "W (269\u00b0)",
@@ -6175,7 +6179,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.3
+          "dist_ship_km": 175.8
         },
         {
           "id": "ci41581440",
@@ -6193,7 +6197,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581440",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.6,
           "dist_hotel_km": 7.1,
           "dist_hotel_mi": 4.4,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -6205,7 +6209,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.6
         },
         {
           "id": "ci41581432",
@@ -6223,7 +6227,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581432",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.7,
           "dist_hotel_km": 7.2,
           "dist_hotel_mi": 4.5,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -6235,7 +6239,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.7
         },
         {
           "id": "ci41581416",
@@ -6253,7 +6257,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581416",
-          "dist_family_km": 170.4,
+          "dist_family_km": 175.9,
           "dist_hotel_km": 7.9,
           "dist_hotel_mi": 4.9,
           "bearing_from_hotel": "W (266\u00b0)",
@@ -6265,7 +6269,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.4
+          "dist_ship_km": 175.9
         },
         {
           "id": "ci41581408",
@@ -6283,7 +6287,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581408",
-          "dist_family_km": 171.6,
+          "dist_family_km": 177.1,
           "dist_hotel_km": 9.0,
           "dist_hotel_mi": 5.6,
           "bearing_from_hotel": "W (271\u00b0)",
@@ -6295,7 +6299,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.6
+          "dist_ship_km": 177.1
         },
         {
           "id": "ci41581400",
@@ -6313,7 +6317,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581400",
-          "dist_family_km": 170.3,
+          "dist_family_km": 175.8,
           "dist_hotel_km": 8.3,
           "dist_hotel_mi": 5.2,
           "bearing_from_hotel": "W (264\u00b0)",
@@ -6325,7 +6329,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.3
+          "dist_ship_km": 175.8
         },
         {
           "id": "ci41581392",
@@ -6343,7 +6347,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581392",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.7,
           "dist_hotel_km": 8.4,
           "dist_hotel_mi": 5.2,
           "bearing_from_hotel": "W (263\u00b0)",
@@ -6355,7 +6359,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.7
         },
         {
           "id": "ci41581384",
@@ -6373,7 +6377,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581384",
-          "dist_family_km": 169.4,
+          "dist_family_km": 174.9,
           "dist_hotel_km": 9.0,
           "dist_hotel_mi": 5.6,
           "bearing_from_hotel": "WSW (257\u00b0)",
@@ -6385,7 +6389,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.4
+          "dist_ship_km": 174.9
         },
         {
           "id": "ci41581376",
@@ -6403,7 +6407,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581376",
-          "dist_family_km": 169.6,
+          "dist_family_km": 175.1,
           "dist_hotel_km": 6.5,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "W (264\u00b0)",
@@ -6415,7 +6419,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.6
+          "dist_ship_km": 175.1
         },
         {
           "id": "ci41581368",
@@ -6433,7 +6437,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581368",
-          "dist_family_km": 171.7,
+          "dist_family_km": 177.2,
           "dist_hotel_km": 9.2,
           "dist_hotel_mi": 5.7,
           "bearing_from_hotel": "W (272\u00b0)",
@@ -6445,7 +6449,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.7
+          "dist_ship_km": 177.2
         },
         {
           "id": "ci41581360",
@@ -6463,7 +6467,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581360",
-          "dist_family_km": 171.6,
+          "dist_family_km": 177.1,
           "dist_hotel_km": 10.1,
           "dist_hotel_mi": 6.3,
           "bearing_from_hotel": "W (268\u00b0)",
@@ -6475,7 +6479,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.6
+          "dist_ship_km": 177.1
         },
         {
           "id": "ci41581336",
@@ -6493,7 +6497,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581336",
-          "dist_family_km": 170.1,
+          "dist_family_km": 175.7,
           "dist_hotel_km": 6.9,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -6505,7 +6509,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.1
+          "dist_ship_km": 175.7
         },
         {
           "id": "ci41581328",
@@ -6523,7 +6527,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581328",
-          "dist_family_km": 170.7,
+          "dist_family_km": 176.2,
           "dist_hotel_km": 9.0,
           "dist_hotel_mi": 5.6,
           "bearing_from_hotel": "W (265\u00b0)",
@@ -6535,7 +6539,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.7
+          "dist_ship_km": 176.2
         },
         {
           "id": "ci41581320",
@@ -6553,7 +6557,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581320",
-          "dist_family_km": 170.3,
+          "dist_family_km": 175.9,
           "dist_hotel_km": 7.2,
           "dist_hotel_mi": 4.5,
           "bearing_from_hotel": "W (268\u00b0)",
@@ -6565,7 +6569,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.3
+          "dist_ship_km": 175.9
         },
         {
           "id": "ci41581312",
@@ -6583,7 +6587,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581312",
-          "dist_family_km": 171.4,
+          "dist_family_km": 176.9,
           "dist_hotel_km": 6.5,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "WNW (282\u00b0)",
@@ -6595,7 +6599,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.4
+          "dist_ship_km": 176.9
         },
         {
           "id": "ci41581304",
@@ -6613,7 +6617,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581304",
-          "dist_family_km": 171.0,
+          "dist_family_km": 176.6,
           "dist_hotel_km": 8.2,
           "dist_hotel_mi": 5.1,
           "bearing_from_hotel": "W (270\u00b0)",
@@ -6625,7 +6629,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.0
+          "dist_ship_km": 176.6
         },
         {
           "id": "ci41581296",
@@ -6643,7 +6647,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581296",
-          "dist_family_km": 171.2,
+          "dist_family_km": 176.7,
           "dist_hotel_km": 7.6,
           "dist_hotel_mi": 4.7,
           "bearing_from_hotel": "W (274\u00b0)",
@@ -6655,7 +6659,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.2
+          "dist_ship_km": 176.7
         },
         {
           "id": "ci41581280",
@@ -6673,7 +6677,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581280",
-          "dist_family_km": 169.4,
+          "dist_family_km": 175.0,
           "dist_hotel_km": 7.3,
           "dist_hotel_mi": 4.5,
           "bearing_from_hotel": "W (260\u00b0)",
@@ -6685,7 +6689,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.4
+          "dist_ship_km": 175.0
         },
         {
           "id": "ci41581272",
@@ -6703,7 +6707,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581272",
-          "dist_family_km": 170.3,
+          "dist_family_km": 175.9,
           "dist_hotel_km": 6.4,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "W (272\u00b0)",
@@ -6715,7 +6719,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.3
+          "dist_ship_km": 175.9
         },
         {
           "id": "ci41581264",
@@ -6733,7 +6737,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581264",
-          "dist_family_km": 172.3,
+          "dist_family_km": 177.9,
           "dist_hotel_km": 6.9,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "WNW (289\u00b0)",
@@ -6745,7 +6749,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 172.3
+          "dist_ship_km": 177.9
         },
         {
           "id": "ci41581256",
@@ -6763,7 +6767,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581256",
-          "dist_family_km": 171.6,
+          "dist_family_km": 177.1,
           "dist_hotel_km": 7.8,
           "dist_hotel_mi": 4.8,
           "bearing_from_hotel": "W (276\u00b0)",
@@ -6775,7 +6779,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.6
+          "dist_ship_km": 177.1
         },
         {
           "id": "ci41581248",
@@ -6793,7 +6797,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581248",
-          "dist_family_km": 172.3,
+          "dist_family_km": 177.9,
           "dist_hotel_km": 8.5,
           "dist_hotel_mi": 5.3,
           "bearing_from_hotel": "W (279\u00b0)",
@@ -6805,7 +6809,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 172.3
+          "dist_ship_km": 177.9
         },
         {
           "id": "ci41581240",
@@ -6823,7 +6827,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581240",
-          "dist_family_km": 171.3,
+          "dist_family_km": 176.8,
           "dist_hotel_km": 9.7,
           "dist_hotel_mi": 6.0,
           "bearing_from_hotel": "W (268\u00b0)",
@@ -6835,7 +6839,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.3
+          "dist_ship_km": 176.8
         },
         {
           "id": "ci41581232",
@@ -6853,7 +6857,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581232",
-          "dist_family_km": 171.4,
+          "dist_family_km": 177.0,
           "dist_hotel_km": 8.6,
           "dist_hotel_mi": 5.3,
           "bearing_from_hotel": "W (272\u00b0)",
@@ -6865,7 +6869,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.4
+          "dist_ship_km": 177.0
         },
         {
           "id": "ci41581224",
@@ -6883,7 +6887,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581224",
-          "dist_family_km": 172.6,
+          "dist_family_km": 178.1,
           "dist_hotel_km": 7.6,
           "dist_hotel_mi": 4.7,
           "bearing_from_hotel": "WNW (287\u00b0)",
@@ -6895,7 +6899,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 172.6
+          "dist_ship_km": 178.1
         },
         {
           "id": "ci41581216",
@@ -6913,7 +6917,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581216",
-          "dist_family_km": 169.4,
+          "dist_family_km": 175.0,
           "dist_hotel_km": 6.9,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "W (261\u00b0)",
@@ -6925,7 +6929,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.4
+          "dist_ship_km": 175.0
         },
         {
           "id": "ci41581208",
@@ -6943,7 +6947,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581208",
-          "dist_family_km": 171.0,
+          "dist_family_km": 176.5,
           "dist_hotel_km": 9.4,
           "dist_hotel_mi": 5.8,
           "bearing_from_hotel": "W (267\u00b0)",
@@ -6955,7 +6959,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.0
+          "dist_ship_km": 176.5
         },
         {
           "id": "ci41581200",
@@ -6973,7 +6977,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581200",
-          "dist_family_km": 168.3,
+          "dist_family_km": 173.8,
           "dist_hotel_km": 6.9,
           "dist_hotel_mi": 4.3,
           "bearing_from_hotel": "WSW (251\u00b0)",
@@ -6985,7 +6989,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 168.3
+          "dist_ship_km": 173.8
         },
         {
           "id": "ci41581192",
@@ -7003,7 +7007,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581192",
-          "dist_family_km": 170.8,
+          "dist_family_km": 176.3,
           "dist_hotel_km": 8.3,
           "dist_hotel_mi": 5.2,
           "bearing_from_hotel": "W (268\u00b0)",
@@ -7015,7 +7019,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.8
+          "dist_ship_km": 176.3
         },
         {
           "id": "ci41581184",
@@ -7033,7 +7037,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581184",
-          "dist_family_km": 171.4,
+          "dist_family_km": 177.0,
           "dist_hotel_km": 7.9,
           "dist_hotel_mi": 4.9,
           "bearing_from_hotel": "W (275\u00b0)",
@@ -7045,7 +7049,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.4
+          "dist_ship_km": 177.0
         },
         {
           "id": "ci41581176",
@@ -7063,7 +7067,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581176",
-          "dist_family_km": 170.7,
+          "dist_family_km": 176.2,
           "dist_hotel_km": 9.7,
           "dist_hotel_mi": 6.0,
           "bearing_from_hotel": "W (264\u00b0)",
@@ -7075,7 +7079,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.7
+          "dist_ship_km": 176.2
         },
         {
           "id": "ci41581168",
@@ -7093,7 +7097,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581168",
-          "dist_family_km": 170.7,
+          "dist_family_km": 176.2,
           "dist_hotel_km": 10.3,
           "dist_hotel_mi": 6.4,
           "bearing_from_hotel": "W (262\u00b0)",
@@ -7105,7 +7109,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.7
+          "dist_ship_km": 176.2
         },
         {
           "id": "ci41581160",
@@ -7123,7 +7127,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581160",
-          "dist_family_km": 168.5,
+          "dist_family_km": 174.1,
           "dist_hotel_km": 7.3,
           "dist_hotel_mi": 4.5,
           "bearing_from_hotel": "WSW (253\u00b0)",
@@ -7135,7 +7139,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 168.5
+          "dist_ship_km": 174.1
         },
         {
           "id": "ci10262030",
@@ -7153,7 +7157,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci10262030",
-          "dist_family_km": 169.4,
+          "dist_family_km": 174.9,
           "dist_hotel_km": 7.5,
           "dist_hotel_mi": 4.7,
           "bearing_from_hotel": "W (259\u00b0)",
@@ -7165,7 +7169,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.4
+          "dist_ship_km": 174.9
         },
         {
           "id": "ci41581152",
@@ -7183,7 +7187,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581152",
-          "dist_family_km": 170.0,
+          "dist_family_km": 175.6,
           "dist_hotel_km": 10.0,
           "dist_hotel_mi": 6.2,
           "bearing_from_hotel": "W (259\u00b0)",
@@ -7195,7 +7199,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.0
+          "dist_ship_km": 175.6
         },
         {
           "id": "ci41581144",
@@ -7213,7 +7217,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581144",
-          "dist_family_km": 169.3,
+          "dist_family_km": 174.8,
           "dist_hotel_km": 8.0,
           "dist_hotel_mi": 5.0,
           "bearing_from_hotel": "WSW (258\u00b0)",
@@ -7225,7 +7229,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 169.3
+          "dist_ship_km": 174.8
         },
         {
           "id": "ci41581136",
@@ -7237,13 +7241,13 @@
           "lon": -118.4598,
           "depth_km": 12.8,
           "tsunami": 1,
-          "felt": 28932,
+          "felt": 28936,
           "cdi": 5.6,
           "mmi": 5.277,
           "pager_alert": "green",
           "shakealert": true,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
-          "dist_family_km": 170.4,
+          "dist_family_km": 175.9,
           "dist_hotel_km": 6.4,
           "dist_hotel_mi": 4.0,
           "bearing_from_hotel": "W (272\u00b0)",
@@ -7255,7 +7259,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 170.4
+          "dist_ship_km": 175.9
         },
         {
           "id": "ci41581064",
@@ -7273,7 +7277,7 @@
           "pager_alert": null,
           "shakealert": false,
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581064",
-          "dist_family_km": 171.1,
+          "dist_family_km": 176.7,
           "dist_hotel_km": 8.6,
           "dist_hotel_mi": 5.3,
           "bearing_from_hotel": "W (270\u00b0)",
@@ -7285,7 +7289,7 @@
             33.746,
             -118.276
           ],
-          "dist_ship_km": 171.1
+          "dist_ship_km": 176.7
         }
       ]
     },
@@ -7322,13 +7326,13 @@
         "lon": -118.4842,
         "depth_km": 13.4,
         "tsunami": 0,
-        "felt": 6,
-        "cdi": 0,
+        "felt": 9,
+        "cdi": 2,
         "mmi": null,
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583144",
-        "dist_family_km": 170.8,
+        "dist_family_km": 176.4,
         "dist_hotel_km": 8.6,
         "dist_hotel_mi": 5.3,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -7340,7 +7344,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.8
+        "dist_ship_km": 176.4
       },
       {
         "id": "ci41583136",
@@ -7358,7 +7362,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583136",
-        "dist_family_km": 254.8,
+        "dist_family_km": 260.4,
         "dist_hotel_km": 94.6,
         "dist_hotel_mi": 58.8,
         "bearing_from_hotel": "N (5\u00b0)",
@@ -7370,7 +7374,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 254.8
+        "dist_ship_km": 260.4
       },
       {
         "id": "ci41583096",
@@ -7388,7 +7392,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583096",
-        "dist_family_km": 170.2,
+        "dist_family_km": 175.7,
         "dist_hotel_km": 7.2,
         "dist_hotel_mi": 4.5,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -7400,7 +7404,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.2
+        "dist_ship_km": 175.7
       },
       {
         "id": "ci41583088",
@@ -7418,7 +7422,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583088",
-        "dist_family_km": 170.5,
+        "dist_family_km": 176.0,
         "dist_hotel_km": 9.6,
         "dist_hotel_mi": 6.0,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -7430,7 +7434,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.5
+        "dist_ship_km": 176.0
       },
       {
         "id": "ci41583064",
@@ -7448,7 +7452,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583064",
-        "dist_family_km": 170.8,
+        "dist_family_km": 176.4,
         "dist_hotel_km": 9.1,
         "dist_hotel_mi": 5.7,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -7460,7 +7464,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.8
+        "dist_ship_km": 176.4
       },
       {
         "id": "ci41583048",
@@ -7478,7 +7482,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583048",
-        "dist_family_km": 170.0,
+        "dist_family_km": 175.6,
         "dist_hotel_km": 8.4,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (262\u00b0)",
@@ -7490,7 +7494,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.0
+        "dist_ship_km": 175.6
       },
       {
         "id": "ci41583024",
@@ -7508,7 +7512,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583024",
-        "dist_family_km": 171.3,
+        "dist_family_km": 176.9,
         "dist_hotel_km": 8.1,
         "dist_hotel_mi": 5.0,
         "bearing_from_hotel": "W (273\u00b0)",
@@ -7520,7 +7524,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.3
+        "dist_ship_km": 176.9
       },
       {
         "id": "ci41583008",
@@ -7538,7 +7542,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583008",
-        "dist_family_km": 360.3,
+        "dist_family_km": 365.2,
         "dist_hotel_km": 214.9,
         "dist_hotel_mi": 133.5,
         "bearing_from_hotel": "WNW (297\u00b0)",
@@ -7550,7 +7554,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 360.3
+        "dist_ship_km": 365.2
       },
       {
         "id": "ci41582968",
@@ -7568,7 +7572,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582968",
-        "dist_family_km": 143.6,
+        "dist_family_km": 144.7,
         "dist_hotel_km": 214.7,
         "dist_hotel_mi": 133.4,
         "bearing_from_hotel": "ESE (115\u00b0)",
@@ -7580,7 +7584,7 @@
           32.6,
           -117.74
         ],
-        "dist_ship_km": 143.6
+        "dist_ship_km": 144.7
       },
       {
         "id": "ci41582960",
@@ -7598,7 +7602,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582960",
-        "dist_family_km": 170.7,
+        "dist_family_km": 176.2,
         "dist_hotel_km": 8.6,
         "dist_hotel_mi": 5.3,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -7610,7 +7614,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.7
+        "dist_ship_km": 176.2
       },
       {
         "id": "us6000ued6",
@@ -7628,7 +7632,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ued6",
-        "dist_family_km": 1289.7,
+        "dist_family_km": 1288.1,
         "dist_hotel_km": 1366.8,
         "dist_hotel_mi": 849.3,
         "bearing_from_hotel": "E (97\u00b0)",
@@ -7640,7 +7644,7 @@
           23.194,
           -106.421
         ],
-        "dist_ship_km": 1289.7
+        "dist_ship_km": 1288.1
       },
       {
         "id": "tx2026xnbtiv",
@@ -7658,7 +7662,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xnbtiv",
-        "dist_family_km": 1287.8,
+        "dist_family_km": 1286.2,
         "dist_hotel_km": 1364.2,
         "dist_hotel_mi": 847.7,
         "bearing_from_hotel": "E (97\u00b0)",
@@ -7670,7 +7674,7 @@
           23.194,
           -106.421
         ],
-        "dist_ship_km": 1287.8
+        "dist_ship_km": 1286.2
       },
       {
         "id": "ci41582912",
@@ -7688,7 +7692,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582912",
-        "dist_family_km": 170.4,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.7,
         "dist_hotel_mi": 4.2,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -7700,7 +7704,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41582904",
@@ -7718,7 +7722,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582904",
-        "dist_family_km": 170.7,
+        "dist_family_km": 176.3,
         "dist_hotel_km": 8.0,
         "dist_hotel_mi": 5.0,
         "bearing_from_hotel": "W (268\u00b0)",
@@ -7730,7 +7734,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.7
+        "dist_ship_km": 176.3
       },
       {
         "id": "ci41582872",
@@ -7748,7 +7752,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582872",
-        "dist_family_km": 286.0,
+        "dist_family_km": 291.4,
         "dist_hotel_km": 147.6,
         "dist_hotel_mi": 91.7,
         "bearing_from_hotel": "NNE (26\u00b0)",
@@ -7760,7 +7764,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 286.0
+        "dist_ship_km": 291.4
       },
       {
         "id": "ci41582856",
@@ -7778,7 +7782,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582856",
-        "dist_family_km": 169.6,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.7,
         "dist_hotel_mi": 4.2,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -7790,7 +7794,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.6
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41582824",
@@ -7808,7 +7812,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582824",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.6,
         "dist_hotel_mi": 4.1,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -7820,7 +7824,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41582808",
@@ -7838,7 +7842,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582808",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.0,
         "dist_hotel_km": 6.1,
         "dist_hotel_mi": 3.8,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -7850,7 +7854,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.0
       },
       {
         "id": "us6000uebx",
@@ -7868,7 +7872,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uebx",
-        "dist_family_km": 1245.6,
+        "dist_family_km": 1243.9,
         "dist_hotel_km": 1322.1,
         "dist_hotel_mi": 821.5,
         "bearing_from_hotel": "E (97\u00b0)",
@@ -7880,7 +7884,7 @@
           23.194,
           -106.421
         ],
-        "dist_ship_km": 1245.6
+        "dist_ship_km": 1243.9
       },
       {
         "id": "ci41582792",
@@ -7898,7 +7902,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582792",
-        "dist_family_km": 172.6,
+        "dist_family_km": 178.1,
         "dist_hotel_km": 9.3,
         "dist_hotel_mi": 5.8,
         "bearing_from_hotel": "W (278\u00b0)",
@@ -7910,7 +7914,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.6
+        "dist_ship_km": 178.1
       },
       {
         "id": "ci41582768",
@@ -7928,7 +7932,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582768",
-        "dist_family_km": 207.3,
+        "dist_family_km": 207.9,
         "dist_hotel_km": 271.0,
         "dist_hotel_mi": 168.4,
         "bearing_from_hotel": "ESE (107\u00b0)",
@@ -7940,7 +7944,7 @@
           32.353,
           -117.613
         ],
-        "dist_ship_km": 207.3
+        "dist_ship_km": 207.9
       },
       {
         "id": "ci41582664",
@@ -7958,7 +7962,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582664",
-        "dist_family_km": 169.9,
+        "dist_family_km": 175.5,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -7970,7 +7974,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.9
+        "dist_ship_km": 175.5
       },
       {
         "id": "ci41582608",
@@ -7988,7 +7992,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582608",
-        "dist_family_km": 171.7,
+        "dist_family_km": 177.2,
         "dist_hotel_km": 8.1,
         "dist_hotel_mi": 5.0,
         "bearing_from_hotel": "W (276\u00b0)",
@@ -8000,7 +8004,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.7
+        "dist_ship_km": 177.2
       },
       {
         "id": "ci41582552",
@@ -8018,7 +8022,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582552",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.8,
         "dist_hotel_mi": 4.2,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -8030,7 +8034,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41582544",
@@ -8048,7 +8052,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582544",
-        "dist_family_km": 169.9,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 6.6,
         "dist_hotel_mi": 4.1,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -8060,7 +8064,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.9
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41582536",
@@ -8078,7 +8082,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582536",
-        "dist_family_km": 169.7,
+        "dist_family_km": 175.3,
         "dist_hotel_km": 7.0,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -8090,7 +8094,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.7
+        "dist_ship_km": 175.3
       },
       {
         "id": "ci41582480",
@@ -8108,7 +8112,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582480",
-        "dist_family_km": 170.4,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 7.2,
         "dist_hotel_mi": 4.5,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -8120,7 +8124,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41582472",
@@ -8138,7 +8142,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582472",
-        "dist_family_km": 170.6,
+        "dist_family_km": 176.1,
         "dist_hotel_km": 9.5,
         "dist_hotel_mi": 5.9,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -8150,7 +8154,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.6
+        "dist_ship_km": 176.1
       },
       {
         "id": "ci41582416",
@@ -8168,7 +8172,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582416",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 5.9,
         "dist_hotel_mi": 3.7,
         "bearing_from_hotel": "W (273\u00b0)",
@@ -8180,7 +8184,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41582392",
@@ -8198,7 +8202,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582392",
-        "dist_family_km": 172.0,
+        "dist_family_km": 177.5,
         "dist_hotel_km": 10.1,
         "dist_hotel_mi": 6.3,
         "bearing_from_hotel": "W (271\u00b0)",
@@ -8210,7 +8214,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.0
+        "dist_ship_km": 177.5
       },
       {
         "id": "ci41582368",
@@ -8228,7 +8232,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582368",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.6,
         "dist_hotel_km": 7.0,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -8240,7 +8244,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.6
       },
       {
         "id": "ci41582352",
@@ -8258,7 +8262,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582352",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 5.6,
         "dist_hotel_mi": 3.5,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -8270,7 +8274,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41582328",
@@ -8288,7 +8292,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582328",
-        "dist_family_km": 170.0,
+        "dist_family_km": 175.5,
         "dist_hotel_km": 6.8,
         "dist_hotel_mi": 4.2,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -8300,7 +8304,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.0
+        "dist_ship_km": 175.5
       },
       {
         "id": "ci41582320",
@@ -8318,7 +8322,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582320",
-        "dist_family_km": 171.4,
+        "dist_family_km": 176.9,
         "dist_hotel_km": 9.2,
         "dist_hotel_mi": 5.7,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -8330,7 +8334,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.4
+        "dist_ship_km": 176.9
       },
       {
         "id": "ci41582312",
@@ -8348,7 +8352,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582312",
-        "dist_family_km": 172.4,
+        "dist_family_km": 177.9,
         "dist_hotel_km": 10.6,
         "dist_hotel_mi": 6.6,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -8360,7 +8364,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.4
+        "dist_ship_km": 177.9
       },
       {
         "id": "ci41582288",
@@ -8378,7 +8382,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582288",
-        "dist_family_km": 170.8,
+        "dist_family_km": 176.4,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (276\u00b0)",
@@ -8390,7 +8394,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.8
+        "dist_ship_km": 176.4
       },
       {
         "id": "ci41582280",
@@ -8408,7 +8412,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582280",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.7,
         "dist_hotel_km": 7.4,
         "dist_hotel_mi": 4.6,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -8420,7 +8424,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.7
       },
       {
         "id": "ci41582256",
@@ -8438,7 +8442,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582256",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.6,
         "dist_hotel_km": 7.1,
         "dist_hotel_mi": 4.4,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -8450,7 +8454,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.6
       },
       {
         "id": "ci41582240",
@@ -8468,7 +8472,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582240",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -8480,7 +8484,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41582232",
@@ -8498,7 +8502,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582232",
-        "dist_family_km": 169.7,
+        "dist_family_km": 175.2,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (265\u00b0)",
@@ -8510,7 +8514,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.7
+        "dist_ship_km": 175.2
       },
       {
         "id": "ci41582200",
@@ -8528,7 +8532,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582200",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.0,
         "dist_hotel_km": 8.6,
         "dist_hotel_mi": 5.3,
         "bearing_from_hotel": "WSW (258\u00b0)",
@@ -8540,7 +8544,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.0
       },
       {
         "id": "ci41582184",
@@ -8558,7 +8562,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582184",
-        "dist_family_km": 169.7,
+        "dist_family_km": 175.3,
         "dist_hotel_km": 7.5,
         "dist_hotel_mi": 4.7,
         "bearing_from_hotel": "W (262\u00b0)",
@@ -8570,7 +8574,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.7
+        "dist_ship_km": 175.3
       },
       {
         "id": "ci41582176",
@@ -8588,7 +8592,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582176",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.0,
         "dist_hotel_km": 7.1,
         "dist_hotel_mi": 4.4,
         "bearing_from_hotel": "W (261\u00b0)",
@@ -8600,7 +8604,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.0
       },
       {
         "id": "ci41582168",
@@ -8618,7 +8622,7 @@
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582168",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.0,
         "dist_hotel_mi": 3.7,
         "bearing_from_hotel": "W (265\u00b0)",
@@ -8630,7 +8634,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41582160",
@@ -8648,7 +8652,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582160",
-        "dist_family_km": 169.0,
+        "dist_family_km": 174.5,
         "dist_hotel_km": 7.1,
         "dist_hotel_mi": 4.4,
         "bearing_from_hotel": "WSW (257\u00b0)",
@@ -8660,7 +8664,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.0
+        "dist_ship_km": 174.5
       },
       {
         "id": "ci41582096",
@@ -8678,7 +8682,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582096",
-        "dist_family_km": 299.1,
+        "dist_family_km": 304.1,
         "dist_hotel_km": 189.8,
         "dist_hotel_mi": 117.9,
         "bearing_from_hotel": "NE (43\u00b0)",
@@ -8690,7 +8694,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 299.1
+        "dist_ship_km": 304.1
       },
       {
         "id": "ci41582088",
@@ -8708,7 +8712,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582088",
-        "dist_family_km": 169.1,
+        "dist_family_km": 174.6,
         "dist_hotel_km": 7.0,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "WSW (258\u00b0)",
@@ -8720,7 +8724,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.1
+        "dist_ship_km": 174.6
       },
       {
         "id": "ci41582080",
@@ -8738,7 +8742,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582080",
-        "dist_family_km": 181.6,
+        "dist_family_km": 180.7,
         "dist_hotel_km": 280.5,
         "dist_hotel_mi": 174.3,
         "bearing_from_hotel": "ESE (118\u00b0)",
@@ -8750,7 +8754,7 @@
           32.018,
           -117.428
         ],
-        "dist_ship_km": 181.6
+        "dist_ship_km": 180.7
       },
       {
         "id": "ci41582072",
@@ -8768,7 +8772,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582072",
-        "dist_family_km": 171.2,
+        "dist_family_km": 176.7,
         "dist_hotel_km": 9.5,
         "dist_hotel_mi": 5.9,
         "bearing_from_hotel": "W (268\u00b0)",
@@ -8780,7 +8784,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.2
+        "dist_ship_km": 176.7
       },
       {
         "id": "ci41582064",
@@ -8798,7 +8802,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582064",
-        "dist_family_km": 170.8,
+        "dist_family_km": 176.4,
         "dist_hotel_km": 7.8,
         "dist_hotel_mi": 4.8,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -8810,7 +8814,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.8
+        "dist_ship_km": 176.4
       },
       {
         "id": "ci41582056",
@@ -8828,7 +8832,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582056",
-        "dist_family_km": 170.6,
+        "dist_family_km": 176.1,
         "dist_hotel_km": 7.4,
         "dist_hotel_mi": 4.6,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -8840,7 +8844,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.6
+        "dist_ship_km": 176.1
       },
       {
         "id": "ci41582048",
@@ -8858,7 +8862,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582048",
-        "dist_family_km": 170.0,
+        "dist_family_km": 175.6,
         "dist_hotel_km": 6.7,
         "dist_hotel_mi": 4.2,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -8870,7 +8874,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.0
+        "dist_ship_km": 175.6
       },
       {
         "id": "ci41582032",
@@ -8888,7 +8892,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582032",
-        "dist_family_km": 171.1,
+        "dist_family_km": 176.6,
         "dist_hotel_km": 7.8,
         "dist_hotel_mi": 4.8,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -8900,7 +8904,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.1
+        "dist_ship_km": 176.6
       },
       {
         "id": "ci41582024",
@@ -8918,7 +8922,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582024",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.3,
         "dist_hotel_km": 5.5,
         "dist_hotel_mi": 3.4,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -8930,7 +8934,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.3
       },
       {
         "id": "ci41582008",
@@ -8948,7 +8952,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582008",
-        "dist_family_km": 171.5,
+        "dist_family_km": 177.1,
         "dist_hotel_km": 8.9,
         "dist_hotel_mi": 5.5,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -8960,7 +8964,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.5
+        "dist_ship_km": 177.1
       },
       {
         "id": "ci41581984",
@@ -8978,7 +8982,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581984",
-        "dist_family_km": 172.4,
+        "dist_family_km": 178.0,
         "dist_hotel_km": 10.1,
         "dist_hotel_mi": 6.3,
         "bearing_from_hotel": "W (274\u00b0)",
@@ -8990,7 +8994,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.4
+        "dist_ship_km": 178.0
       },
       {
         "id": "ci41581976",
@@ -9008,7 +9012,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581976",
-        "dist_family_km": 171.0,
+        "dist_family_km": 176.5,
         "dist_hotel_km": 7.0,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "W (275\u00b0)",
@@ -9020,7 +9024,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.0
+        "dist_ship_km": 176.5
       },
       {
         "id": "ci41581944",
@@ -9038,7 +9042,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581944",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 7.5,
         "dist_hotel_mi": 4.7,
         "bearing_from_hotel": "W (261\u00b0)",
@@ -9050,7 +9054,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41581936",
@@ -9068,7 +9072,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581936",
-        "dist_family_km": 169.7,
+        "dist_family_km": 175.2,
         "dist_hotel_km": 7.7,
         "dist_hotel_mi": 4.8,
         "bearing_from_hotel": "W (261\u00b0)",
@@ -9080,7 +9084,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.7
+        "dist_ship_km": 175.2
       },
       {
         "id": "ci41581920",
@@ -9098,7 +9102,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581920",
-        "dist_family_km": 169.0,
+        "dist_family_km": 174.5,
         "dist_hotel_km": 8.5,
         "dist_hotel_mi": 5.3,
         "bearing_from_hotel": "WSW (255\u00b0)",
@@ -9110,7 +9114,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.0
+        "dist_ship_km": 174.5
       },
       {
         "id": "ci41581904",
@@ -9128,7 +9132,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581904",
-        "dist_family_km": 169.7,
+        "dist_family_km": 175.2,
         "dist_hotel_km": 8.2,
         "dist_hotel_mi": 5.1,
         "bearing_from_hotel": "W (260\u00b0)",
@@ -9140,7 +9144,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.7
+        "dist_ship_km": 175.2
       },
       {
         "id": "ci41581888",
@@ -9158,7 +9162,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581888",
-        "dist_family_km": 170.8,
+        "dist_family_km": 176.4,
         "dist_hotel_km": 7.9,
         "dist_hotel_mi": 4.9,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -9170,7 +9174,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.8
+        "dist_ship_km": 176.4
       },
       {
         "id": "ci41581880",
@@ -9188,7 +9192,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581880",
-        "dist_family_km": 171.7,
+        "dist_family_km": 177.2,
         "dist_hotel_km": 9.8,
         "dist_hotel_mi": 6.1,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -9200,7 +9204,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.7
+        "dist_ship_km": 177.2
       },
       {
         "id": "ci41581872",
@@ -9218,7 +9222,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581872",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.7,
         "dist_hotel_km": 7.2,
         "dist_hotel_mi": 4.5,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -9230,7 +9234,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.7
       },
       {
         "id": "ci41581864",
@@ -9248,7 +9252,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581864",
-        "dist_family_km": 172.5,
+        "dist_family_km": 178.1,
         "dist_hotel_km": 9.6,
         "dist_hotel_mi": 6.0,
         "bearing_from_hotel": "W (277\u00b0)",
@@ -9260,7 +9264,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.5
+        "dist_ship_km": 178.1
       },
       {
         "id": "ci41581824",
@@ -9278,7 +9282,7 @@
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581824",
-        "dist_family_km": 171.1,
+        "dist_family_km": 176.7,
         "dist_hotel_km": 7.8,
         "dist_hotel_mi": 4.8,
         "bearing_from_hotel": "W (273\u00b0)",
@@ -9290,7 +9294,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.1
+        "dist_ship_km": 176.7
       },
       {
         "id": "ci41581816",
@@ -9308,7 +9312,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581816",
-        "dist_family_km": 170.8,
+        "dist_family_km": 176.3,
         "dist_hotel_km": 7.7,
         "dist_hotel_mi": 4.8,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -9320,7 +9324,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.8
+        "dist_ship_km": 176.3
       },
       {
         "id": "ci41581800",
@@ -9338,7 +9342,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581800",
-        "dist_family_km": 169.3,
+        "dist_family_km": 174.8,
         "dist_hotel_km": 7.6,
         "dist_hotel_mi": 4.7,
         "bearing_from_hotel": "WSW (258\u00b0)",
@@ -9350,7 +9354,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.3
+        "dist_ship_km": 174.8
       },
       {
         "id": "ci41581792",
@@ -9368,7 +9372,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581792",
-        "dist_family_km": 172.1,
+        "dist_family_km": 177.6,
         "dist_hotel_km": 10.1,
         "dist_hotel_mi": 6.3,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -9380,7 +9384,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.1
+        "dist_ship_km": 177.6
       },
       {
         "id": "ci41581784",
@@ -9398,7 +9402,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581784",
-        "dist_family_km": 171.1,
+        "dist_family_km": 176.6,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (278\u00b0)",
@@ -9410,7 +9414,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.1
+        "dist_ship_km": 176.6
       },
       {
         "id": "ci41581768",
@@ -9428,7 +9432,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581768",
-        "dist_family_km": 169.7,
+        "dist_family_km": 175.2,
         "dist_hotel_km": 7.3,
         "dist_hotel_mi": 4.5,
         "bearing_from_hotel": "W (262\u00b0)",
@@ -9440,7 +9444,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.7
+        "dist_ship_km": 175.2
       },
       {
         "id": "ci41581752",
@@ -9458,7 +9462,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581752",
-        "dist_family_km": 173.1,
+        "dist_family_km": 178.6,
         "dist_hotel_km": 9.5,
         "dist_hotel_mi": 5.9,
         "bearing_from_hotel": "W (281\u00b0)",
@@ -9470,7 +9474,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 173.1
+        "dist_ship_km": 178.6
       },
       {
         "id": "ci41581744",
@@ -9488,7 +9492,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581744",
-        "dist_family_km": 169.9,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 9.1,
         "dist_hotel_mi": 5.7,
         "bearing_from_hotel": "W (260\u00b0)",
@@ -9500,7 +9504,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.9
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41581736",
@@ -9518,7 +9522,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581736",
-        "dist_family_km": 169.3,
+        "dist_family_km": 174.8,
         "dist_hotel_km": 6.3,
         "dist_hotel_mi": 3.9,
         "bearing_from_hotel": "W (261\u00b0)",
@@ -9530,7 +9534,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.3
+        "dist_ship_km": 174.8
       },
       {
         "id": "ci41581720",
@@ -9548,7 +9552,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581720",
-        "dist_family_km": 171.2,
+        "dist_family_km": 176.8,
         "dist_hotel_km": 9.3,
         "dist_hotel_mi": 5.8,
         "bearing_from_hotel": "W (268\u00b0)",
@@ -9560,7 +9564,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.2
+        "dist_ship_km": 176.8
       },
       {
         "id": "ci41581712",
@@ -9578,7 +9582,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581712",
-        "dist_family_km": 170.0,
+        "dist_family_km": 175.5,
         "dist_hotel_km": 7.9,
         "dist_hotel_mi": 4.9,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -9590,7 +9594,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.0
+        "dist_ship_km": 175.5
       },
       {
         "id": "ci41581704",
@@ -9608,7 +9612,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581704",
-        "dist_family_km": 171.2,
+        "dist_family_km": 176.7,
         "dist_hotel_km": 7.5,
         "dist_hotel_mi": 4.7,
         "bearing_from_hotel": "W (274\u00b0)",
@@ -9620,7 +9624,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.2
+        "dist_ship_km": 176.7
       },
       {
         "id": "ci41581688",
@@ -9638,7 +9642,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581688",
-        "dist_family_km": 170.6,
+        "dist_family_km": 176.2,
         "dist_hotel_km": 8.3,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -9650,7 +9654,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.6
+        "dist_ship_km": 176.2
       },
       {
         "id": "ci41581680",
@@ -9668,7 +9672,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581680",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.7,
         "dist_hotel_km": 7.5,
         "dist_hotel_mi": 4.7,
         "bearing_from_hotel": "W (265\u00b0)",
@@ -9680,7 +9684,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.7
       },
       {
         "id": "ci41581664",
@@ -9698,7 +9702,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581664",
-        "dist_family_km": 170.4,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 7.1,
         "dist_hotel_mi": 4.4,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -9710,7 +9714,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41581656",
@@ -9728,7 +9732,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581656",
-        "dist_family_km": 171.1,
+        "dist_family_km": 176.7,
         "dist_hotel_km": 9.6,
         "dist_hotel_mi": 6.0,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -9740,7 +9744,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.1
+        "dist_ship_km": 176.7
       },
       {
         "id": "ci41581648",
@@ -9758,7 +9762,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581648",
-        "dist_family_km": 169.7,
+        "dist_family_km": 175.3,
         "dist_hotel_km": 7.9,
         "dist_hotel_mi": 4.9,
         "bearing_from_hotel": "W (261\u00b0)",
@@ -9770,7 +9774,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.7
+        "dist_ship_km": 175.3
       },
       {
         "id": "ci41581640",
@@ -9788,7 +9792,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581640",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.0,
         "dist_hotel_km": 7.9,
         "dist_hotel_mi": 4.9,
         "bearing_from_hotel": "W (259\u00b0)",
@@ -9800,7 +9804,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.0
       },
       {
         "id": "ci41581632",
@@ -9818,7 +9822,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581632",
-        "dist_family_km": 170.2,
+        "dist_family_km": 175.7,
         "dist_hotel_km": 7.1,
         "dist_hotel_mi": 4.4,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -9830,7 +9834,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.2
+        "dist_ship_km": 175.7
       },
       {
         "id": "ci41581624",
@@ -9848,7 +9852,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581624",
-        "dist_family_km": 170.8,
+        "dist_family_km": 176.3,
         "dist_hotel_km": 8.3,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (268\u00b0)",
@@ -9860,7 +9864,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.8
+        "dist_ship_km": 176.3
       },
       {
         "id": "ci41581616",
@@ -9878,7 +9882,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581616",
-        "dist_family_km": 170.6,
+        "dist_family_km": 176.1,
         "dist_hotel_km": 8.5,
         "dist_hotel_mi": 5.3,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -9890,7 +9894,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.6
+        "dist_ship_km": 176.1
       },
       {
         "id": "ci41581592",
@@ -9908,7 +9912,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581592",
-        "dist_family_km": 171.5,
+        "dist_family_km": 177.0,
         "dist_hotel_km": 8.4,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (273\u00b0)",
@@ -9920,7 +9924,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.5
+        "dist_ship_km": 177.0
       },
       {
         "id": "ci41581576",
@@ -9938,7 +9942,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581576",
-        "dist_family_km": 170.0,
+        "dist_family_km": 175.6,
         "dist_hotel_km": 8.3,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (262\u00b0)",
@@ -9950,7 +9954,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.0
+        "dist_ship_km": 175.6
       },
       {
         "id": "ci41581568",
@@ -9968,7 +9972,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581568",
-        "dist_family_km": 173.5,
+        "dist_family_km": 179.0,
         "dist_hotel_km": 9.5,
         "dist_hotel_mi": 5.9,
         "bearing_from_hotel": "WNW (284\u00b0)",
@@ -9980,7 +9984,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 173.5
+        "dist_ship_km": 179.0
       },
       {
         "id": "ci41581560",
@@ -9998,7 +10002,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581560",
-        "dist_family_km": 170.4,
+        "dist_family_km": 176.0,
         "dist_hotel_km": 7.1,
         "dist_hotel_mi": 4.4,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -10010,7 +10014,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 176.0
       },
       {
         "id": "ci41581552",
@@ -10028,7 +10032,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581552",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.3,
         "dist_hotel_km": 7.0,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -10040,7 +10044,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.3
       },
       {
         "id": "ci41581544",
@@ -10058,7 +10062,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581544",
-        "dist_family_km": 169.9,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -10070,7 +10074,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.9
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41581536",
@@ -10088,7 +10092,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581536",
-        "dist_family_km": 169.4,
+        "dist_family_km": 175.0,
         "dist_hotel_km": 7.3,
         "dist_hotel_mi": 4.5,
         "bearing_from_hotel": "W (260\u00b0)",
@@ -10100,7 +10104,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.4
+        "dist_ship_km": 175.0
       },
       {
         "id": "ci41581528",
@@ -10118,7 +10122,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581528",
-        "dist_family_km": 169.7,
+        "dist_family_km": 175.2,
         "dist_hotel_km": 8.0,
         "dist_hotel_mi": 5.0,
         "bearing_from_hotel": "W (260\u00b0)",
@@ -10130,7 +10134,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.7
+        "dist_ship_km": 175.2
       },
       {
         "id": "ci41581520",
@@ -10148,7 +10152,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581520",
-        "dist_family_km": 170.6,
+        "dist_family_km": 176.1,
         "dist_hotel_km": 9.2,
         "dist_hotel_mi": 5.7,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -10160,7 +10164,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.6
+        "dist_ship_km": 176.1
       },
       {
         "id": "ci41581512",
@@ -10178,7 +10182,7 @@
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581512",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.8,
         "dist_hotel_km": 7.4,
         "dist_hotel_mi": 4.6,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -10190,7 +10194,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.8
       },
       {
         "id": "ci41581488",
@@ -10208,7 +10212,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581488",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.6,
         "dist_hotel_km": 8.1,
         "dist_hotel_mi": 5.0,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -10220,7 +10224,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.6
       },
       {
         "id": "ci41581480",
@@ -10238,7 +10242,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581480",
-        "dist_family_km": 169.5,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 7.9,
         "dist_hotel_mi": 4.9,
         "bearing_from_hotel": "W (260\u00b0)",
@@ -10250,7 +10254,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.5
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41581472",
@@ -10268,7 +10272,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581472",
-        "dist_family_km": 169.8,
+        "dist_family_km": 175.4,
         "dist_hotel_km": 7.4,
         "dist_hotel_mi": 4.6,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -10280,7 +10284,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.8
+        "dist_ship_km": 175.4
       },
       {
         "id": "ci41581448",
@@ -10298,7 +10302,7 @@
         "pager_alert": null,
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581448",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.8,
         "dist_hotel_km": 6.9,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "W (269\u00b0)",
@@ -10310,7 +10314,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.8
       },
       {
         "id": "ci41581440",
@@ -10328,7 +10332,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581440",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.6,
         "dist_hotel_km": 7.1,
         "dist_hotel_mi": 4.4,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -10340,7 +10344,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.6
       },
       {
         "id": "ci41581432",
@@ -10358,7 +10362,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581432",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.7,
         "dist_hotel_km": 7.2,
         "dist_hotel_mi": 4.5,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -10370,7 +10374,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.7
       },
       {
         "id": "ci41581424",
@@ -10388,7 +10392,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581424",
-        "dist_family_km": 356.0,
+        "dist_family_km": 361.3,
         "dist_hotel_km": 216.2,
         "dist_hotel_mi": 134.3,
         "bearing_from_hotel": "NNE (21\u00b0)",
@@ -10400,7 +10404,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 356.0
+        "dist_ship_km": 361.3
       },
       {
         "id": "ci41581416",
@@ -10418,7 +10422,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581416",
-        "dist_family_km": 170.4,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 7.9,
         "dist_hotel_mi": 4.9,
         "bearing_from_hotel": "W (266\u00b0)",
@@ -10430,7 +10434,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41581408",
@@ -10448,7 +10452,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581408",
-        "dist_family_km": 171.6,
+        "dist_family_km": 177.1,
         "dist_hotel_km": 9.0,
         "dist_hotel_mi": 5.6,
         "bearing_from_hotel": "W (271\u00b0)",
@@ -10460,7 +10464,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.6
+        "dist_ship_km": 177.1
       },
       {
         "id": "ci41581400",
@@ -10478,7 +10482,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581400",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.8,
         "dist_hotel_km": 8.3,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -10490,7 +10494,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.8
       },
       {
         "id": "ci41581392",
@@ -10508,7 +10512,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581392",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.7,
         "dist_hotel_km": 8.4,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (263\u00b0)",
@@ -10520,7 +10524,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.7
       },
       {
         "id": "ci41581384",
@@ -10538,7 +10542,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581384",
-        "dist_family_km": 169.4,
+        "dist_family_km": 174.9,
         "dist_hotel_km": 9.0,
         "dist_hotel_mi": 5.6,
         "bearing_from_hotel": "WSW (257\u00b0)",
@@ -10550,7 +10554,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.4
+        "dist_ship_km": 174.9
       },
       {
         "id": "ci41581376",
@@ -10568,7 +10572,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581376",
-        "dist_family_km": 169.6,
+        "dist_family_km": 175.1,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -10580,7 +10584,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.6
+        "dist_ship_km": 175.1
       },
       {
         "id": "ci41581368",
@@ -10598,7 +10602,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581368",
-        "dist_family_km": 171.7,
+        "dist_family_km": 177.2,
         "dist_hotel_km": 9.2,
         "dist_hotel_mi": 5.7,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -10610,7 +10614,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.7
+        "dist_ship_km": 177.2
       },
       {
         "id": "ci41581360",
@@ -10628,7 +10632,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581360",
-        "dist_family_km": 171.6,
+        "dist_family_km": 177.1,
         "dist_hotel_km": 10.1,
         "dist_hotel_mi": 6.3,
         "bearing_from_hotel": "W (268\u00b0)",
@@ -10640,7 +10644,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.6
+        "dist_ship_km": 177.1
       },
       {
         "id": "ci41581336",
@@ -10658,7 +10662,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581336",
-        "dist_family_km": 170.1,
+        "dist_family_km": 175.7,
         "dist_hotel_km": 6.9,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -10670,7 +10674,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.1
+        "dist_ship_km": 175.7
       },
       {
         "id": "ci41581328",
@@ -10688,7 +10692,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581328",
-        "dist_family_km": 170.7,
+        "dist_family_km": 176.2,
         "dist_hotel_km": 9.0,
         "dist_hotel_mi": 5.6,
         "bearing_from_hotel": "W (265\u00b0)",
@@ -10700,7 +10704,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.7
+        "dist_ship_km": 176.2
       },
       {
         "id": "ci41581320",
@@ -10718,7 +10722,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581320",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 7.2,
         "dist_hotel_mi": 4.5,
         "bearing_from_hotel": "W (268\u00b0)",
@@ -10730,7 +10734,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41581312",
@@ -10748,7 +10752,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581312",
-        "dist_family_km": 171.4,
+        "dist_family_km": 176.9,
         "dist_hotel_km": 6.5,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "WNW (282\u00b0)",
@@ -10760,7 +10764,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.4
+        "dist_ship_km": 176.9
       },
       {
         "id": "ci41581304",
@@ -10778,7 +10782,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581304",
-        "dist_family_km": 171.0,
+        "dist_family_km": 176.6,
         "dist_hotel_km": 8.2,
         "dist_hotel_mi": 5.1,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -10790,7 +10794,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.0
+        "dist_ship_km": 176.6
       },
       {
         "id": "ci41581296",
@@ -10808,7 +10812,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581296",
-        "dist_family_km": 171.2,
+        "dist_family_km": 176.7,
         "dist_hotel_km": 7.6,
         "dist_hotel_mi": 4.7,
         "bearing_from_hotel": "W (274\u00b0)",
@@ -10820,7 +10824,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.2
+        "dist_ship_km": 176.7
       },
       {
         "id": "ci41581280",
@@ -10838,7 +10842,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581280",
-        "dist_family_km": 169.4,
+        "dist_family_km": 175.0,
         "dist_hotel_km": 7.3,
         "dist_hotel_mi": 4.5,
         "bearing_from_hotel": "W (260\u00b0)",
@@ -10850,7 +10854,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.4
+        "dist_ship_km": 175.0
       },
       {
         "id": "ci41581272",
@@ -10868,7 +10872,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581272",
-        "dist_family_km": 170.3,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -10880,7 +10884,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.3
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41581264",
@@ -10898,7 +10902,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581264",
-        "dist_family_km": 172.3,
+        "dist_family_km": 177.9,
         "dist_hotel_km": 6.9,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "WNW (289\u00b0)",
@@ -10910,7 +10914,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.3
+        "dist_ship_km": 177.9
       },
       {
         "id": "ci41581256",
@@ -10928,7 +10932,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581256",
-        "dist_family_km": 171.6,
+        "dist_family_km": 177.1,
         "dist_hotel_km": 7.8,
         "dist_hotel_mi": 4.8,
         "bearing_from_hotel": "W (276\u00b0)",
@@ -10940,7 +10944,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.6
+        "dist_ship_km": 177.1
       },
       {
         "id": "ci41581248",
@@ -10958,7 +10962,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581248",
-        "dist_family_km": 172.3,
+        "dist_family_km": 177.9,
         "dist_hotel_km": 8.5,
         "dist_hotel_mi": 5.3,
         "bearing_from_hotel": "W (279\u00b0)",
@@ -10970,7 +10974,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.3
+        "dist_ship_km": 177.9
       },
       {
         "id": "ci41581240",
@@ -10988,7 +10992,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581240",
-        "dist_family_km": 171.3,
+        "dist_family_km": 176.8,
         "dist_hotel_km": 9.7,
         "dist_hotel_mi": 6.0,
         "bearing_from_hotel": "W (268\u00b0)",
@@ -11000,7 +11004,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.3
+        "dist_ship_km": 176.8
       },
       {
         "id": "ci41581232",
@@ -11018,7 +11022,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581232",
-        "dist_family_km": 171.4,
+        "dist_family_km": 177.0,
         "dist_hotel_km": 8.6,
         "dist_hotel_mi": 5.3,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -11030,7 +11034,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.4
+        "dist_ship_km": 177.0
       },
       {
         "id": "ci41581224",
@@ -11048,7 +11052,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581224",
-        "dist_family_km": 172.6,
+        "dist_family_km": 178.1,
         "dist_hotel_km": 7.6,
         "dist_hotel_mi": 4.7,
         "bearing_from_hotel": "WNW (287\u00b0)",
@@ -11060,7 +11064,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 172.6
+        "dist_ship_km": 178.1
       },
       {
         "id": "ci41581216",
@@ -11078,7 +11082,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581216",
-        "dist_family_km": 169.4,
+        "dist_family_km": 175.0,
         "dist_hotel_km": 6.9,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "W (261\u00b0)",
@@ -11090,7 +11094,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.4
+        "dist_ship_km": 175.0
       },
       {
         "id": "ci41581208",
@@ -11108,7 +11112,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581208",
-        "dist_family_km": 171.0,
+        "dist_family_km": 176.5,
         "dist_hotel_km": 9.4,
         "dist_hotel_mi": 5.8,
         "bearing_from_hotel": "W (267\u00b0)",
@@ -11120,7 +11124,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.0
+        "dist_ship_km": 176.5
       },
       {
         "id": "ci41581200",
@@ -11138,7 +11142,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581200",
-        "dist_family_km": 168.3,
+        "dist_family_km": 173.8,
         "dist_hotel_km": 6.9,
         "dist_hotel_mi": 4.3,
         "bearing_from_hotel": "WSW (251\u00b0)",
@@ -11150,7 +11154,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 168.3
+        "dist_ship_km": 173.8
       },
       {
         "id": "ci41581192",
@@ -11168,7 +11172,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581192",
-        "dist_family_km": 170.8,
+        "dist_family_km": 176.3,
         "dist_hotel_km": 8.3,
         "dist_hotel_mi": 5.2,
         "bearing_from_hotel": "W (268\u00b0)",
@@ -11180,7 +11184,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.8
+        "dist_ship_km": 176.3
       },
       {
         "id": "ci41581184",
@@ -11198,7 +11202,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581184",
-        "dist_family_km": 171.4,
+        "dist_family_km": 177.0,
         "dist_hotel_km": 7.9,
         "dist_hotel_mi": 4.9,
         "bearing_from_hotel": "W (275\u00b0)",
@@ -11210,7 +11214,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.4
+        "dist_ship_km": 177.0
       },
       {
         "id": "ci41581176",
@@ -11228,7 +11232,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581176",
-        "dist_family_km": 170.7,
+        "dist_family_km": 176.2,
         "dist_hotel_km": 9.7,
         "dist_hotel_mi": 6.0,
         "bearing_from_hotel": "W (264\u00b0)",
@@ -11240,7 +11244,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.7
+        "dist_ship_km": 176.2
       },
       {
         "id": "ci41581168",
@@ -11258,7 +11262,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581168",
-        "dist_family_km": 170.7,
+        "dist_family_km": 176.2,
         "dist_hotel_km": 10.3,
         "dist_hotel_mi": 6.4,
         "bearing_from_hotel": "W (262\u00b0)",
@@ -11270,7 +11274,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.7
+        "dist_ship_km": 176.2
       },
       {
         "id": "ci41581160",
@@ -11288,7 +11292,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581160",
-        "dist_family_km": 168.5,
+        "dist_family_km": 174.1,
         "dist_hotel_km": 7.3,
         "dist_hotel_mi": 4.5,
         "bearing_from_hotel": "WSW (253\u00b0)",
@@ -11300,7 +11304,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 168.5
+        "dist_ship_km": 174.1
       },
       {
         "id": "ci10262030",
@@ -11318,7 +11322,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci10262030",
-        "dist_family_km": 169.4,
+        "dist_family_km": 174.9,
         "dist_hotel_km": 7.5,
         "dist_hotel_mi": 4.7,
         "bearing_from_hotel": "W (259\u00b0)",
@@ -11330,7 +11334,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.4
+        "dist_ship_km": 174.9
       },
       {
         "id": "ci41581152",
@@ -11348,7 +11352,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581152",
-        "dist_family_km": 170.0,
+        "dist_family_km": 175.6,
         "dist_hotel_km": 10.0,
         "dist_hotel_mi": 6.2,
         "bearing_from_hotel": "W (259\u00b0)",
@@ -11360,7 +11364,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.0
+        "dist_ship_km": 175.6
       },
       {
         "id": "ci41581144",
@@ -11378,7 +11382,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581144",
-        "dist_family_km": 169.3,
+        "dist_family_km": 174.8,
         "dist_hotel_km": 8.0,
         "dist_hotel_mi": 5.0,
         "bearing_from_hotel": "WSW (258\u00b0)",
@@ -11390,7 +11394,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 169.3
+        "dist_ship_km": 174.8
       },
       {
         "id": "ci41581136",
@@ -11402,13 +11406,13 @@
         "lon": -118.4598,
         "depth_km": 12.8,
         "tsunami": 1,
-        "felt": 28932,
+        "felt": 28936,
         "cdi": 5.6,
         "mmi": 5.277,
         "pager_alert": "green",
         "shakealert": true,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
-        "dist_family_km": 170.4,
+        "dist_family_km": 175.9,
         "dist_hotel_km": 6.4,
         "dist_hotel_mi": 4.0,
         "bearing_from_hotel": "W (272\u00b0)",
@@ -11420,7 +11424,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 170.4
+        "dist_ship_km": 175.9
       },
       {
         "id": "ci41581064",
@@ -11438,7 +11442,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581064",
-        "dist_family_km": 171.1,
+        "dist_family_km": 176.7,
         "dist_hotel_km": 8.6,
         "dist_hotel_mi": 5.3,
         "bearing_from_hotel": "W (270\u00b0)",
@@ -11450,7 +11454,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 171.1
+        "dist_ship_km": 176.7
       },
       {
         "id": "ci41581056",
@@ -11468,7 +11472,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581056",
-        "dist_family_km": 143.8,
+        "dist_family_km": 144.2,
         "dist_hotel_km": 229.1,
         "dist_hotel_mi": 142.4,
         "bearing_from_hotel": "ESE (118\u00b0)",
@@ -11480,7 +11484,7 @@
           32.353,
           -117.613
         ],
-        "dist_ship_km": 143.8
+        "dist_ship_km": 144.2
       },
       {
         "id": "ci41581016",
@@ -11498,7 +11502,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581016",
-        "dist_family_km": 326.4,
+        "dist_family_km": 331.9,
         "dist_hotel_km": 158.8,
         "dist_hotel_mi": 98.7,
         "bearing_from_hotel": "NNW (337\u00b0)",
@@ -11510,7 +11514,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 326.4
+        "dist_ship_km": 331.9
       },
       {
         "id": "ci41581008",
@@ -11528,7 +11532,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581008",
-        "dist_family_km": 211.3,
+        "dist_family_km": 216.9,
         "dist_hotel_km": 45.8,
         "dist_hotel_mi": 28.5,
         "bearing_from_hotel": "N (356\u00b0)",
@@ -11540,7 +11544,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 211.3
+        "dist_ship_km": 216.9
       },
       {
         "id": "us6000ue2m",
@@ -11558,7 +11562,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue2m",
-        "dist_family_km": 1303.5,
+        "dist_family_km": 1302.1,
         "dist_hotel_km": 1373.9,
         "dist_hotel_mi": 853.7,
         "bearing_from_hotel": "E (95\u00b0)",
@@ -11570,7 +11574,7 @@
           23.194,
           -106.421
         ],
-        "dist_ship_km": 1303.5
+        "dist_ship_km": 1302.1
       },
       {
         "id": "ci41580904",
@@ -11588,7 +11592,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580904",
-        "dist_family_km": 207.8,
+        "dist_family_km": 213.4,
         "dist_hotel_km": 43.9,
         "dist_hotel_mi": 27.3,
         "bearing_from_hotel": "N (3\u00b0)",
@@ -11600,7 +11604,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 207.8
+        "dist_ship_km": 213.4
       },
       {
         "id": "ci41580888",
@@ -11618,7 +11622,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580888",
-        "dist_family_km": 292.9,
+        "dist_family_km": 298.2,
         "dist_hotel_km": 132.3,
         "dist_hotel_mi": 82.2,
         "bearing_from_hotel": "NW (312\u00b0)",
@@ -11630,7 +11634,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 292.9
+        "dist_ship_km": 298.2
       },
       {
         "id": "us6000ue0m",
@@ -11648,7 +11652,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue0m",
-        "dist_family_km": 887.7,
+        "dist_family_km": 888.1,
         "dist_hotel_km": 912.2,
         "dist_hotel_mi": 566.8,
         "bearing_from_hotel": "E (80\u00b0)",
@@ -11660,7 +11664,7 @@
           31.817,
           -117.317
         ],
-        "dist_ship_km": 887.7
+        "dist_ship_km": 888.1
       },
       {
         "id": "ci41580768",
@@ -11678,7 +11682,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580768",
-        "dist_family_km": 283.4,
+        "dist_family_km": 288.8,
         "dist_hotel_km": 122.3,
         "dist_hotel_mi": 76.0,
         "bearing_from_hotel": "NW (312\u00b0)",
@@ -11690,7 +11694,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 283.4
+        "dist_ship_km": 288.8
       },
       {
         "id": "ci41580744",
@@ -11708,7 +11712,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580744",
-        "dist_family_km": 373.4,
+        "dist_family_km": 378.7,
         "dist_hotel_km": 229.0,
         "dist_hotel_mi": 142.3,
         "bearing_from_hotel": "NNE (17\u00b0)",
@@ -11720,7 +11724,7 @@
           33.746,
           -118.276
         ],
-        "dist_ship_km": 373.4
+        "dist_ship_km": 378.7
       },
       {
         "id": "tx2026xioxdl",
@@ -11738,7 +11742,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xioxdl",
-        "dist_family_km": 1354.1,
+        "dist_family_km": 1352.7,
         "dist_hotel_km": 1423.2,
         "dist_hotel_mi": 884.3,
         "bearing_from_hotel": "E (94\u00b0)",
@@ -11750,7 +11754,7 @@
           23.194,
           -106.421
         ],
-        "dist_ship_km": 1354.1
+        "dist_ship_km": 1352.7
       },
       {
         "id": "ci41580680",
@@ -11768,7 +11772,7 @@
         "pager_alert": null,
         "shakealert": false,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580680",
-        "dist_family_km": 190.3,
+        "dist_family_km": 194.8,
         "dist_hotel_km": 136.1,
         "dist_hotel_mi": 84.6,
         "bearing_from_hotel": "E (80\u00b0)",
@@ -11780,7 +11784,7 @@
           33.705,
           -118.252
         ],
-        "dist_ship_km": 190.3
+        "dist_ship_km": 194.8
       }
     ],
     "error": null
@@ -12097,6 +12101,14 @@
         "lon": -117.68251,
         "sog": 18.6,
         "heading": 164.0
+      },
+      {
+        "collected_at": "2026-11-30T06:22:01Z",
+        "seen_at": "2026-11-30T06:16:41Z",
+        "lat": 32.42142,
+        "lon": -117.6656,
+        "sog": 18.4,
+        "heading": 159.0
       }
     ],
     "snapshots": [
@@ -12398,6 +12410,16 @@
         "swell_period_s": 10.25,
         "wind_mph": 10.7,
         "pressure_hpa": 1017.0,
+        "quake_count": 149
+      },
+      {
+        "collected_at": "2026-11-30T06:22:01Z",
+        "trip_day": 3,
+        "temp_f": 67.4,
+        "wave_ft": 4.724,
+        "swell_period_s": 10.25,
+        "wind_mph": 10.6,
+        "pressure_hpa": 1016.8,
         "quake_count": 149
       }
     ],
