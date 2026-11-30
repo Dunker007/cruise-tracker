@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:37:01Z",
+  "generated_at": "2026-11-30T00:41:02Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Voyage",
@@ -19,8 +19,8 @@
     },
     "family_mode": "ship-ais",
     "family_coords": {
-      "lat": 33.71596,
-      "lon": -118.26268
+      "lat": 33.70884,
+      "lon": -118.24833
     },
     "ship_to_family_km": 0.0,
     "itinerary": [
@@ -365,26 +365,26 @@
       "pavlus": "https://pavlus.com/ship-tracker/norwegian-cruise-line/"
     },
     "ais": {
-      "lat": 33.71596,
-      "lon": -118.26268,
-      "sog": 9.1,
-      "cog": 121.8,
-      "heading": 122,
+      "lat": 33.70884,
+      "lon": -118.24833,
+      "sog": 10,
+      "cog": 143.8,
+      "heading": 146,
       "destination": "MX CSL",
       "eta": "12-01 17:15",
-      "seen": "2026-11-30T00:34:12Z",
+      "seen": "2026-11-30T00:39:15Z",
       "source": "aishub",
       "status": "live"
     },
     "bridge_cam": {
       "status": "ok",
       "new_frame": true,
-      "sha256": "21793d1fa478",
-      "bytes": 60264,
+      "sha256": "3c279142a24c",
+      "bytes": 65503,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261130_003701"
+      "captured_at": "20261130_004102"
     },
-    "cam_frame_count": 21,
+    "cam_frame_count": 22,
     "cam_timelapse": [
       {
         "file": "./cam/frames/encore_20261129_230002.jpg",
@@ -469,6 +469,10 @@
       {
         "file": "./cam/frames/encore_20261130_003701.jpg",
         "label": "2026-11-30 00:37 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261130_004102.jpg",
+        "label": "2026-11-30 00:41 UTC"
       }
     ],
     "cam_timelapse_inbound": [
@@ -11403,6 +11407,14 @@
         "lon": -118.26268,
         "sog": 9.1,
         "heading": 122.0
+      },
+      {
+        "collected_at": "2026-11-30T00:41:02Z",
+        "seen_at": "2026-11-30T00:39:15Z",
+        "lat": 33.70884,
+        "lon": -118.24833,
+        "sog": 10.0,
+        "heading": 146.0
       }
     ],
     "snapshots": [
