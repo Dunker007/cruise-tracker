@@ -39,6 +39,27 @@ import {
 } from './hourBand.js';
 import { applyUsgsFeatures, swarmPulse, ageLabel, quakeZone, USGS_CORRIDOR_URL, USGS_LOCAL_URL } from './quake.js';
 
+const GH_DATA_BASE = 'https://dunker007.github.io/cruise-tracker';
+const GH_RAW_BASE = 'https://raw.githubusercontent.com/Dunker007/cruise-tracker/main/docs';
+
+function isLocalDevHost() {
+  if (typeof window === 'undefined') return false;
+  const h = window.location.hostname;
+  return h === '127.0.0.1' || h === 'localhost';
+}
+
+function liveMediaUrl(relPath) {
+  const clean = String(relPath || '').replace(/^\.?\//, '');
+  return isLocalDevHost() ? `./${clean}` : `${GH_DATA_BASE}/${clean}`;
+}
+
+function fallbackRawMedia(e) {
+  const cur = e.currentTarget?.src || '';
+  if (cur.startsWith(GH_DATA_BASE)) {
+    e.currentTarget.src = cur.replace(GH_DATA_BASE, GH_RAW_BASE);
+  }
+}
+
 const WMO_MAP = {
   0: 'Clear sky',
   1: 'Mainly clear',
@@ -293,9 +314,27 @@ export default function App() {
 
   const loadSnapshot = useCallback(async ({ onlyIfNewer = false } = {}) => {
     try {
-      const res = await fetch(`./data/voyage-data.json?t=${Date.now()}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
+      const ts = Date.now();
+      const urls = isLocalDevHost()
+        ? [`./data/voyage-data.json?t=${ts}`]
+        : [
+            `${GH_DATA_BASE}/data/voyage-data.json?t=${ts}`,
+            `${GH_RAW_BASE}/data/voyage-data.json?t=${ts}`,
+            `./data/voyage-data.json?t=${ts}`,
+          ];
+      let json = null;
+      let lastErr = null;
+      for (const u of urls) {
+        try {
+          const res = await fetch(u);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          json = await res.json();
+          if (json?.generated_at) break;
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+      if (!json) throw lastErr || new Error('Snapshot unavailable');
       const current = dataRef.current;
       if (onlyIfNewer && current && Date.parse(json.generated_at) <= Date.parse(current.generated_at)) {
         return null;
@@ -1141,7 +1180,12 @@ export default function App() {
                 return (
                   <>
                     <img
-                      src={activeFrame ? activeFrame.file : `./cam/latest.jpg?t=${data.generated_at}`}
+                      src={
+                        activeFrame
+                          ? liveMediaUrl(activeFrame.file)
+                          : liveMediaUrl(`cam/latest.jpg?t=${encodeURIComponent(data.generated_at)}`)
+                      }
+                      onError={fallbackRawMedia}
                       alt="View from Norwegian Encore's bridge, looking forward over the bow"
                       decoding="async"
                     />
@@ -1796,7 +1840,8 @@ export default function App() {
                 <div className="cam-frame" style={{ aspectRatio: '16 / 9' }}>
                   {currentCam.type === 'image' && (
                     <img
-                      src={`.${currentCam.src}?t=${data.generated_at}`}
+                      src={liveMediaUrl(`${currentCam.src}?t=${encodeURIComponent(data.generated_at)}`)}
+                      onError={fallbackRawMedia}
                       alt={currentCam.name}
                     />
                   )}

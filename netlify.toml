@@ -1,7 +1,8 @@
-# docs/ is the live tree. The collector already pushes the voyage file and the bow cam into it.
-# A rebuild from web/ would freeze that feed at whatever JSON was last committed.
+# docs/index.html and docs/assets/ are served from Netlify (cruise.dlxstudios.ai), while 15-minute
+# live telemetry (docs/data/, docs/cam/) is read directly from GitHub Pages CDN so data commits burn 0 Netlify credits.
 [build]
   publish = "docs"
+  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- docs/index.html docs/assets/ netlify.toml"
 
 [build.processing]
   skip_processing = true

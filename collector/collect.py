@@ -1654,7 +1654,7 @@ def publish_live_data(now_iso: str, json_text: str, latest_bytes: bytes | None):
         _git("add", "docs/data/voyage-data.json", "docs/cam", check=True)
         diff = _git("diff", "--cached", "--quiet")
         if diff.returncode != 0:
-            _git("commit", "-m", f"data(auto): telemetry snapshot {now_iso}", check=True)
+            _git("commit", "-m", f"data(auto): telemetry snapshot {now_iso} [skip netlify]", check=True)
             for attempt in range(3):
                 push = _git("push", "origin", "main")
                 if push.returncode == 0:

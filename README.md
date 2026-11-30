@@ -82,14 +82,14 @@ Expired NWS alerts are hidden. Raw NOAA Buoy, DART/NTWC, `TelemetryCharts`, and 
 
 ## Deploy
 
-Netlify publishes the `docs/` folder as static files. There is no build command. `netlify.toml` sets `skip_processing = true`. A push to `main` updates Netlify and also the GitHub Pages copy of the same `docs/` folder. Neither host runs Vite. Hashed files in `docs/assets/` must stay committed. Do not gitignore them.
+Netlify publishes `docs/index.html` and `docs/assets/` as static files (`skip_processing = true`, with `build.ignore` skipping deploys whenever `docs/index.html`, `docs/assets/`, and `netlify.toml` are unchanged). **Never remove `[skip netlify]` from automated `data(auto)` commits**: Netlify charges 15 credits per production deploy, so automated 15-minute collector commits skip Netlify deploys (`0 credits`) while GitHub Pages (`https://dunker007.github.io/cruise-tracker/`) publishes `docs/data/voyage-data.json` and `docs/cam/` for free with `Access-Control-Allow-Origin: *`. Neither host runs Vite. Hashed files in `docs/assets/` must stay committed. Do not gitignore them.
 
 Two copies of the voyage file exist on purpose:
 
-- `web/public/data/voyage-data.json` and `web/public/cam/` are what http://127.0.0.1:5178 reads.
-- `docs/data/voyage-data.json` and `docs/cam/` are what https://cruise.dlxstudios.ai reads.
+- `web/public/data/voyage-data.json` and `web/public/cam/` are what http://127.0.0.1:5178 reads locally.
+- `docs/data/voyage-data.json` and `docs/cam/` (served via GitHub Pages CDN with raw GitHub fallback) are what https://cruise.dlxstudios.ai reads in production.
 
-The collector writes the public copy first. `--publish` then rebases onto `origin/main`, copies into `docs/`, and commits only `docs/data/voyage-data.json` and `docs/cam`. If you edit one copy and not the other, local and live will disagree. Do not leave unrelated files staged while the collector runs.
+The collector writes the public copy first. `--publish` then rebases onto `origin/main`, copies into `docs/`, and commits only `docs/data/voyage-data.json` and `docs/cam` with `[skip netlify]`. If you edit one copy and not the other, local and live will disagree. Do not leave unrelated files staged while the collector runs.
 
 To change the page:
 
