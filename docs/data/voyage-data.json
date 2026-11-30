@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:26:02Z",
+  "generated_at": "2026-11-30T00:30:02Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Voyage",
@@ -19,8 +19,8 @@
     },
     "family_mode": "ship-ais",
     "family_coords": {
-      "lat": 33.73088,
-      "lon": -118.2735
+      "lat": 33.72473,
+      "lon": -118.27068
     },
     "ship_to_family_km": 0.0,
     "itinerary": [
@@ -365,20 +365,20 @@
       "pavlus": "https://pavlus.com/ship-tracker/norwegian-cruise-line/"
     },
     "ais": {
-      "lat": 33.73088,
-      "lon": -118.2735,
-      "sog": 5.7,
-      "cog": 153.9,
-      "heading": 152,
+      "lat": 33.72473,
+      "lon": -118.27068,
+      "sog": 5.9,
+      "cog": 161.6,
+      "heading": 161,
       "destination": "MX CSL",
       "eta": "12-01 17:15",
-      "seen": "2026-11-30T00:24:51Z",
+      "seen": "2026-11-30T00:29:00Z",
       "source": "aisstream",
       "status": "live"
     },
     "bridge_cam": {
       "status": "ok",
-      "new_frame": true,
+      "new_frame": false,
       "sha256": "c114fb2b8886",
       "bytes": 61573,
       "path": "/cam/latest.jpg",
@@ -11341,6 +11341,14 @@
         "lon": -118.2735,
         "sog": 5.7,
         "heading": 152.0
+      },
+      {
+        "collected_at": "2026-11-30T00:30:02Z",
+        "seen_at": "2026-11-30T00:29:00Z",
+        "lat": 33.72473,
+        "lon": -118.27068,
+        "sog": 5.9,
+        "heading": 161.0
       }
     ],
     "snapshots": [
