@@ -1,5 +1,5 @@
-# docs/index.html and docs/assets/ are served from Netlify (cruise.dlxstudios.ai), while 15-minute
-# live telemetry (docs/data/, docs/cam/) is read directly from GitHub Pages CDN so data commits burn 0 Netlify credits.
+# Static shell (docs/index.html + docs/assets/) is served on cruise.dlxstudios.ai;
+# 15-minute live voyage JSON & bow-cam frames load from GitHub Pages CDN at 0 Netlify deploy cost.
 [build]
   publish = "docs"
   ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- docs/index.html docs/assets/ netlify.toml"
