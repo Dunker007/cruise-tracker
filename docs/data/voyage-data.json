@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T13:52:02Z",
+  "generated_at": "2026-12-01T14:07:02Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Voyage",
@@ -379,17 +379,13 @@
     "bridge_cam": {
       "status": "ok",
       "new_frame": true,
-      "sha256": "d06bddd85e83",
-      "bytes": 63600,
+      "sha256": "ebe8d8982182",
+      "bytes": 64642,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261201_135202"
+      "captured_at": "20261201_140702"
     },
-    "cam_frame_count": 163,
+    "cam_frame_count": 164,
     "cam_timelapse": [
-      {
-        "file": "./cam/frames/encore_20261130_003102.jpg",
-        "label": "2026-11-30 00:31 UTC"
-      },
       {
         "file": "./cam/frames/encore_20261130_003701.jpg",
         "label": "2026-11-30 00:37 UTC"
@@ -961,6 +957,10 @@
       {
         "file": "./cam/frames/encore_20261201_135202.jpg",
         "label": "2026-12-01 13:52 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261201_140702.jpg",
+        "label": "2026-12-01 14:07 UTC"
       }
     ],
     "cam_timelapse_inbound": [
@@ -1508,14 +1508,14 @@
     "cruise_start_utc": "2026-11-29T23:00:00Z",
     "weather": null,
     "marine": {
-      "time": "2026-12-01T05:45",
+      "time": "2026-12-01T06:00",
       "interval": 900,
-      "wave_height": 8.465,
-      "wave_direction": 248,
-      "wave_period": 9.5,
-      "swell_wave_height": 5.906,
+      "wave_height": 8.661,
+      "wave_direction": 247,
+      "wave_period": 9.4,
+      "swell_wave_height": 5.971,
       "swell_wave_direction": 288,
-      "swell_wave_period": 10.7,
+      "swell_wave_period": 10.75,
       "sea_surface_temperature": 23.2,
       "sea_surface_temp_c": 23.2,
       "sea_surface_temp_f": 73.8
@@ -1617,14 +1617,14 @@
   "family_conditions": {
     "weather": null,
     "marine": {
-      "time": "2026-12-01T05:45",
+      "time": "2026-12-01T06:00",
       "interval": 900,
-      "wave_height": 8.465,
-      "wave_direction": 248,
-      "wave_period": 9.5,
-      "swell_wave_height": 5.906,
+      "wave_height": 8.661,
+      "wave_direction": 247,
+      "wave_period": 9.4,
+      "swell_wave_height": 5.971,
       "swell_wave_direction": 288,
-      "swell_wave_period": 10.7,
+      "swell_wave_period": 10.75,
       "sea_surface_temperature": 23.2,
       "sea_surface_temp_c": 23.2,
       "sea_surface_temp_f": 73.8
@@ -1642,14 +1642,14 @@
       "day": "Day 2 (Nov 28)",
       "weather": null,
       "marine": {
-        "time": "2026-12-01T05:45",
+        "time": "2026-12-01T06:00",
         "interval": 900,
-        "wave_height": 6.693,
-        "wave_direction": 225,
+        "wave_height": 6.824,
+        "wave_direction": 224,
         "wave_period": 7.15,
         "swell_wave_height": 3.281,
         "swell_wave_direction": 270,
-        "swell_wave_period": 8.95,
+        "swell_wave_period": 8.9,
         "sea_surface_temperature": 22.5,
         "sea_surface_temp_c": 22.5,
         "sea_surface_temp_f": 72.5
@@ -1665,10 +1665,10 @@
       "day": "Day 3 & 10 (Nov 29 / Dec 6)",
       "weather": null,
       "marine": {
-        "time": "2026-12-01T05:45",
+        "time": "2026-12-01T06:00",
         "interval": 900,
-        "wave_height": 6.89,
-        "wave_direction": 231,
+        "wave_height": 6.955,
+        "wave_direction": 230,
         "wave_period": 7.7,
         "swell_wave_height": 3.937,
         "swell_wave_direction": 275,
@@ -1688,10 +1688,10 @@
       "day": "Day 5 (Dec 1)",
       "weather": null,
       "marine": {
-        "time": "2026-12-01T06:45",
+        "time": "2026-12-01T07:00",
         "interval": 900,
         "wave_height": 4.593,
-        "wave_direction": 229,
+        "wave_direction": 230,
         "wave_period": 12.6,
         "swell_wave_height": 3.215,
         "swell_wave_direction": 285,
@@ -1711,14 +1711,14 @@
       "day": "Day 6 (Dec 2)",
       "weather": null,
       "marine": {
-        "time": "2026-12-01T06:45",
+        "time": "2026-12-01T07:00",
         "interval": 900,
         "wave_height": 2.559,
         "wave_direction": 209,
         "wave_period": 13.45,
         "swell_wave_height": 2.165,
         "swell_wave_direction": 204,
-        "swell_wave_period": 12.3,
+        "swell_wave_period": 12.15,
         "sea_surface_temperature": 28.5,
         "sea_surface_temp_c": 28.5,
         "sea_surface_temp_f": 83.3
@@ -1734,7 +1734,7 @@
       "day": "Day 7 (Dec 3)",
       "weather": null,
       "marine": {
-        "time": "2026-12-01T07:45",
+        "time": "2026-12-01T08:00",
         "interval": 900,
         "wave_height": 1.903,
         "wave_direction": 271,
@@ -1784,11 +1784,11 @@
       "lat": 32.499,
       "lon": -118.052,
       "status": "live",
-      "observed_utc": "2026-12-01T13:20Z",
-      "wave_m": 2.7,
-      "wave_ft": 8.9,
-      "dominant_period_s": 14.0,
-      "mean_wave_dir": 270,
+      "observed_utc": "2026-12-01T13:30Z",
+      "wave_m": null,
+      "wave_ft": null,
+      "dominant_period_s": null,
+      "mean_wave_dir": null,
       "water_temp_c": null,
       "water_temp_f": null
     },
@@ -1814,8 +1814,8 @@
         "name": "Los Angeles Outer Harbor (San Pedro)",
         "lat": 33.72,
         "lon": -118.272,
-        "water_level_ft": 5.789,
-        "observed_utc": "2026-12-01 13:42",
+        "water_level_ft": 5.664,
+        "observed_utc": "2026-12-01 14:00",
         "status": "live"
       },
       {
@@ -1823,8 +1823,8 @@
         "name": "Santa Monica Pier (Near Hermosa)",
         "lat": 34.0083,
         "lon": -118.5,
-        "water_level_ft": 6.07,
-        "observed_utc": "2026-12-01 13:42",
+        "water_level_ft": 5.751,
+        "observed_utc": "2026-12-01 14:00",
         "status": "live"
       },
       {
@@ -1832,8 +1832,8 @@
         "name": "San Diego Bay",
         "lat": 32.7142,
         "lon": -117.1736,
-        "water_level_ft": 5.865,
-        "observed_utc": "2026-12-01 13:42",
+        "water_level_ft": 5.708,
+        "observed_utc": "2026-12-01 14:00",
         "status": "live"
       }
     ],
@@ -1878,9 +1878,9 @@
   },
   "senses": {
     "air": {
-      "us_aqi": 51,
-      "pm2_5": 3.7,
-      "category": "Moderate"
+      "us_aqi": 49,
+      "pm2_5": 3.8,
+      "category": "Good"
     },
     "tide": {
       "beach": {
@@ -2019,9 +2019,9 @@
   },
   "radar": {
     "host": "https://tilecache.rainviewer.com",
-    "path": "/v2/radar/c22703973bc2",
-    "time": 1796133000,
-    "tile_url": "https://tilecache.rainviewer.com/v2/radar/c22703973bc2/256/{z}/{x}/{y}/2/1_1.png"
+    "path": "/v2/radar/8dd7a9d41247",
+    "time": 1796133600,
+    "tile_url": "https://tilecache.rainviewer.com/v2/radar/8dd7a9d41247/256/{z}/{x}/{y}/2/1_1.png"
   },
   "predictive_path": [
     {
@@ -2119,6 +2119,12 @@
     {
       "level": "ELEVATED",
       "category": "NWS MARINE ALERT",
+      "title": "Flood Advisory",
+      "detail": "Flood Advisory issued December 1 at 5:52AM PST until December 1 at 12:00PM PST by NWS Los Angeles/Oxnard CA"
+    },
+    {
+      "level": "ELEVATED",
+      "category": "NWS MARINE ALERT",
       "title": "Special Marine Warning",
       "detail": "Special Marine Warning issued December 1 at 5:30AM PST until December 1 at 7:30AM PST by NWS Los Angeles/Oxnard CA"
     },
@@ -2148,6 +2154,16 @@
     }
   ],
   "alerts": [
+    {
+      "id": "urn:oid:2.49.0.1.840.0.af220166c9165a0402cfbf194cba29aa3df52b9e.001.1",
+      "event": "Flood Advisory",
+      "severity": "Minor",
+      "urgency": "Expected",
+      "headline": "Flood Advisory issued December 1 at 5:52AM PST until December 1 at 12:00PM PST by NWS Los Angeles/Oxnard CA",
+      "expires": "2026-12-01T12:00:00-08:00",
+      "area": "Los Angeles, CA",
+      "sender": "NWS Los Angeles/Oxnard CA"
+    },
     {
       "id": "urn:oid:2.49.0.1.840.0.a06f8a60e08565191d9c155a144b22da7591a0e8.001.1",
       "event": "Special Marine Warning",
@@ -2443,7 +2459,7 @@
         "lon": -118.4807,
         "depth_km": 10.4,
         "tsunami": 0,
-        "felt": 770,
+        "felt": 771,
         "cdi": 3.4,
         "mmi": 3.046,
         "pager_alert": null,
@@ -3455,8 +3471,8 @@
           "lon": -118.466,
           "depth_km": 14.4,
           "tsunami": 0,
-          "felt": 12,
-          "cdi": 2.8,
+          "felt": 15,
+          "cdi": 2.7,
           "mmi": null,
           "pager_alert": null,
           "shakealert": false,
@@ -3485,7 +3501,7 @@
           "lon": -118.4713,
           "depth_km": 14.0,
           "tsunami": 0,
-          "felt": 3,
+          "felt": 4,
           "cdi": 2,
           "mmi": null,
           "pager_alert": null,
@@ -3515,7 +3531,7 @@
           "lon": -118.4915,
           "depth_km": 12.5,
           "tsunami": 0,
-          "felt": 6,
+          "felt": 9,
           "cdi": 2.7,
           "mmi": null,
           "pager_alert": null,
@@ -4295,7 +4311,7 @@
           "lon": -118.4807,
           "depth_km": 10.4,
           "tsunami": 0,
-          "felt": 770,
+          "felt": 771,
           "cdi": 3.4,
           "mmi": 3.046,
           "pager_alert": null,
@@ -8050,8 +8066,8 @@
         "lon": -118.466,
         "depth_km": 14.4,
         "tsunami": 0,
-        "felt": 12,
-        "cdi": 2.8,
+        "felt": 15,
+        "cdi": 2.7,
         "mmi": null,
         "pager_alert": null,
         "shakealert": false,
@@ -8080,7 +8096,7 @@
         "lon": -118.4713,
         "depth_km": 14.0,
         "tsunami": 0,
-        "felt": 3,
+        "felt": 4,
         "cdi": 2,
         "mmi": null,
         "pager_alert": null,
@@ -8110,7 +8126,7 @@
         "lon": -118.4915,
         "depth_km": 12.5,
         "tsunami": 0,
-        "felt": 6,
+        "felt": 9,
         "cdi": 2.7,
         "mmi": null,
         "pager_alert": null,
@@ -9340,7 +9356,7 @@
         "lon": -118.4807,
         "depth_km": 10.4,
         "tsunami": 0,
-        "felt": 770,
+        "felt": 771,
         "cdi": 3.4,
         "mmi": 3.046,
         "pager_alert": null,
@@ -14123,22 +14139,10 @@
       "source": "Golf Digest"
     },
     {
-      "title": "Diego Prado has been appointed as Director of Food and Beverage at Waldorf Astoria Los Cabos Pedregal - Hospitality Net",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9wT1hVZWI5MWx3bE1hSWJKcVFHNnhDMEl1Y2VSVHFvNzB4empjcW81ZC1vazhwWGViODNwc2drc3ZkY0NENlJiZjZyRi1qTU5lTHExOHNYMW9pZTFyQk5HMUZuV3h4QjM0d2hfcWVwNFI?oc=5",
-      "published": "Tue, 01 Dec 2026 09:41:24 GMT",
-      "source": "Hospitality Net"
-    },
-    {
       "title": "Power Design Hosts 2026 Battle at Baja Partner Event - Construction Owners",
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSXpFMEJobzlUY1dGeUpKekl2bndHS1llY3dMVi1fMVZvR3N5VFpPSDE1bVV5QzhFU0ozRTR2LXFHTGt5eUV4Y1NrMklBdEpEODBzWkxTSUdKYmtEcUNJQXBfWFNIdzE0UWdOUUFCbDVJeFlyenpSSzRrRkk0Rm1EOHE1akhvemVjRWtzZVlFVnUzSlVZVVh0ZFJ1ZXBrOHlTUjJCbW5LNkRCNXVHT0E?oc=5",
       "published": "Sat, 28 Nov 2026 21:11:37 GMT",
       "source": "Construction Owners"
-    },
-    {
-      "title": "On Location: Los Cabos Steps Out of Cancun's Shadow - Open Jaw",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPS3BzdnZvRk5uZlRYaEhoZVJYT1NyUGxwVlY5clRPWmhpYmtxdHdOVWJxOHJRN3Y1MVpfZ1JjeFdVMHBkalFBUWhWbGlMcDFkU0FxUzF2dEtFbWt1U1VqM1ZxTk5KSWxsN0JKNzZ1X01jaEo4Y3haNG94bW1ZWTEwSWpGTVg0WnpEMkZjeUxLTE1WazVJMXpXaGlqVS1fU3M?oc=5",
-      "published": "Mon, 30 Nov 2026 14:30:10 GMT",
-      "source": "Open Jaw"
     },
     {
       "title": "After 22 years on the run, Sacramento attempted murder suspect caught in Mexico - Sacramento Bee",
@@ -14147,22 +14151,34 @@
       "source": "Sacramento Bee"
     },
     {
+      "title": "On Location: Los Cabos Steps Out of Cancun's Shadow - Open Jaw",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPS3BzdnZvRk5uZlRYaEhoZVJYT1NyUGxwVlY5clRPWmhpYmtxdHdOVWJxOHJRN3Y1MVpfZ1JjeFdVMHBkalFBUWhWbGlMcDFkU0FxUzF2dEtFbWt1U1VqM1ZxTk5KSWxsN0JKNzZ1X01jaEo4Y3haNG94bW1ZWTEwSWpGTVg0WnpEMkZjeUxLTE1WazVJMXpXaGlqVS1fU3M?oc=5",
+      "published": "Mon, 30 Nov 2026 14:30:10 GMT",
+      "source": "Open Jaw"
+    },
+    {
       "title": "Lexie Hull Shares Indiana Plan After Cabo Wedding - Yahoo Sports",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSVhZeHNtQzNETk1ZOWNIV1dpUDU2dFBSaERZUjRYMl9wQk92RUN2MGVPR1FhUkdRZjZfOVlwLVc2Zk5XMW5oM0xZVHNadkI5SWtyclFlWDd6SnQwdGVBY0JxMGM1cEFWTXhlNTBaVUZWdnBUVmVmdHZ2YUdWU0xKSFpfY0JHYTNRNmFLNg?oc=5",
       "published": "Fri, 27 Nov 2026 10:22:53 GMT",
       "source": "Yahoo Sports"
     },
     {
-      "title": "Sacramento fugitive wanted since 2004 captured in Mexico - CBS News",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPLXN5U1hpeVVDUVlhcWhxTHhTMzdXczZrLW94STYtLWJfOTJtdVNwVWdsZ1FHblVqZld0bi1QZGNzMV9aM2ZlMnpMdGtIbFdJbEU3eUhQSHU2WjNPOW1YRVpYRURIblIzRHlTR29oSzhxdGQzekpPRGk0LXZoOTlDdldqb2N5Zw?oc=5",
-      "published": "Fri, 27 Nov 2026 00:54:17 GMT",
-      "source": "CBS News"
+      "title": "Country Splash to Debut in Cabo With Riley Green, Jon Pardi, DIPLO - TicketNews",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWWRqN29lOGpSUV80ZGJyNms1dE1ZbG5Ib0prZ1I4RWplelExNUJSRUIxTUxnalhSUS1JVEV0Y01BMGhxWXBER3Fld0tZSE9qTzA0RjBWY1hnRGN1NTQwcVFON0Vtb1BfeUptem1xWGk1V25IM2NzOXhTME5yYXR2SGJfNmQ4OG02SXM4YnVqU21MN28xaG1LUklBZGJhM0l6cVE?oc=5",
+      "published": "Tue, 24 Nov 2026 14:54:57 GMT",
+      "source": "TicketNews"
     },
     {
-      "title": "Stars Vacation in Cabo & Aspen During the Holidays - Extra",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNeE1uTDFXR1hMbW5aeHJfbm5UVGNtSDRWOExQT0luZTVVbWpRajg3ZlJ0ZTVVUFJzVVdXdkdIeC1NNGdSa09aenNwcHIyb2JTRVJTSnpKYlRXT25TNGtROUdTYzV0cm5zREhIN2FuVmFMbXowRFBtX1ZfNlZnSUNDX1JyN0NMT3ppSTg2Uw?oc=5",
-      "published": "Wed, 25 Nov 2026 20:55:38 GMT",
-      "source": "Extra"
+      "title": "Kim Kardashian Rocks a Cutout Monokini on a Beach in Mexico in Cheeky Throwback Photo - AOL.com",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNUWt3Xy03Z1BTUXItaUFhWGdZaldKM2NyMHYtLTUtZTk5bmhERVpyb3h1N2x4eTNDOWU2aEFSbXh5bTBhYmNNcjZjRVk1aEpfeWZERDJkQVZsd2JlNDVsdi1tOWF1cUlwRGd3M0VlU3NKSUJ2RHZMRTZUbFZwc3loX1NZWFFHZDg?oc=5",
+      "published": "Mon, 30 Nov 2026 00:01:00 GMT",
+      "source": "AOL.com"
+    },
+    {
+      "title": "Tiger Woods\u2019 Cabo home reveals a hidden luxury chapter as his golf club memberships reach $300,000 - The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPUkFXV2wxMnhKVDdMeWg5RUJLdnUyLV82NzFMZGVMeTlCbHJmQ0tXS0NMc0FaYnJBRWNvNEduQnptNnMxck94Wm1OSTBmbGMtVl8xQlM5VlFER0FVWUhaY0w1Qmg2bnN6MFVVLTNhQlVSLTVVSHRSY2pCMzM1ME93aDg4aFVDVFZNZTRoQlBLRnRNTjNxbEM1eXRrckxSbENaRF94OU1ITFBSRW9SaTJfUzR2RTJaRTNDWlV3UmMtY3FFMGNkTEFTMC1fLUFGa3VndTl3Y0tBeWhUYWdZVy1ReXpnRVJLRmFndkJkWXpjX1JJZThDSEY2YjBUSG96UkpWWHE2RWxEVm5NSE54TnR5RzdlZ9IBmAJBVV95cUxQblZ4NUlzdWxFZDdXMlhyQ2ZjQWtyU1BYVmhuSWlUR0E2THNJVEdiMnNFX3RXNVFWLTNDdjlFcXgxMi1YSkZ6R2F5Tk1PRmFidjlwZTIwOVFoVC0zaFVvSDMwdUxqaTVMTzZuZGY0OEhxRmx6MWhQa0V3UnRhMEN5UE51dXdza1ZKN204TXN2Z2pMa2V1QXA3d2xiVTdFc2NxMWJpeWRIaGNKRFNLZXBaR0dxU0dGTjQxRGpOZUp2WXhxXzRyMFU1dTJOWXBCd1ppT3JDQ1pMVWg3cHViVDNNZUt1XzlDMXk0U0tEVXo0UEtYNC1WUnVubHdaemJCSXJ4VUluSkt6U3k3YWczeG9OM0tvZVdEdmFl?oc=5",
+      "published": "Thu, 26 Nov 2026 20:25:00 GMT",
+      "source": "The Times of India"
     }
   ],
   "history": {
@@ -15466,6 +15482,14 @@
       },
       {
         "collected_at": "2026-12-01T13:52:02Z",
+        "seen_at": "2026-11-30T07:02:40Z",
+        "lat": 32.19893,
+        "lon": -117.56974,
+        "sog": 18.4,
+        "heading": 157.0
+      },
+      {
+        "collected_at": "2026-12-01T14:07:02Z",
         "seen_at": "2026-11-30T07:02:40Z",
         "lat": 32.19893,
         "lon": -117.56974,
@@ -17030,6 +17054,16 @@
         "temp_f": null,
         "wave_ft": 8.465,
         "swell_period_s": 10.7,
+        "wind_mph": null,
+        "pressure_hpa": null,
+        "quake_count": 202
+      },
+      {
+        "collected_at": "2026-12-01T14:07:02Z",
+        "trip_day": 5,
+        "temp_f": null,
+        "wave_ft": 8.661,
+        "swell_period_s": 10.75,
         "wind_mph": null,
         "pressure_hpa": null,
         "quake_count": 202
