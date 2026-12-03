@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T00:22:01Z",
+  "generated_at": "2026-12-03T00:37:01Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Voyage",
@@ -379,17 +379,13 @@
     "bridge_cam": {
       "status": "ok",
       "new_frame": true,
-      "sha256": "829084fa4028",
-      "bytes": 73253,
+      "sha256": "7b47d291cb85",
+      "bytes": 30000,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261203_002201"
+      "captured_at": "20261203_003701"
     },
-    "cam_frame_count": 238,
+    "cam_frame_count": 239,
     "cam_timelapse": [
-      {
-        "file": "./cam/frames/encore_20261130_200702.jpg",
-        "label": "2026-11-30 20:07 UTC"
-      },
       {
         "file": "./cam/frames/encore_20261130_202202.jpg",
         "label": "2026-11-30 20:22 UTC"
@@ -961,6 +957,10 @@
       {
         "file": "./cam/frames/encore_20261203_002201.jpg",
         "label": "2026-12-03 00:22 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261203_003701.jpg",
+        "label": "2026-12-03 00:37 UTC"
       }
     ],
     "cam_timelapse_inbound": [
@@ -1507,29 +1507,29 @@
     ],
     "cruise_start_utc": "2026-11-29T23:00:00Z",
     "weather": {
-      "time": "2026-12-02T16:15",
+      "time": "2026-12-02T16:30",
       "interval": 900,
-      "temperature_2m": 82.3,
-      "relative_humidity_2m": 53,
-      "apparent_temperature": 81.9,
+      "temperature_2m": 81.6,
+      "relative_humidity_2m": 54,
+      "apparent_temperature": 81.4,
       "is_day": 1,
       "precipitation": 0.0,
       "weather_code": 0,
       "cloud_cover": 2,
-      "surface_pressure": 1011.8,
-      "wind_speed_10m": 12.2,
-      "wind_direction_10m": 284,
-      "wind_gusts_10m": 24.4
+      "surface_pressure": 1012.0,
+      "wind_speed_10m": 11.9,
+      "wind_direction_10m": 286,
+      "wind_gusts_10m": 23.9
     },
     "marine": {
-      "time": "2026-12-02T16:15",
+      "time": "2026-12-02T16:30",
       "interval": 900,
       "wave_height": 4.724,
       "wave_direction": 248,
       "wave_period": 10.7,
-      "swell_wave_height": 3.281,
-      "swell_wave_direction": 243,
-      "swell_wave_period": 10.6,
+      "swell_wave_height": 3.346,
+      "swell_wave_direction": 247,
+      "swell_wave_period": 10.5,
       "sea_surface_temperature": 28.5,
       "sea_surface_temp_c": 28.5,
       "sea_surface_temp_f": 83.3
@@ -1630,29 +1630,29 @@
   ],
   "family_conditions": {
     "weather": {
-      "time": "2026-12-02T16:15",
+      "time": "2026-12-02T16:30",
       "interval": 900,
-      "temperature_2m": 82.3,
-      "relative_humidity_2m": 53,
-      "apparent_temperature": 81.9,
+      "temperature_2m": 81.6,
+      "relative_humidity_2m": 54,
+      "apparent_temperature": 81.4,
       "is_day": 1,
       "precipitation": 0.0,
       "weather_code": 0,
       "cloud_cover": 2,
-      "surface_pressure": 1011.8,
-      "wind_speed_10m": 12.2,
-      "wind_direction_10m": 284,
-      "wind_gusts_10m": 24.4
+      "surface_pressure": 1012.0,
+      "wind_speed_10m": 11.9,
+      "wind_direction_10m": 286,
+      "wind_gusts_10m": 23.9
     },
     "marine": {
-      "time": "2026-12-02T16:15",
+      "time": "2026-12-02T16:30",
       "interval": 900,
       "wave_height": 4.724,
       "wave_direction": 248,
       "wave_period": 10.7,
-      "swell_wave_height": 3.281,
-      "swell_wave_direction": 243,
-      "swell_wave_period": 10.6,
+      "swell_wave_height": 3.346,
+      "swell_wave_direction": 247,
+      "swell_wave_period": 10.5,
       "sea_surface_temperature": 28.5,
       "sea_surface_temp_c": 28.5,
       "sea_surface_temp_f": 83.3
@@ -1725,29 +1725,29 @@
       "tz": "America/Los_Angeles",
       "day": "Day 2 (Nov 28)",
       "weather": {
-        "time": "2026-12-02T16:15",
+        "time": "2026-12-02T16:30",
         "interval": 900,
-        "temperature_2m": 64.8,
-        "relative_humidity_2m": 64,
-        "apparent_temperature": 64.6,
+        "temperature_2m": 64.0,
+        "relative_humidity_2m": 63,
+        "apparent_temperature": 63.6,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 0,
-        "surface_pressure": 1006.4,
-        "wind_speed_10m": 2.0,
-        "wind_direction_10m": 194,
-        "wind_gusts_10m": 3.8
+        "surface_pressure": 1006.6,
+        "wind_speed_10m": 2.1,
+        "wind_direction_10m": 180,
+        "wind_gusts_10m": 4.3
       },
       "marine": {
-        "time": "2026-12-02T16:15",
+        "time": "2026-12-02T16:30",
         "interval": 900,
-        "wave_height": 6.824,
+        "wave_height": 6.89,
         "wave_direction": 264,
-        "wave_period": 9.35,
-        "swell_wave_height": 6.693,
+        "wave_period": 9.3,
+        "swell_wave_height": 6.562,
         "swell_wave_direction": 265,
-        "swell_wave_period": 7.65,
+        "swell_wave_period": 7.5,
         "sea_surface_temperature": 22.5,
         "sea_surface_temp_c": 22.5,
         "sea_surface_temp_f": 72.5
@@ -1819,29 +1819,29 @@
       "tz": "America/Los_Angeles",
       "day": "Day 3 & 10 (Nov 29 / Dec 6)",
       "weather": {
-        "time": "2026-12-02T16:15",
+        "time": "2026-12-02T16:30",
         "interval": 900,
-        "temperature_2m": 65.1,
+        "temperature_2m": 64.2,
         "relative_humidity_2m": 69,
-        "apparent_temperature": 66.5,
+        "apparent_temperature": 65.4,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 0,
-        "surface_pressure": 1009.6,
+        "surface_pressure": 1009.8,
         "wind_speed_10m": 0.2,
-        "wind_direction_10m": 257,
+        "wind_direction_10m": 167,
         "wind_gusts_10m": 3.6
       },
       "marine": {
-        "time": "2026-12-02T16:15",
+        "time": "2026-12-02T16:30",
         "interval": 900,
         "wave_height": 7.743,
         "wave_direction": 268,
-        "wave_period": 9.65,
-        "swell_wave_height": 7.612,
+        "wave_period": 9.6,
+        "swell_wave_height": 7.546,
         "swell_wave_direction": 269,
-        "swell_wave_period": 8.1,
+        "swell_wave_period": 8.05,
         "sea_surface_temperature": 22.4,
         "sea_surface_temp_c": 22.4,
         "sea_surface_temp_f": 72.3
@@ -1913,29 +1913,29 @@
       "tz": "America/Mazatlan",
       "day": "Day 5 (Dec 1)",
       "weather": {
-        "time": "2026-12-02T17:15",
+        "time": "2026-12-02T17:30",
         "interval": 900,
-        "temperature_2m": 79.9,
-        "relative_humidity_2m": 61,
-        "apparent_temperature": 80.5,
+        "temperature_2m": 79.2,
+        "relative_humidity_2m": 63,
+        "apparent_temperature": 79.9,
         "is_day": 1,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 2,
-        "surface_pressure": 1012.3,
-        "wind_speed_10m": 12.0,
-        "wind_direction_10m": 298,
-        "wind_gusts_10m": 25.3
+        "surface_pressure": 1012.5,
+        "wind_speed_10m": 11.7,
+        "wind_direction_10m": 300,
+        "wind_gusts_10m": 24.6
       },
       "marine": {
-        "time": "2026-12-02T17:15",
+        "time": "2026-12-02T17:30",
         "interval": 900,
-        "wave_height": 5.381,
-        "wave_direction": 259,
+        "wave_height": 5.446,
+        "wave_direction": 260,
         "wave_period": 11.15,
-        "swell_wave_height": 3.543,
+        "swell_wave_height": 3.675,
         "swell_wave_direction": 294,
-        "swell_wave_period": 10.65,
+        "swell_wave_period": 10.55,
         "sea_surface_temperature": 28.3,
         "sea_surface_temp_c": 28.3,
         "sea_surface_temp_f": 82.9
@@ -2007,29 +2007,29 @@
       "tz": "America/Mazatlan",
       "day": "Day 6 (Dec 2)",
       "weather": {
-        "time": "2026-12-02T17:15",
+        "time": "2026-12-02T17:30",
         "interval": 900,
-        "temperature_2m": 82.6,
-        "relative_humidity_2m": 63,
+        "temperature_2m": 82.3,
+        "relative_humidity_2m": 65,
         "apparent_temperature": 87.3,
-        "is_day": 1,
+        "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 0,
         "surface_pressure": 1011.4,
-        "wind_speed_10m": 6.2,
-        "wind_direction_10m": 237,
-        "wind_gusts_10m": 17.2
+        "wind_speed_10m": 6.1,
+        "wind_direction_10m": 242,
+        "wind_gusts_10m": 16.1
       },
       "marine": {
-        "time": "2026-12-02T17:15",
+        "time": "2026-12-02T17:30",
         "interval": 900,
         "wave_height": 2.69,
         "wave_direction": 210,
-        "wave_period": 13.35,
+        "wave_period": 13.3,
         "swell_wave_height": 2.625,
         "swell_wave_direction": 210,
-        "swell_wave_period": 11.3,
+        "swell_wave_period": 11.25,
         "sea_surface_temperature": 28.7,
         "sea_surface_temp_c": 28.7,
         "sea_surface_temp_f": 83.7
@@ -2101,29 +2101,29 @@
       "tz": "America/Mexico_City",
       "day": "Day 7 (Dec 3)",
       "weather": {
-        "time": "2026-12-02T18:15",
+        "time": "2026-12-02T18:30",
         "interval": 900,
-        "temperature_2m": 81.5,
-        "relative_humidity_2m": 73,
-        "apparent_temperature": 89.3,
-        "is_day": 1,
+        "temperature_2m": 81.0,
+        "relative_humidity_2m": 74,
+        "apparent_temperature": 89.1,
+        "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 3,
-        "cloud_cover": 91,
+        "cloud_cover": 85,
         "surface_pressure": 1011.1,
-        "wind_speed_10m": 3.0,
-        "wind_direction_10m": 180,
-        "wind_gusts_10m": 11.6
+        "wind_speed_10m": 2.4,
+        "wind_direction_10m": 177,
+        "wind_gusts_10m": 10.1
       },
       "marine": {
-        "time": "2026-12-02T18:15",
+        "time": "2026-12-02T18:30",
         "interval": 900,
         "wave_height": 1.969,
         "wave_direction": 265,
-        "wave_period": 12.15,
+        "wave_period": 12.1,
         "swell_wave_height": 1.575,
         "swell_wave_direction": 261,
-        "swell_wave_period": 11.0,
+        "swell_wave_period": 10.95,
         "sea_surface_temperature": 29.1,
         "sea_surface_temp_c": 29.1,
         "sea_surface_temp_f": 84.4
@@ -2253,8 +2253,8 @@
         "name": "Los Angeles Outer Harbor (San Pedro)",
         "lat": 33.72,
         "lon": -118.272,
-        "water_level_ft": 5.248,
-        "observed_utc": "2026-12-03 00:12",
+        "water_level_ft": 5.235,
+        "observed_utc": "2026-12-03 00:30",
         "status": "live"
       },
       {
@@ -2262,8 +2262,8 @@
         "name": "Santa Monica Pier (Near Hermosa)",
         "lat": 34.0083,
         "lon": -118.5,
-        "water_level_ft": 5.272,
-        "observed_utc": "2026-12-03 00:12",
+        "water_level_ft": 5.302,
+        "observed_utc": "2026-12-03 00:30",
         "status": "live"
       },
       {
@@ -2271,8 +2271,8 @@
         "name": "San Diego Bay",
         "lat": 32.7142,
         "lon": -117.1736,
-        "water_level_ft": 5.514,
-        "observed_utc": "2026-12-03 00:12",
+        "water_level_ft": 5.406,
+        "observed_utc": "2026-12-03 00:30",
         "status": "live"
       }
     ],
@@ -2325,8 +2325,8 @@
       "beach": {
         "name": "Santa Monica Pier",
         "next_high": {
-          "time": "2026-12-02 16:33",
-          "ft": 3.7
+          "time": "2026-12-03 05:17",
+          "ft": 5.4
         },
         "next_low": {
           "time": "2026-12-02 22:34",
@@ -2453,9 +2453,9 @@
   },
   "radar": {
     "host": "https://tilecache.rainviewer.com",
-    "path": "/v2/radar/42b2c1599357",
-    "time": 1796257200,
-    "tile_url": "https://tilecache.rainviewer.com/v2/radar/42b2c1599357/256/{z}/{x}/{y}/2/1_1.png"
+    "path": "/v2/radar/9607d005c7c9",
+    "time": 1796257800,
+    "tile_url": "https://tilecache.rainviewer.com/v2/radar/9607d005c7c9/256/{z}/{x}/{y}/2/1_1.png"
   },
   "predictive_path": [
     {
@@ -17761,6 +17761,14 @@
         "lon": -109.85761,
         "sog": 16.4,
         "heading": 92.0
+      },
+      {
+        "collected_at": "2026-12-03T00:37:01Z",
+        "seen_at": "2026-12-02T02:01:59Z",
+        "lat": 22.88252,
+        "lon": -109.85761,
+        "sog": 16.4,
+        "heading": 92.0
       }
     ],
     "snapshots": [
@@ -20162,6 +20170,16 @@
         "swell_period_s": 10.6,
         "wind_mph": 12.2,
         "pressure_hpa": 1011.8,
+        "quake_count": 234
+      },
+      {
+        "collected_at": "2026-12-03T00:37:01Z",
+        "trip_day": 6,
+        "temp_f": 81.6,
+        "wave_ft": 4.724,
+        "swell_period_s": 10.5,
+        "wind_mph": 11.9,
+        "pressure_hpa": 1012.0,
         "quake_count": 234
       }
     ],
