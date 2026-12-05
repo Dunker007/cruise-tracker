@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T12:37:02Z",
+  "generated_at": "2026-12-05T12:52:02Z",
   "site": "cruise.dlxstudios.ai",
   "trip": {
     "name": "Norwegian Encore \u00b7 Mexican Riviera 10-Day Voyage",
@@ -379,17 +379,13 @@
     "bridge_cam": {
       "status": "ok",
       "new_frame": true,
-      "sha256": "3c5cb3f25d26",
-      "bytes": 96789,
+      "sha256": "40e007056efd",
+      "bytes": 98629,
       "path": "/cam/latest.jpg",
-      "captured_at": "20261205_123702"
+      "captured_at": "20261205_125202"
     },
-    "cam_frame_count": 456,
+    "cam_frame_count": 457,
     "cam_timelapse": [
-      {
-        "file": "./cam/frames/encore_20261203_202201.jpg",
-        "label": "2026-12-03 20:22 UTC"
-      },
       {
         "file": "./cam/frames/encore_20261203_203701.jpg",
         "label": "2026-12-03 20:37 UTC"
@@ -961,6 +957,10 @@
       {
         "file": "./cam/frames/encore_20261205_123702.jpg",
         "label": "2026-12-05 12:37 UTC"
+      },
+      {
+        "file": "./cam/frames/encore_20261205_125202.jpg",
+        "label": "2026-12-05 12:52 UTC"
       }
     ],
     "cam_timelapse_inbound": [
@@ -1507,25 +1507,25 @@
     ],
     "cruise_start_utc": "2026-11-29T23:00:00Z",
     "weather": {
-      "time": "2026-12-05T04:30",
+      "time": "2026-12-05T04:45",
       "interval": 900,
-      "temperature_2m": 76.8,
+      "temperature_2m": 76.9,
       "relative_humidity_2m": 63,
-      "apparent_temperature": 77.2,
+      "apparent_temperature": 77.4,
       "is_day": 0,
       "precipitation": 0.0,
-      "weather_code": 2,
-      "cloud_cover": 51,
-      "surface_pressure": 1013.6,
-      "wind_speed_10m": 10.3,
-      "wind_direction_10m": 334,
+      "weather_code": 3,
+      "cloud_cover": 80,
+      "surface_pressure": 1013.8,
+      "wind_speed_10m": 10.1,
+      "wind_direction_10m": 338,
       "wind_gusts_10m": 15.0
     },
     "marine": {
-      "time": "2026-12-05T04:30",
+      "time": "2026-12-05T04:45",
       "interval": 900,
-      "wave_height": 5.577,
-      "wave_direction": 279,
+      "wave_height": 5.512,
+      "wave_direction": 278,
       "wave_period": 12.05,
       "swell_wave_height": 4.724,
       "swell_wave_direction": 296,
@@ -1630,25 +1630,25 @@
   ],
   "family_conditions": {
     "weather": {
-      "time": "2026-12-05T04:30",
+      "time": "2026-12-05T04:45",
       "interval": 900,
-      "temperature_2m": 76.8,
+      "temperature_2m": 76.9,
       "relative_humidity_2m": 63,
-      "apparent_temperature": 77.2,
+      "apparent_temperature": 77.4,
       "is_day": 0,
       "precipitation": 0.0,
-      "weather_code": 2,
-      "cloud_cover": 51,
-      "surface_pressure": 1013.6,
-      "wind_speed_10m": 10.3,
-      "wind_direction_10m": 334,
+      "weather_code": 3,
+      "cloud_cover": 80,
+      "surface_pressure": 1013.8,
+      "wind_speed_10m": 10.1,
+      "wind_direction_10m": 338,
       "wind_gusts_10m": 15.0
     },
     "marine": {
-      "time": "2026-12-05T04:30",
+      "time": "2026-12-05T04:45",
       "interval": 900,
-      "wave_height": 5.577,
-      "wave_direction": 279,
+      "wave_height": 5.512,
+      "wave_direction": 278,
       "wave_period": 12.05,
       "swell_wave_height": 4.724,
       "swell_wave_direction": 296,
@@ -1725,26 +1725,26 @@
       "tz": "America/Los_Angeles",
       "day": "Day 2 (Nov 28)",
       "weather": {
-        "time": "2026-12-05T04:30",
+        "time": "2026-12-05T04:45",
         "interval": 900,
-        "temperature_2m": 47.6,
-        "relative_humidity_2m": 81,
-        "apparent_temperature": 43.3,
+        "temperature_2m": 47.4,
+        "relative_humidity_2m": 83,
+        "apparent_temperature": 43.2,
         "is_day": 0,
         "precipitation": 0.0,
-        "weather_code": 1,
-        "cloud_cover": 23,
-        "surface_pressure": 1014.7,
-        "wind_speed_10m": 5.4,
-        "wind_direction_10m": 119,
-        "wind_gusts_10m": 10.3
+        "weather_code": 0,
+        "cloud_cover": 11,
+        "surface_pressure": 1014.6,
+        "wind_speed_10m": 5.6,
+        "wind_direction_10m": 114,
+        "wind_gusts_10m": 8.9
       },
       "marine": {
-        "time": "2026-12-05T04:30",
+        "time": "2026-12-05T04:45",
         "interval": 900,
         "wave_height": 4.331,
-        "wave_direction": 273,
-        "wave_period": 9.45,
+        "wave_direction": 272,
+        "wave_period": 9.5,
         "swell_wave_height": 4.068,
         "swell_wave_direction": 273,
         "swell_wave_period": 7.25,
@@ -1819,27 +1819,27 @@
       "tz": "America/Los_Angeles",
       "day": "Day 3 & 10 (Nov 29 / Dec 6)",
       "weather": {
-        "time": "2026-12-05T04:30",
+        "time": "2026-12-05T04:45",
         "interval": 900,
-        "temperature_2m": 48.6,
-        "relative_humidity_2m": 73,
+        "temperature_2m": 48.7,
+        "relative_humidity_2m": 71,
         "apparent_temperature": 44.0,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 0,
-        "surface_pressure": 1018.1,
-        "wind_speed_10m": 5.3,
-        "wind_direction_10m": 311,
-        "wind_gusts_10m": 5.4
+        "surface_pressure": 1018.0,
+        "wind_speed_10m": 5.1,
+        "wind_direction_10m": 313,
+        "wind_gusts_10m": 5.1
       },
       "marine": {
-        "time": "2026-12-05T04:30",
+        "time": "2026-12-05T04:45",
         "interval": 900,
         "wave_height": 5.249,
         "wave_direction": 276,
-        "wave_period": 9.9,
-        "swell_wave_height": 5.118,
+        "wave_period": 9.95,
+        "swell_wave_height": 5.052,
         "swell_wave_direction": 276,
         "swell_wave_period": 8.35,
         "sea_surface_temperature": 22.5,
@@ -1913,24 +1913,24 @@
       "tz": "America/Mazatlan",
       "day": "Day 5 (Dec 1)",
       "weather": {
-        "time": "2026-12-05T05:30",
+        "time": "2026-12-05T05:45",
         "interval": 900,
-        "temperature_2m": 68.1,
-        "relative_humidity_2m": 59,
-        "apparent_temperature": 66.5,
+        "temperature_2m": 68.0,
+        "relative_humidity_2m": 58,
+        "apparent_temperature": 66.4,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 0,
         "cloud_cover": 5,
-        "surface_pressure": 1013.9,
-        "wind_speed_10m": 6.1,
-        "wind_direction_10m": 328,
+        "surface_pressure": 1014.0,
+        "wind_speed_10m": 5.8,
+        "wind_direction_10m": 335,
         "wind_gusts_10m": 11.2
       },
       "marine": {
-        "time": "2026-12-05T05:30",
+        "time": "2026-12-05T05:45",
         "interval": 900,
-        "wave_height": 4.921,
+        "wave_height": 4.856,
         "wave_direction": 264,
         "wave_period": 12.2,
         "swell_wave_height": 4.003,
@@ -2007,27 +2007,27 @@
       "tz": "America/Mazatlan",
       "day": "Day 6 (Dec 2)",
       "weather": {
-        "time": "2026-12-05T05:30",
+        "time": "2026-12-05T05:45",
         "interval": 900,
-        "temperature_2m": 67.3,
-        "relative_humidity_2m": 85,
-        "apparent_temperature": 70.6,
+        "temperature_2m": 66.9,
+        "relative_humidity_2m": 86,
+        "apparent_temperature": 70.4,
         "is_day": 0,
         "precipitation": 0.0,
         "weather_code": 1,
-        "cloud_cover": 35,
-        "surface_pressure": 1012.9,
-        "wind_speed_10m": 2.7,
-        "wind_direction_10m": 22,
-        "wind_gusts_10m": 7.2
+        "cloud_cover": 29,
+        "surface_pressure": 1013.0,
+        "wind_speed_10m": 2.3,
+        "wind_direction_10m": 23,
+        "wind_gusts_10m": 6.5
       },
       "marine": {
-        "time": "2026-12-05T05:30",
+        "time": "2026-12-05T05:45",
         "interval": 900,
         "wave_height": 3.018,
-        "wave_direction": 236,
-        "wave_period": 10.8,
-        "swell_wave_height": 2.034,
+        "wave_direction": 235,
+        "wave_period": 10.9,
+        "swell_wave_height": 2.1,
         "swell_wave_direction": 200,
         "swell_wave_period": 12.55,
         "sea_surface_temperature": 28.3,
@@ -2101,29 +2101,29 @@
       "tz": "America/Mexico_City",
       "day": "Day 7 (Dec 3)",
       "weather": {
-        "time": "2026-12-05T06:30",
+        "time": "2026-12-05T06:45",
         "interval": 900,
-        "temperature_2m": 70.3,
+        "temperature_2m": 70.1,
         "relative_humidity_2m": 82,
-        "apparent_temperature": 74.2,
+        "apparent_temperature": 74.0,
         "is_day": 0,
         "precipitation": 0.0,
-        "weather_code": 2,
-        "cloud_cover": 74,
-        "surface_pressure": 1012.5,
-        "wind_speed_10m": 3.5,
-        "wind_direction_10m": 48,
-        "wind_gusts_10m": 7.6
+        "weather_code": 3,
+        "cloud_cover": 86,
+        "surface_pressure": 1012.6,
+        "wind_speed_10m": 3.3,
+        "wind_direction_10m": 49,
+        "wind_gusts_10m": 7.4
       },
       "marine": {
-        "time": "2026-12-05T06:30",
+        "time": "2026-12-05T06:45",
         "interval": 900,
         "wave_height": 3.084,
         "wave_direction": 281,
         "wave_period": 10.6,
         "swell_wave_height": 2.625,
         "swell_wave_direction": 284,
-        "swell_wave_period": 9.7,
+        "swell_wave_period": 9.55,
         "sea_surface_temperature": 29.3,
         "sea_surface_temp_c": 29.3,
         "sea_surface_temp_f": 84.7
@@ -2195,11 +2195,11 @@
       "lat": 33.855,
       "lon": -118.633,
       "status": "live",
-      "observed_utc": "2026-12-05T11:56Z",
+      "observed_utc": "2026-12-05T12:26Z",
       "wave_m": 1.3,
       "wave_ft": 4.3,
-      "dominant_period_s": 7.0,
-      "mean_wave_dir": 273,
+      "dominant_period_s": 11.0,
+      "mean_wave_dir": 270,
       "water_temp_c": 22.3,
       "water_temp_f": 72.1
     },
@@ -2209,13 +2209,13 @@
       "lat": 33.618,
       "lon": -118.317,
       "status": "live",
-      "observed_utc": "2026-12-05T11:56Z",
+      "observed_utc": "2026-12-05T12:26Z",
       "wave_m": 1.5,
       "wave_ft": 4.9,
-      "dominant_period_s": 11.0,
-      "mean_wave_dir": 268,
-      "water_temp_c": 22.2,
-      "water_temp_f": 72.0
+      "dominant_period_s": 13.0,
+      "mean_wave_dir": 251,
+      "water_temp_c": 22.3,
+      "water_temp_f": 72.1
     },
     {
       "id": "46086",
@@ -2223,7 +2223,7 @@
       "lat": 32.499,
       "lon": -118.052,
       "status": "live",
-      "observed_utc": "2026-12-05T12:00Z",
+      "observed_utc": "2026-12-05T12:30Z",
       "wave_m": null,
       "wave_ft": null,
       "dominant_period_s": null,
@@ -2237,11 +2237,11 @@
       "lat": 32.53,
       "lon": -117.431,
       "status": "live",
-      "observed_utc": "2026-12-05T11:56Z",
-      "wave_m": 2.6,
-      "wave_ft": 8.5,
-      "dominant_period_s": 10.0,
-      "mean_wave_dir": 277,
+      "observed_utc": "2026-12-05T12:26Z",
+      "wave_m": 2.4,
+      "wave_ft": 7.9,
+      "dominant_period_s": 11.0,
+      "mean_wave_dir": 282,
       "water_temp_c": 22.4,
       "water_temp_f": 72.3
     }
@@ -2253,8 +2253,8 @@
         "name": "Los Angeles Outer Harbor (San Pedro)",
         "lat": 33.72,
         "lon": -118.272,
-        "water_level_ft": 6.199,
-        "observed_utc": "2026-12-05 12:30",
+        "water_level_ft": 6.363,
+        "observed_utc": "2026-12-05 12:42",
         "status": "live"
       },
       {
@@ -2262,8 +2262,8 @@
         "name": "Santa Monica Pier (Near Hermosa)",
         "lat": 34.0083,
         "lon": -118.5,
-        "water_level_ft": 6.083,
-        "observed_utc": "2026-12-05 12:30",
+        "water_level_ft": 6.201,
+        "observed_utc": "2026-12-05 12:42",
         "status": "live"
       },
       {
@@ -2271,8 +2271,8 @@
         "name": "San Diego Bay",
         "lat": 32.7142,
         "lon": -117.1736,
-        "water_level_ft": 6.38,
-        "observed_utc": "2026-12-05 12:30",
+        "water_level_ft": 6.564,
+        "observed_utc": "2026-12-05 12:42",
         "status": "live"
       }
     ],
@@ -2383,7 +2383,7 @@
     "nhc_epac": [
       {
         "title": "The Eastern North Pacific hurricane season runs from May 15th through November 30th.",
-        "pubDate": "Sat, 05 Dec 2026 12:33:33 GMT",
+        "pubDate": "Sat, 05 Dec 2026 12:50:07 GMT",
         "link": "https://www.nhc.noaa.gov/"
       }
     ],
@@ -2453,9 +2453,9 @@
   },
   "radar": {
     "host": "https://tilecache.rainviewer.com",
-    "path": "/v2/radar/781dad4572bd",
-    "time": 1796473800,
-    "tile_url": "https://tilecache.rainviewer.com/v2/radar/781dad4572bd/256/{z}/{x}/{y}/2/1_1.png"
+    "path": "/v2/radar/a491ca140082",
+    "time": 1796475000,
+    "tile_url": "https://tilecache.rainviewer.com/v2/radar/a491ca140082/256/{z}/{x}/{y}/2/1_1.png"
   },
   "predictive_path": [
     {
@@ -18768,16 +18768,16 @@
       "source": "NASA (.gov)"
     },
     {
-      "title": "California storms may be just the start of this El Ni\u00f1o winter \u2014 here\u2019s what to expect - NBC News",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNakcwM3E0MEZ3Y0dzUHBMaEh1NzhvSUp3ZVZodURMWlI0SVh1NlFWaGg0UXRTd0JGaFVLejJQTmJ6MkZ5U1M5b0dzeUFsRzVDQktCTGwydXg4SFBkNXBDYzY1ZWJScVRIZVotaHNGV2V5ZmhEYUY0amNwdFBjTkhzSGRQNjlsUVNpUHlxMUlHMWJTVERkLUFoVF9CeWd4a2I4?oc=5",
-      "published": "Thu, 03 Dec 2026 14:37:59 GMT",
-      "source": "NBC News"
-    },
-    {
       "title": "Southern California Gale Forecast - Substack",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAxNnl5ZVRVUnloSFE2RVFVb3hfeVFRN2wxeXE2dWJhc1NWVTBZWjVmdVJRQjRNNFdVVTlJY0VfRll1S21nYkJQMjd0MEhDem5zaDJENVFkZUl3N1A5dmtVa2dHSWFxMHJaT2xZVUF4UkJ1S0hwekhWeXJn?oc=5",
       "published": "Mon, 30 Nov 2026 18:09:37 GMT",
       "source": "Substack"
+    },
+    {
+      "title": "California storms may be just the start of this El Ni\u00f1o winter \u2014 here\u2019s what to expect - NBC News",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNakcwM3E0MEZ3Y0dzUHBMaEh1NzhvSUp3ZVZodURMWlI0SVh1NlFWaGg0UXRTd0JGaFVLejJQTmJ6MkZ5U1M5b0dzeUFsRzVDQktCTGwydXg4SFBkNXBDYzY1ZWJScVRIZVotaHNGV2V5ZmhEYUY0amNwdFBjTkhzSGRQNjlsUVNpUHlxMUlHMWJTVERkLUFoVF9CeWd4a2I4?oc=5",
+      "published": "Thu, 03 Dec 2026 14:37:59 GMT",
+      "source": "NBC News"
     },
     {
       "title": "The El Ni\u00f1o storms battering California's coast are a window into its climate future - NPR",
@@ -18792,16 +18792,16 @@
       "source": "NBC Los Angeles"
     },
     {
-      "title": "Gale-force winds could slam SLO County coast today. See latest forecast - San Luis Obispo Tribune",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9kcWFrRE5xbjhzaURjWWxNXzdhNXVPWXg1NVUzZ3VqQlN2cHhVcGxqUkt1VTA3ZDVpMnpIblJDTk5DNUowVkZ6TXBPYlYzZGlMOVoxbGtxV2NFUEZpQzlhMm9UQmJZSFRub3BTNUNLN25CeWhwUjFkVtIBeEFVX3lxTE1qelJwQlZxeTAzR3QwWG1md2dDaVBiWTgwcHVGbTJPRzNZMnRUZ2FjWUdzakxCajFTUVZrSmx0bk56MVJSOEhhdTVVSkttVkQ4OVVDcHZZcDBtc2UxeFN2WnNfUjdsYi1hSmIyZ3FFUU1yczBldFdYVA?oc=5",
-      "published": "Thu, 03 Dec 2026 18:40:00 GMT",
-      "source": "San Luis Obispo Tribune"
-    },
-    {
       "title": "NASA data shows Kelvin waves raising sea levels off Southern California coast: \u2018This is the biggest El Ni\u00f1o we\u2019ve seen\u2019 - KTLA",
       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBwSGNLdnNIZXhqSmNROUIwcVhWV3JtaU0zY2VJMGVGQkVjSjktTF8wRkgza3FzVHBXZncwalVCRHNyLWdKTzdLdjF4NmVYNnNyZHgwV3JKSnIzZXVhQ01FdjgxZG5wV1JjeVdnRWUwRFlxeHNwUlBLd0tCdWh4QdIBgwFBVV95cUxNdWFHUnJIdlFfbllXNElZeDJETEFjQnY2cW9XS0drcmdNVnVtTkN3QkVaUW15YkJqckY4RHBtbm1TNGhYQUpQbnZBSmlJMDdoT2VhYi0tdTFDUmNhSklGcUlkMW1GQUNKdDNNR1dNM1FFSEJKeWRYZ2pqWWdyQXFnUlFlSQ?oc=5",
       "published": "Wed, 02 Dec 2026 20:14:51 GMT",
       "source": "KTLA"
+    },
+    {
+      "title": "Los Angeles Rain Isn\u2019t Rare, but This Storm\u2019s Intensity Might Be - The New York Times",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE44ODZaUlN1bnQxa3NPbU9ncXBTcUNWajRUVHhkOFl3NHJWMjJOd0E1Z0VrNGpKVlZDelVBVDBWOUYtTnlmZWwwX1lWbzlDdElCdTZLQ29MdUdUTGdXbjVwNkJVSGUxOXhwZVJMa21fV3ZxXzNZZXVsVjdqT2R6bGc?oc=5",
+      "published": "Mon, 30 Nov 2026 23:35:00 GMT",
+      "source": "The New York Times"
     },
     {
       "title": "After a day of flooding and debris flows in SoCal, the rain is moving out. Here's where things stand - LAist",
@@ -18810,10 +18810,10 @@
       "source": "LAist"
     },
     {
-      "title": "Southern California Faces \u2018Life-Threatening\u2019 Flooding as Powerful Storm Looms - The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUF9zZkhEVFdXMUNWYjlwS3ZyRFM5Nlp2Rk1ZRnpEaDdpUFlJbkFRSnVmbUlDdFZkSTJsNEtsMUEyRWZHODFqOHlQeGRfT3VRRHg0NWExVUVsNExyaXVQWmZDV3lVRGxYc1BJTUFJVWdmOHZqVWdVOUlRUUY4djl6YzNOc2E?oc=5",
-      "published": "Sun, 29 Nov 2026 20:17:55 GMT",
-      "source": "The New York Times"
+      "title": "How Climate Change and El Ni\u00f1o Are Making the Southern California Flooding More Intense - Time Magazine",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQeTFiSjVJM0hFWDFYazU4dTJsd3VGaE5FN0Z6RDZXXy10VmxmdlVBQVQ2YjBVRTllNl9hZDE3THpYZFZMcTVxeVk1TndQTVR0LTQ5aDA0Q3l2NFA3N0VFTnBBRGdNZTFtOUVtdUZhaXRYUWN3UTVYZmEza2pGRUhObVlvSVpCNmJn?oc=5",
+      "published": "Tue, 01 Dec 2026 23:19:16 GMT",
+      "source": "Time Magazine"
     }
   ],
   "history": {
@@ -22725,6 +22725,14 @@
       },
       {
         "collected_at": "2026-12-05T12:37:02Z",
+        "seen_at": "2026-12-04T17:22:27Z",
+        "lat": 22.92421,
+        "lon": -110.46856,
+        "sog": 18.6,
+        "heading": 304.0
+      },
+      {
+        "collected_at": "2026-12-05T12:52:02Z",
         "seen_at": "2026-12-04T17:22:27Z",
         "lat": 22.92421,
         "lon": -110.46856,
@@ -27551,6 +27559,16 @@
         "swell_period_s": 9.2,
         "wind_mph": 10.3,
         "pressure_hpa": 1013.6,
+        "quake_count": 318
+      },
+      {
+        "collected_at": "2026-12-05T12:52:02Z",
+        "trip_day": 9,
+        "temp_f": 76.9,
+        "wave_ft": 5.512,
+        "swell_period_s": 9.2,
+        "wind_mph": 10.1,
+        "pressure_hpa": 1013.8,
         "quake_count": 318
       }
     ],
